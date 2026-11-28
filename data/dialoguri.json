@@ -28756,9 +28756,9 @@
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Apoi cade în noroi. Și la poartă se face liniște.",
+        "text": "Colectorul cade în noroi și nu se mai ridică. Stau deasupra lui, cu sabia încă în mână. La poartă se face liniște.",
         "urmator": "c1",
-        "imagine": "events/victorie_lovitura_2.png"
+        "imagine": "events/victorie_cazut.png"
       },
       "c1": {
         "vorbitor": "vale",
@@ -28814,9 +28814,9 @@
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Apoi cade în noroi. Și la poartă se face liniște.",
+        "text": "Colectorul cade în noroi și nu se mai ridică. Stau deasupra lui, cu sabia încă în mână. La poartă se face liniște.",
         "urmator": "c1_a",
-        "imagine": "events/victorie_lovitura_2_armura.png"
+        "imagine": "events/victorie_cazut_armura.png"
       },
       "c1_a": {
         "vorbitor": "vale",
