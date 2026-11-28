@@ -190,6 +190,13 @@ export function creeazaSunet(date) {
       a.onerror = () => verificaLipsa(cale, a.src);
       a.play().catch(() => {});
     },
+    // Liniște deplină (ecranul de sfârșit): nici ambianța nu repornește, până pornește altă muzică sau se oprește
+    liniste() {
+      muzicaActiva = true;
+      ambianta.canta(null);
+      strat.canta(null);
+      muzica.canta(null);
+    },
     // Muzica înlocuiește ambianța cât timp merge (lupta, meniul); un jingle scurt (victorie) nu se repetă
     muzica(id, { repetat = true } = {}) {
       muzicaActiva = !!id;

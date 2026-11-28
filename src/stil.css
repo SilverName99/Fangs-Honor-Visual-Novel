@@ -266,6 +266,8 @@ svg.zone {
 }
 .mesaj {
   position: absolute;
+  /* peste carte și meniul principal („Salvarea a fost încărcată”, un fișier greșit) */
+  z-index: 50;
   left: 50%;
   bottom: 60px;
   transform: translateX(-50%);

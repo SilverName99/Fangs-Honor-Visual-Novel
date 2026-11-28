@@ -1,5 +1,5 @@
 import { elementImagine, urlImagine } from './imagini.js';
-import { limbaJoc, seteazaLimba } from './limba.js';
+import { laSchimbareaLimbii, limbaJoc, seteazaLimba } from './limba.js';
 
 // Prologul din joc (cerut de autor): la „Joc nou” se deschide o carte, „Cronica Aldariei”, cu cele 7 capitole din
 // data/prolog.json, iar pe pagina de după ultimul capitol, harta Aldenorului (decis de autor). Aceeași carte ca a
@@ -58,6 +58,15 @@ export function creeazaPrologul(parinte, joc) {
   // Meniul principal (cerut de autor): aceeași masă și aceeași carte închisă, cu butoanele jocului în stânga;
   // „Joc nou” îl scoate și lasă cartea pe masă, gata de deschis, ca trecerea spre prolog să nu se vadă
   let meniu = null;
+  // Limba schimbată din Opțiuni (deschise peste meniul principal) se vede și pe carte și pe butoanele meniului
+  laSchimbareaLimbii((l) => {
+    if (!el || l === limba) return;
+    limba = l;
+    imparte();
+    foaie = 0;
+    arata();
+    if (meniu) deseneazaMeniul();
+  });
 
   const prolog = () => joc.date.prolog || { capitole: [] };
   const numarFoi = () => Math.ceil(pagini.length / 2);
@@ -352,6 +361,8 @@ export function creeazaPrologul(parinte, joc) {
   // dedesubt și nu mută scena; panoul debug (F2) merge în continuare
   function taste(e) {
     if (!el || e.key === 'F2' || e.key === '`') return;
+    // Galeria și Opțiunile deschise din meniul principal stau peste carte: Escape le închide, ca în joc
+    if (meniu && e.key === 'Escape' && parinte.querySelector('.acoperitor.peste-prolog')) return;
     e.stopImmediatePropagation();
     if (meniu) return;
     if (e.key === 'ArrowRight') intoarce(1);

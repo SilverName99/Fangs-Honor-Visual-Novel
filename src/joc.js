@@ -579,7 +579,9 @@ function verificaEvenimentePeLoc() {
   // îndeplinite: fără verificarea „reluare”, evenimentul pornea încă o dată în spatele lui (de două ori timpul și
   // stamina, iar un refresh relua evenimentul, nu furișatul). tineMinteMiniJocul pune reluarea înainte ca verificarea
   // programată de afiseaza să ruleze
-  if (dialog.activ() || secventa.activa() || stare.luptaInCurs || stare.reluare?.furisare || stare.reluare?.miniJoc || stare.reluare?.antrenament) return;
+  // Sub meniul principal nu pornește nimic: salvarea se reia abia la „Continuă” (altfel un eveniment de pe loc
+  // pornea în spatele meniului și scria peste „reluare”)
+  if (prologul.cuMeniu() || dialog.activ() || secventa.activa() || stare.luptaInCurs || stare.reluare?.furisare || stare.reluare?.miniJoc || stare.reluare?.antrenament) return;
   const ev = alegeEveniment(evenimente.filter((e) => e.siPeLoc), stare, context(stare), cfg.categoriiEvenimente);
   if (ev) pornesteEveniment(ev.id);
 }
@@ -1325,9 +1327,8 @@ function deschideMeniulPrincipal() {
           joc.uitaInainteDeMisiuni();
           salveaza();
           aSalvare = true;
-          prologul.inchide();
-          afiseaza();
-          reiaDupaReincarcare();
+          // Ca la „Continuă”: o salvare făcută chiar în carte o redeschide, iar ce n-a încăput în rucsac reapare
+          continua();
           mesaj(t('Salvarea a fost încărcată.'));
         } catch (e) {
           mesaj(e.message);
@@ -1344,9 +1345,12 @@ function deschideMeniulPrincipal() {
 // apare titlul, auriu; apoi meniul principal. Vale rămâne acasă, dimineața, în satul eliberat (salvarea merge mai departe)
 function sfarsitActului() {
   dialog.inchide();
+  // Sub ecranul negru nu se aude nimic (nici ambianța camerei, care pornea la loc după muzica de final)
+  sunet.liniste();
   stare.reluare = null;
   stare.scena = 'casa.camera_vale';
   salveaza();
+  aSalvare = true;
   const ecran = div('sfarsit-act');
   const titlu = div('titlu-sfarsit-act', t('Sfârșitul Actului I'));
   ecran.append(titlu);
@@ -1937,7 +1941,8 @@ addEventListener('keydown', (e) => {
     e.preventDefault();
     return debug.comuta();
   }
-  if (lupta.activa() || zaruri.activ() || tafl.activ()) return;
+  // Nici pe ecranul de sfârșit tastele nu mută și nu deschid nimic (sub meniul principal le oprește cartea)
+  if (lupta.activa() || zaruri.activ() || tafl.activ() || ui.querySelector('.sfarsit-act')) return;
   // Literele scrise într-un câmp (panoul debug) nu deschid inventarul sau cartea
   if (e.target.closest?.('input, textarea, select')) return;
   if ((e.key === 'v' || e.key === 'V') && !dialog.activ()) return comutaPanoul();

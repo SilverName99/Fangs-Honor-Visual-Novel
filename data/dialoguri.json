@@ -27450,7 +27450,61 @@
       "rev_ind": {
         "vorbitor": "vanatoare",
         "emotie": "normal",
-        "text": "Spune-le celor în care ai încredere și cheamă-i aici, noaptea. Iar când ești gata, vino seara la foc și vorbim. Cu cine vine."
+        "text": "Spune-le celor în care ai încredere și cheamă-i aici, noaptea. Când vin, hotărâm la foc.",
+        "urmator": [
+          {
+            "conditii": {
+              "ora": {
+                "min": "18:00",
+                "max": "22:59"
+              },
+              "oricare": [
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_fierar",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_mag",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_soldat",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_hot",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                }
+              ]
+            },
+            "nod": "rn_asteapta"
+          },
+          {
+            "conditii": {
+              "ora": {
+                "min": "18:00",
+                "max": "22:59"
+              }
+            },
+            "nod": "rev_seara"
+          }
+        ]
       },
       "rb1": {
         "vorbitor": "fierar",
@@ -27662,6 +27716,50 @@
               }
             },
             "nod": "rg_hot"
+          },
+          {
+            "conditii": {
+              "nu": {
+                "moment": [
+                  "noaptea"
+                ]
+              },
+              "oricare": [
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_fierar",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_mag",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_soldat",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_hot",
+                    "de": "23:00",
+                    "pana": "05:00",
+                    "cand": "pana"
+                  }
+                }
+              ]
+            },
+            "nod": "rn_asteapta"
           },
           "rn3_singuri"
         ],
@@ -27982,7 +28080,20 @@
         "vorbitor": "vale",
         "emotie": "normal",
         "text": "Tata a murit la copacul mare, apărând satul ăsta. Douăzeci și trei de oameni au murit cu el. Mâine terminăm ce-au început ei.",
-        "urmator": "rv_vale2",
+        "urmator": [
+          {
+            "conditii": {
+              "nuStare": {
+                "revolta_foc_fierar": "da",
+                "revolta_foc_mag": "da",
+                "revolta_foc_soldat": "da",
+                "revolta_foc_hot": "da"
+              }
+            },
+            "nod": "rv_vale2_singuri"
+          },
+          "rv_vale2"
+        ],
         "imagine": "events/revolta_vale.png"
       },
       "rv_vale2": {
@@ -28008,10 +28119,25 @@
             },
             "nod": "rz_steag"
           },
+          {
+            "conditii": {
+              "nuStare": {
+                "revolta_foc_fierar": "da",
+                "revolta_foc_mag": "da",
+                "revolta_foc_soldat": "da",
+                "revolta_foc_hot": "da"
+              }
+            },
+            "nod": "rz2_singuri"
+          },
           "rz2"
         ],
         "imagine": "events/revolta_zori.png",
         "efecte": {
+          "nevoiMinim": {
+            "foame": 40,
+            "sete": 40
+          },
           "panaLaOra": "05:30"
         }
       },
@@ -28360,6 +28486,79 @@
         "text": "Suntem doar noi doi, Vale. Și Ember. Poate e o nebunie... dar e nebunia noastră.",
         "urmator": "rn4",
         "_nota": "Decis de autor: revolta se poate porni și doar cu Kaia (lupta finală doar cu Vale și Kaia e aproape imposibilă, iar o înfrângere se poate relua)."
+      },
+      "rv_vale2_singuri": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Kaia nu spune nimic. Dar văd în ochii ei că nici nu e nevoie.",
+        "urmator": "rz1",
+        "imagine": "events/revolta_vale.png",
+        "_nota": "Decis de autor: revolta se poate porni și doar cu Kaia; atunci Vale vorbește doar cu ea (fără grup)."
+      },
+      "rz2_singuri": {
+        "vorbitor": "vale",
+        "emotie": "normal",
+        "text": "Ei sunt mulți, Kaia. Noi suntem doi.",
+        "urmator": "rz3_singuri",
+        "imagine": "events/revolta_zori.png",
+        "_nota": "Decis de autor: revolta se poate porni și doar cu Kaia; atunci Vale vorbește doar cu ea (fără grup). CIORNĂ (Claude)."
+      },
+      "rz3_singuri": {
+        "vorbitor": "vanatoare",
+        "emotie": "normal",
+        "text": "Trei, cu Ember. Iar ei nu știu că venim. Stai aproape de mine și nu te opri.",
+        "urmator": "rz4_singuri",
+        "imagine": "events/revolta_zori.png"
+      },
+      "rz4_singuri": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Pornim spre sat, prin ceața dimineții.",
+        "imagine": "events/revolta_zori.png",
+        "efecte": {
+          "stare": {
+            "revolta": "pornita"
+          },
+          "marcheaza": "revolta_pornita"
+        },
+        "urmator": [
+          {
+            "conditii": {
+              "areObiecte": [
+                "coif_tata",
+                "platosa_tata",
+                "jambiere_tata",
+                "sabia_tata"
+              ]
+            },
+            "nod": "fa_armura"
+          },
+          "fa_d1"
+        ],
+        "_nota": "Ca „rz4”, pe imaginea zorilor (fără grup)."
+      },
+      "rn_asteapta": {
+        "vorbitor": "vanatoare",
+        "emotie": "normal",
+        "text": "Nu încă. Cei pe care i-ai chemat vin la noapte. Îi așteptăm la foc.",
+        "_nota": "CIORNĂ (Claude): seara, cu cineva chemat pentru noaptea asta."
+      },
+      "rev_seara": {
+        "vorbitor": "vanatoare",
+        "emotie": "normal",
+        "text": "Sau, dacă nu vrei să mai aștepți pe nimeni... putem porni și doar noi doi.",
+        "alegeri": [
+          {
+            "text": "Doar noi doi, Kaia?",
+            "spre": "rn3_singuri"
+          },
+          {
+            "text": "Îi aștept pe ceilalți."
+          }
+        ],
+        "_nota": "Decis de autor: revolta se poate porni și doar cu Kaia (aproape imposibil de câștigat; o înfrângere se reia). Seara, din indiciu, ca semnul auriu să nu apară cât nu e nimeni la foc. CIORNĂ (Claude)."
       }
     }
   },
@@ -29276,6 +29475,12 @@
         "trecere": 1500,
         "urmator": "p2",
         "efecte": {
+          "nevoiMinim": {
+            "viata": 100,
+            "foame": 100,
+            "sete": 100,
+            "stamina": 100
+          },
           "panaLaOra": "23:00"
         },
         "_nota": "Decis de autor: imaginile de după recapitulare nu se pot sări: Vale doarme, apoi fața lui pe pernă, apoi filmulețul în care fața lui trece în ochiul dragonului.",
@@ -29298,7 +29503,6 @@
       "p4": {
         "_nota": "Decis de autor: după filmuleț, ecranul negru câteva secunde, apoi „Sfârșitul Actului I”, scris cu auriu, apoi meniul principal (efectul „sfarsitActului”). Vale rămâne acasă, a doua zi dimineață, în satul eliberat. TODO (de discutat): ce se schimbă în satul eliberat (orcii, taxa, poarta).",
         "efecte": {
-          "muzica": null,
           "stare": {
             "satul": "eliberat"
           },

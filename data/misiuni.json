@@ -7058,19 +7058,36 @@
               "loc": "padure/campsite",
               "oricare": [
                 {
-                  "moment": [
-                    "noaptea"
-                  ]
+                  "noapteaDupa": {
+                    "marcaj": "chemat_fierar",
+                    "de": "23:00",
+                    "pana": "05:00"
+                  }
                 },
                 {
-                  "ora": {
-                    "min": "18:00",
-                    "max": "22:59"
+                  "noapteaDupa": {
+                    "marcaj": "chemat_mag",
+                    "de": "23:00",
+                    "pana": "05:00"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_soldat",
+                    "de": "23:00",
+                    "pana": "05:00"
+                  }
+                },
+                {
+                  "noapteaDupa": {
+                    "marcaj": "chemat_hot",
+                    "de": "23:00",
+                    "pana": "05:00"
                   }
                 }
               ]
             },
-            "_nota": "Decis de autor: și fără nimeni chemat (doar Vale și Kaia): seara, la foc, sau noaptea, cu cei chemați (Kaia doarme noaptea dacă nu vine nimeni)."
+            "_nota": "Decis de autor: noaptea, cu cei chemați la foc (semnul auriu doar când e cineva acolo). Doar cu Kaia se pornește seara, din indiciu („Despre revoltă...”, rev_seara)."
           },
           "indiciu": {
             "text": "Despre revoltă...",
