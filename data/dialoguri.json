@@ -28348,6 +28348,12 @@
             "text": "(La luptă!)",
             "inchide": true,
             "efecte": {
+              "retine": {
+                "id": "revolta",
+                "apoi": {
+                  "lupta": "lupta_finala"
+                }
+              },
               "lupta": "lupta_finala"
             }
           }
@@ -28709,6 +28715,637 @@
         "emotie": "rade",
         "text": "Atunci o să-l iau înapoi. Bucată cu bucată.",
         "imagine": "events/finala_colector_2.png"
+      }
+    }
+  },
+  "final_victorie": {
+    "_nota": "Decis de autor: finalul Actului 1, după victoria din lupta finală.",
+    "grup": "Finalul: victoria",
+    "partener": null,
+    "start": [
+      {
+        "conditii": {
+          "stare": {
+            "revolta_armura": "da"
+          }
+        },
+        "nod": "l1_a"
+      },
+      "l1"
+    ],
+    "filmLa": "p3",
+    "noduri": {
+      "l1": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Colectorul ridică bâta cu ultimele puteri. O simt cum trece pe lângă capul meu, grea ca un copac care cade.",
+        "urmator": "l2",
+        "imagine": "events/victorie_lovitura_1.png",
+        "_nota": "CIORNĂ (Claude). Decis de autor: după ultimul val, Vale îl răpune pe colector (2 imagini), apoi close-up cu el și 2–3 gânduri; „_a” = imaginile cu armura tatei (starea revolta_armura). Apoi recapitularea pe melodie (4 secunde pe imagine, „Sari peste” în dreapta-jos), patul, perna, filmulețul și sfârșitul Actului 1."
+      },
+      "l2": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Sabia intră. Bâta îi alunecă din mână. Se uită la mine ca și cum n-ar crede ce vede.",
+        "urmator": "l3",
+        "imagine": "events/victorie_lovitura_2.png"
+      },
+      "l3": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Apoi cade în noroi. Și la poartă se face liniște.",
+        "urmator": "c1",
+        "imagine": "events/victorie_lovitura_2.png"
+      },
+      "c1": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "S-a terminat. Mâinile îmi tremură și nu le pot opri.",
+        "urmator": "c2",
+        "imagine": "events/victorie_vale.png"
+      },
+      "c2": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Tata a căzut la copacul mare ca să apere satul ăsta. Acum satul e iar al nostru.",
+        "urmator": "c3",
+        "imagine": "events/victorie_vale.png"
+      },
+      "c3": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Mi-ar fi plăcut să fie aici. Să vadă. Dar poate că vede.",
+        "urmator": [
+          {
+            "conditii": {
+              "stare": {
+                "revolta_armura": "da"
+              }
+            },
+            "nod": "s01a"
+          },
+          "s01"
+        ],
+        "imagine": "events/victorie_vale.png"
+      },
+      "l1_a": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Colectorul ridică bâta cu ultimele puteri. O simt cum trece pe lângă capul meu, grea ca un copac care cade.",
+        "urmator": "l2_a",
+        "imagine": "events/victorie_lovitura_1_armura.png"
+      },
+      "l2_a": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Sabia intră. Bâta îi alunecă din mână. Se uită la mine ca și cum n-ar crede ce vede.",
+        "urmator": "l3_a",
+        "imagine": "events/victorie_lovitura_2_armura.png"
+      },
+      "l3_a": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Apoi cade în noroi. Și la poartă se face liniște.",
+        "urmator": "c1_a",
+        "imagine": "events/victorie_lovitura_2_armura.png"
+      },
+      "c1_a": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "S-a terminat. Mâinile îmi tremură și nu le pot opri.",
+        "urmator": "c2_a",
+        "imagine": "events/victorie_vale_armura.png"
+      },
+      "c2_a": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Port platoșa tatei. Și, pentru prima dată, nu mi se mai pare prea mare pentru mine.",
+        "urmator": "c3_a",
+        "imagine": "events/victorie_vale_armura.png"
+      },
+      "c3_a": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Mi-ar fi plăcut să fie aici. Să vadă. Dar poate că vede.",
+        "urmator": [
+          {
+            "conditii": {
+              "stare": {
+                "revolta_armura": "da"
+              }
+            },
+            "nod": "s01a"
+          },
+          "s01"
+        ],
+        "imagine": "events/victorie_vale_armura.png"
+      },
+      "s01": {
+        "imagine": "events/victorie_poarta.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s02",
+        "efecte": {
+          "muzica": "final"
+        },
+        "_nota": "Decis de autor: recapitularea, cu melodia de final (sunete/muzica/final.mp3, 3:42) pe fundal: 10 imagini ale victoriei, apoi 45 din tot jocul, câte 4 secunde (55 × 4 = 3:40). „Sari peste” duce la pat."
+      },
+      "s01a": {
+        "imagine": "events/victorie_poarta_armura.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s02",
+        "efecte": {
+          "muzica": "final"
+        }
+      },
+      "s02": {
+        "imagine": "events/victorie_sateni.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": [
+          {
+            "conditii": {
+              "stare": {
+                "revolta_armura": "da"
+              }
+            },
+            "nod": "s03a"
+          },
+          "s03"
+        ]
+      },
+      "s03": {
+        "imagine": "events/victorie_miriam.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s04"
+      },
+      "s03a": {
+        "imagine": "events/victorie_miriam_armura.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s04"
+      },
+      "s04": {
+        "imagine": "events/victorie_steag.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s05"
+      },
+      "s05": {
+        "imagine": "events/victorie_clopot.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s06"
+      },
+      "s06": {
+        "imagine": "events/victorie_bram.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s07"
+      },
+      "s07": {
+        "imagine": "events/victorie_marginea.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s08"
+      },
+      "s08": {
+        "imagine": "events/victorie_kaia.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s09"
+      },
+      "s09": {
+        "imagine": "events/victorie_cimitir.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s10"
+      },
+      "s10": {
+        "imagine": "events/victorie_fereastra.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s11"
+      },
+      "s11": {
+        "imagine": "events/micul_dejun.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s12"
+      },
+      "s12": {
+        "imagine": "events/acoperis_reparat.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s13"
+      },
+      "s13": {
+        "imagine": "events/bram_fier_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s14"
+      },
+      "s14": {
+        "imagine": "events/poarta_fier_recuperat.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s15"
+      },
+      "s15": {
+        "imagine": "events/kaia_intalnire_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s16"
+      },
+      "s16": {
+        "imagine": "events/kaia_tabara.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s17"
+      },
+      "s17": {
+        "imagine": "events/taverna_scandal_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s18"
+      },
+      "s18": {
+        "imagine": "events/finn_butuc.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s19"
+      },
+      "s19": {
+        "imagine": "events/finn_eliberat_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s20"
+      },
+      "s20": {
+        "imagine": "events/agnes_camera_3.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s21"
+      },
+      "s21": {
+        "imagine": "events/vis_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s22"
+      },
+      "s22": {
+        "imagine": "events/pivnita_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s23"
+      },
+      "s23": {
+        "imagine": "events/finn_vindecare_3.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s24"
+      },
+      "s24": {
+        "imagine": "events/kaia_capcane_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s25"
+      },
+      "s25": {
+        "imagine": "events/kaia_ember_alifie.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s26"
+      },
+      "s26": {
+        "imagine": "events/kaia_amintire_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s27"
+      },
+      "s27": {
+        "imagine": "events/inel_primit.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s28"
+      },
+      "s28": {
+        "imagine": "events/roderick_lumanari_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s29"
+      },
+      "s29": {
+        "imagine": "events/roderick_locul_4.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s30"
+      },
+      "s30": {
+        "imagine": "events/vis_2_5.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s31"
+      },
+      "s31": {
+        "imagine": "events/miriam_cina_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s32"
+      },
+      "s32": {
+        "imagine": "events/antrenament_lovitura.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s33"
+      },
+      "s33": {
+        "imagine": "events/bram_forja_3.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s34"
+      },
+      "s34": {
+        "imagine": "events/lumina_padure_3.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s35"
+      },
+      "s35": {
+        "imagine": "events/bram_cufar.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s36"
+      },
+      "s36": {
+        "imagine": "events/elian_secret_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s37"
+      },
+      "s37": {
+        "imagine": "events/toiag_cristal_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s38"
+      },
+      "s38": {
+        "imagine": "events/kaia_soim_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s39"
+      },
+      "s39": {
+        "imagine": "events/kaia_baza_2.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s40"
+      },
+      "s40": {
+        "imagine": "events/paine_vaduve_4.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s41"
+      },
+      "s41": {
+        "imagine": "events/steag_roderick.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s42"
+      },
+      "s42": {
+        "imagine": "events/finn_lada_4.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s43"
+      },
+      "s43": {
+        "imagine": "events/finn_cimitir_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s44"
+      },
+      "s44": {
+        "imagine": "events/vis_4_4.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s45"
+      },
+      "s45": {
+        "imagine": "events/finn_custi_3.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s46"
+      },
+      "s46": {
+        "imagine": "events/elian_cimitir_3.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s47"
+      },
+      "s47": {
+        "imagine": "events/drum_plecare.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s48"
+      },
+      "s48": {
+        "imagine": "events/drum_foc_1.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s49"
+      },
+      "s49": {
+        "imagine": "events/drum_pod.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s50"
+      },
+      "s50": {
+        "imagine": "events/drum_rapa.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s51"
+      },
+      "s51": {
+        "imagine": "events/drum_mana.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s52"
+      },
+      "s52": {
+        "imagine": "events/drum_acasa.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s53"
+      },
+      "s53": {
+        "imagine": "events/revolta_foc.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s54"
+      },
+      "s54": {
+        "imagine": "events/revolta_cuvant.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "s55"
+      },
+      "s55": {
+        "imagine": "events/finala_corn.png",
+        "durata": 4000,
+        "trecere": 800,
+        "sari": "p1",
+        "urmator": "p1"
+      },
+      "p1": {
+        "imagine": "events/victorie_pat.png",
+        "durata": 5000,
+        "trecere": 1500,
+        "urmator": "p2",
+        "efecte": {
+          "panaLaOra": "23:00"
+        },
+        "_nota": "Decis de autor: imaginile de după recapitulare nu se pot sări: Vale doarme, apoi fața lui pe pernă, apoi filmulețul în care fața lui trece în ochiul dragonului."
+      },
+      "p2": {
+        "imagine": "events/victorie_perna.png",
+        "durata": 5000,
+        "trecere": 1500,
+        "urmator": "p3"
+      },
+      "p3": {
+        "video": "events/victorie_dragon.mp4",
+        "tine": 2500,
+        "faraVideo": "p4",
+        "urmator": "p4",
+        "grupGalerie": "Finalul: victoria"
+      },
+      "p4": {
+        "text": "Sfârșitul Actului 1",
+        "_nota": "CIORNĂ (Claude). TODO (de discutat cu autorul): ce se schimbă în satul eliberat după final (orcii, taxa, poarta).",
+        "alegeri": [
+          {
+            "text": "(Continuă)",
+            "inchide": true,
+            "efecte": {
+              "muzica": null,
+              "stare": {
+                "satul": "eliberat"
+              },
+              "panaLaOra": "08:00",
+              "mergi": "casa.camera_vale"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "final_infrangere": {
+    "_nota": "Decis de autor: înfrângerea în lupta finală: colectorul râde deasupra lui Vale și ridică bâta (2 imagini, prin ochii lui Vale), apoi „Reia din dimineața revoltei” sau „Joc nou”. Replicile: CIORNĂ (Claude).",
+    "grup": "Finalul: înfrângerea",
+    "partener": null,
+    "start": "i1",
+    "noduri": {
+      "i1": {
+        "vorbitor": "orc_colector",
+        "emotie": "rade",
+        "text": "Atât ai putut, omulețule? Atât?",
+        "imagine": "events/infrangere_1.png",
+        "urmator": "i2"
+      },
+      "i2": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Bâta se ridică deasupra mea. Ultimul lucru pe care îl văd e cerul cenușiu de deasupra porții.",
+        "imagine": "events/infrangere_2.png",
+        "alegeri": [
+          {
+            "text": "Reia din dimineața revoltei",
+            "inchide": true,
+            "efecte": {
+              "reia": "revolta"
+            }
+          },
+          {
+            "text": "Joc nou",
+            "inchide": true,
+            "efecte": {
+              "jocNou": true
+            }
+          }
+        ]
       }
     }
   }

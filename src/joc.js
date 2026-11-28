@@ -1155,6 +1155,18 @@ const joc = {
       // nimic de șters
     }
   },
+  // „Reia din dimineața revoltei” (decis de autor): jocul se întoarce în clipa ținută minte cu efectul „retine”
+  // (chiar înainte de lupta finală) și lupta pornește din nou; fără ea, joc nou
+  reiaInstantaneu(id) {
+    const copie = stare.instantanee?.[id];
+    if (!copie?.stare) return joc.jocNou();
+    const instantanee = stare.instantanee;
+    stare = { ...JSON.parse(JSON.stringify(copie.stare)), instantanee };
+    dialog.inchide();
+    salveaza();
+    afiseaza();
+    aplicaEfecte(copie.apoi, joc);
+  },
   jocNou() {
     // Momentele ținute minte pentru „Resetează” sunt din jocul vechi: nu trebuie să ducă înapoi în el
     joc.uitaInainteDeMisiuni();

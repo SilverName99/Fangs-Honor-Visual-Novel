@@ -60,6 +60,19 @@ const efecte = {
   },
   // Vale se îmbracă cu ce are, oriunde ar fi (rucsac sau cufăr): în zorii revoltei, tot echipamentul tatei (decis de
   // autor). Piesa se scoate de unde era, ca să nu rămână și acolo; ce era pe slot trece în rucsac sau în cufăr
+  // Muzica pornită dintr-o replică (finalul Actului 1, decis de autor: melodia de sub recapitulare); null o oprește și
+  // întoarce ambianța locului
+  muzica: (v, joc) => joc.sunet.muzica(v || null, { repetat: false }),
+  // Jocul se ține minte în clipa asta, în salvare, ca să se poată relua de aici (dimineața revoltei, decis de autor:
+  // după o înfrângere în lupta finală, „Reia din dimineața revoltei”)
+  // „retine: { id, apoi }”: „apoi” = efectele de după reluare (lupta finală pornește din nou)
+  retine: (v, joc) => {
+    const { instantanee, ...rest } = joc.stare;
+    const { id, apoi } = typeof v === 'string' ? { id: v } : v;
+    joc.stare.instantanee = { ...(instantanee || {}), [id]: { stare: JSON.parse(JSON.stringify(rest)), apoi } };
+  },
+  reia: (v, joc) => setTimeout(() => joc.reiaInstantaneu(v), 0),
+  jocNou: (v, joc) => setTimeout(() => joc.jocNou(), 0),
   imbracaTot: (v, joc) => {
     const s = joc.stare;
     for (const id of [].concat(v)) {

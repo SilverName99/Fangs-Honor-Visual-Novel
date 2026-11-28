@@ -2521,6 +2521,26 @@
         "grup": "Al cincilea vis",
         "nod": "p73"
       }
+    },
+    {
+      "id": "final_victorie",
+      "manual": true,
+      "grup": "Finalul: victoria",
+      "grup_en": "The Ending: Victory",
+      "nume": "Finalul: victoria",
+      "nume_en": "The Ending: Victory",
+      "dialog": "final_victorie",
+      "repetare": "mereu"
+    },
+    {
+      "id": "final_infrangere",
+      "manual": true,
+      "repetare": "mereu",
+      "grup": "Finalul: înfrângerea",
+      "grup_en": "The Ending: Defeat",
+      "nume": "Finalul: înfrângerea",
+      "nume_en": "The Ending: Defeat",
+      "dialog": "final_infrangere"
     }
   ]
 }

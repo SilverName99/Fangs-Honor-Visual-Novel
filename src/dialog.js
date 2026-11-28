@@ -49,6 +49,12 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
   const ochi = Object.assign(document.createElement('button'), { className: 'buton-ochi' });
   ochi.append(Object.assign(div('icon-hud icon-ochi'), { textContent: '👁' }));
   const ascuns = () => el.classList.contains('ascuns-text');
+  // „Sari peste” (recapitularea de la final): apare doar la replicile cu „sari”
+  const butonSari = document.createElement('button');
+  butonSari.className = 'buton buton-mic-meniu sari-dialog';
+  butonSari.textContent = t('Sari peste');
+  butonSari.hidden = true;
+  el.append(butonSari);
   ochi.onclick = (e) => {
     e.stopPropagation();
     el.classList.toggle('ascuns-text');
@@ -293,6 +299,13 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     // „durata” (ochiul de dragon din vis, decis de autor): imaginea stă doar câteva secunde, fără text și fără
     // portrete, apoi discuția trece singură mai departe; ceasul pornește abia când se vede imaginea
     el.classList.toggle('fara-caseta', !!nod.durata || (cuFilm && !nod.text));
+    // „sari” la replică: butonul „Sari peste”, în dreapta-jos, duce direct la replica aceea (recapitularea de la
+    // finalul Actului 1, decis de autor: imaginile care trec singure, pe melodie)
+    butonSari.hidden = !nod.sari;
+    butonSari.onclick = (e) => {
+      e.stopPropagation();
+      if (activ?.nod === nod) arataNod(nod.sari);
+    };
     if (nod.durata) {
       const porneste = () => setTimeout(() => activ?.nod === nod && arataNod(urmatorul(nod)), nod.durata);
       if (el.classList.contains('asteapta-imaginea')) activ.dupaImagine = porneste;
@@ -449,6 +462,8 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     if (el.classList.contains('asteapta-imaginea')) return;
     // Cât se descarcă filmulețul visului (un refresh chiar la începutul visului: nicio replică arătată încă), nimic
     if (activ?.asteaptaFilmul || !activ?.nod) return;
+    // Recapitularea de la final trece singură, pe melodie: un clic sau o tastă n-o grăbesc, doar „Sari peste”
+    if (activ.nod.sari) return;
     if (activ && !activ.alegeri.length) arataNod(urmatorul(activ.nod));
   }
 

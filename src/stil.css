@@ -3183,6 +3183,16 @@ svg.zone {
   height: 100%;
   object-fit: contain;
 }
+/* „Sari peste” peste recapitularea de la finalul Actului 1 (decis de autor): în dreapta-jos, peste imagini */
+.dialog > .sari-dialog {
+  position: absolute;
+  right: 40px;
+  bottom: 36px;
+  z-index: 21;
+}
+.dialog > .sari-dialog[hidden] {
+  display: none;
+}
 /* Ochiul din dialog (cerut de autor): în colțul stânga-jos; ascunde chenarul, portretele și umbra de peste scenă */
 .dialog > .buton-ochi {
   position: absolute;
