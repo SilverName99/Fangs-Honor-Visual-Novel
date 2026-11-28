@@ -28669,7 +28669,7 @@
     }
   },
   "finala_colector": {
-    "_nota": "CIORNĂ (Claude). Decis de autor: lupta finală, înainte de ultimul val: colectorul vine singur, furios, iar apoi intră cu ai lui.",
+    "_nota": "CIORNĂ (Claude). Decis de autor: lupta finală, înainte de ultimul val: colectorul, peste 2 imagini (cerut de autor: întâi close-up-ul, apoi el venind singur prin poartă), iar apoi intră cu ai lui.",
     "grup": "Lupta finală: între valuri",
     "partener": null,
     "start": "a",
@@ -28678,29 +28678,37 @@
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Prin poarta deschisă iese colectorul. Singur. Cu bâta în mână și cu fața strâmbată de furie.",
-        "urmator": "b",
-        "imagine": "events/finala_colector.png"
+        "text": "Un urlet acoperă zgomotul luptei. Îl cunosc. Îl aud în fiecare săptămână, la ușa noastră.",
+        "imagine": "events/finala_colector.png",
+        "urmator": "b"
       },
       "b": {
         "vorbitor": "orc_colector",
         "emotie": "suparat",
         "text": "Omulețule! Ani de zile v-am lăsat satul în viață. Și așa îmi mulțumești?",
-        "urmator": "c",
-        "imagine": "events/finala_colector.png"
+        "imagine": "events/finala_colector.png",
+        "urmator": "c"
       },
       "c": {
         "vorbitor": "vale",
-        "emotie": "suparat",
-        "text": "Satul nu era al tău, ca să ni-l lași.",
-        "urmator": "d",
-        "imagine": "events/finala_colector.png"
+        "gand": true,
+        "emotie": "normal",
+        "text": "Colectorul iese prin poarta deschisă. Singur, cu bâta în mână, printre orcii căzuți.",
+        "imagine": "events/finala_colector_2.png",
+        "urmator": "d"
       },
       "d": {
+        "vorbitor": "vale",
+        "emotie": "suparat",
+        "text": "Satul nu era al tău, ca să ni-l lași.",
+        "imagine": "events/finala_colector_2.png",
+        "urmator": "e"
+      },
+      "e": {
         "vorbitor": "orc_colector",
         "emotie": "rade",
         "text": "Atunci o să-l iau înapoi. Bucată cu bucată.",
-        "imagine": "events/finala_colector.png"
+        "imagine": "events/finala_colector_2.png"
       }
     }
   }
