@@ -4617,36 +4617,79 @@ svg.zone {
 .ecran-prolog.cu-meniu .butoane-prolog {
   display: none;
 }
-.ecran-prolog.cu-meniu .fata-coperta {
-  cursor: default;
+/* Sub meniu, cartea nu răspunde la mouse (cerut de autor: fără strălucirea de la hover) și stă în dreapta panoului;
+   la „Joc nou” panoul pleacă, iar cartea alunecă la mijloc (aceeași trecere ca la deschidere) */
+.ecran-prolog.cu-meniu .coperta-prolog {
+  pointer-events: none;
+}
+.ecran-prolog.cu-meniu .cadru-prolog.inchisa {
+  transform: translateY(-75px) scale(0.8) translateX(80px);
+}
+/* „Joc nou”: îndemnul și butoanele cărții apar încet, după ce panoul a plecat și cartea a ajuns la mijloc */
+.ecran-prolog.dupa-meniu .indemn-prolog {
+  animation: apare-dupa-meniu 0.9s ease 0.8s both, pulseaza-indemn 2.4s ease-in-out 1.7s infinite;
+}
+.ecran-prolog.dupa-meniu .butoane-prolog {
+  animation: apare-dupa-meniu 0.9s ease 0.8s both;
+}
+@keyframes apare-dupa-meniu {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* „Continuă”: masa și cartea se sting încet peste joc */
+.ecran-prolog.se-inchide {
+  pointer-events: none;
+  animation: prolog-se-inchide 1.2s ease-in-out forwards;
+}
+@keyframes prolog-se-inchide {
+  to {
+    opacity: 0;
+  }
+}
+/* Panoul din stânga (cerut de autor): 40% din ecran, albicios și străveziu, cu butoanele pe el */
+.meniu-principal.pleaca {
+  opacity: 0;
+  transform: translateX(-60px);
+  pointer-events: none;
 }
 .meniu-principal {
+  transition: opacity 0.6s ease, transform 0.6s ease;
   position: absolute;
-  left: 120px;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  box-sizing: border-box;
   z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
-  padding: 70px 70px;
-  background: radial-gradient(closest-side, rgba(10, 6, 2, 0.72) 0%, rgba(10, 6, 2, 0.45) 65%, transparent 100%);
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 50px;
+  background: linear-gradient(to right, rgba(252, 246, 232, 0.3), rgba(252, 246, 232, 0.2));
+  backdrop-filter: blur(4px);
+  border-right: 2px solid rgba(236, 201, 106, 0.4);
+  box-shadow: 10px 0 36px rgba(0, 0, 0, 0.35);
 }
 .titlu-meniu-principal {
-  max-width: 420px;
-  margin-bottom: 14px;
+  max-width: 560px;
+  margin-bottom: 18px;
   text-align: center;
-  font: 600 58px/1.1 'Dancing Script', cursive;
+  font: 600 64px/1.1 'Dancing Script', cursive;
   color: #ecc96a;
-  text-shadow: 0 2px 0 #4f3409, 0 0 22px rgba(255, 210, 120, 0.35);
+  text-shadow: 0 2px 0 #4f3409, 0 0 3px #2a1a06, 0 0 18px rgba(20, 10, 2, 0.75);
 }
+/* Până se încarcă pergamentul (ui_meniu_buton.png); cu el, lățimea și forma vin din imagine (uiGrafica.js) */
 .meniu-principal .buton-meniu-principal {
-  min-width: 300px;
+  min-width: 340px;
 }
 .meniu-principal .limba-meniu-principal {
-  margin-top: 18px;
-  transform: scale(0.85);
+  margin-top: 16px;
 }
 
 /* ---------- Sfârșitul Actului I (cerut de autor): ecran negru, apoi titlul, scris frumos cu auriu ---------- */

@@ -370,14 +370,20 @@ export function creeazaPrologul(parinte, joc) {
     if ((e.key === 'Enter' || e.key === ' ') && inchisa) deschideCartea();
   }
 
-  function inchide() {
+  // „lin” (cerut de autor: „Continuă” din meniul principal fără tăietură): masa și cartea se sting încet peste joc,
+  // care e deja desenat dedesubt; tastele și clicurile trec la joc de îndată ce începe stingerea
+  function inchide({ lin = false } = {}) {
     if (!el) return;
-    el.remove();
+    const vechi = el;
     el = null;
     meniu = null;
     animatie = false;
     removeEventListener('keydown', taste, true);
     joc.sunet.muzica(null);
+    if (lin) {
+      vechi.classList.add('se-inchide');
+      setTimeout(() => vechi.remove(), 1300);
+    } else vechi.remove();
     const dupa = laFinal;
     laFinal = null;
     dupa?.();
@@ -412,8 +418,15 @@ export function creeazaPrologul(parinte, joc) {
     meniu = null;
     recitire = false;
     laFinal = dupa || null;
-    el.querySelector('.meniu-principal')?.remove();
+    // Trecerea lină (cerut de autor): panoul se stinge spre stânga, cartea alunecă la mijloc, iar îndemnul și
+    // butoanele cărții apar încet după ea
+    const panou = el.querySelector('.meniu-principal');
+    if (panou) {
+      panou.classList.add('pleaca');
+      setTimeout(() => panou.remove(), 700);
+    }
     el.classList.remove('cu-meniu');
+    el.classList.add('dupa-meniu');
     butoane();
   }
 
@@ -446,7 +459,7 @@ export function creeazaPrologul(parinte, joc) {
     );
     el.querySelector('.butoane-prolog').append(
       buton('buton-mic-meniu comuta-carte', '', schimbaLimba),
-      buton('buton-mic-meniu inchide-carte', '', inchide),
+      buton('buton-mic-meniu inchide-carte', '', () => inchide()),
       butonMuzica(),
     );
     // Ecranul complet, ca în joc, în colțul dreapta-sus (cerut de autor)

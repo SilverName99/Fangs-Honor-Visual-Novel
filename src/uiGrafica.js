@@ -10,12 +10,22 @@ const SELECTOR_BUTON_PANOU =
   '.panou-actiune .buton.buton-mic-meniu,.panou-anunt .buton.buton-mic-meniu,' +
   '.panou-tafl-miza .buton.buton-mic-meniu:not(.buton-intrebare),.panou-tafl .buton.buton-mic-meniu';
 const LATIME_BUTON_PANOU = 300;
+// Și butoanele meniului principal (cerut de autor: întinse arătau turtite), puțin mai late, iar „English / Română” mai mic
+const SELECTOR_MENIU_PRINCIPAL = '.meniu-principal .buton.buton-meniu-principal';
+const SELECTOR_LIMBA_MENIU_PRINCIPAL = '.meniu-principal .buton.limba-meniu-principal';
+const FORME_PERGAMENT = [
+  [SELECTOR_BUTON_PANOU, LATIME_BUTON_PANOU, 24],
+  [SELECTOR_MENIU_PRINCIPAL, 340, 30],
+  [SELECTOR_LIMBA_MENIU_PRINCIPAL, 230, 24],
+];
+const SELECTOR_FORMA_PERGAMENT = FORME_PERGAMENT.map(([sel]) => sel).join(',');
 function butonPanou(url, img) {
-  return (
-    `${SELECTOR_BUTON_PANOU}{width:${LATIME_BUTON_PANOU}px;height:auto;aspect-ratio:${img.naturalWidth} / ${img.naturalHeight};flex:none;` +
-    `padding:0 ${LATIME_BUTON_PANOU * 0.12}px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;` +
-    `font-size:24px;line-height:1.15;background:url("${url}") center / 100% 100% no-repeat}`
-  );
+  return FORME_PERGAMENT.map(
+    ([selector, latime, font]) =>
+      `${selector}{width:${latime}px;height:auto;aspect-ratio:${img.naturalWidth} / ${img.naturalHeight};flex:none;` +
+      `padding:0 ${latime * 0.12}px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;` +
+      `font-size:${font}px;line-height:1.15;background:url("${url}") center / 100% 100% no-repeat}`,
+  ).join('');
 }
 
 // Lățimea maximă a panoului mic pe scenă (dacă imaginea e mai mare, se micșorează cu tot cu proporții)
@@ -102,7 +112,7 @@ export const ELEMENTE_UI = [
     extra: (url, m, img) =>
       '.buton.buton-meniu,.buton.buton-meniu:hover,.buton.buton-mic-meniu,.buton.buton-mic-meniu:hover{border:none;border-image:none;border-radius:0;box-shadow:none}' + butonPanou(url, img) },
   { id: 'meniu_buton_hover', nume: 'Meniul: butonul de pergament, cu mouse-ul deasupra', marime: '700 × 220 px, fundal transparent', tip: 'fundal', selector: '.buton.buton-meniu:hover, .buton.buton-mic-meniu:hover, .buton.buton-mic-meniu.ales',
-    extra: (url) => `${SELECTOR_BUTON_PANOU.split(',').map((x) => `${x}:hover`).join(',')}{background-image:url("${url}")}` },
+    extra: (url) => `${SELECTOR_FORMA_PERGAMENT.split(',').map((x) => `${x}:hover`).join(',')}{background-image:url("${url}")}` },
   // Iconițele: până se încarcă, rămâne simbolul din text (care se ascunde când apare imaginea)
   ...[
     ['vale', 'Iconița lui Vale (butonul care deschide panoul lui)'],

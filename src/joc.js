@@ -1294,7 +1294,7 @@ function deschideMeniulPrincipal() {
   if (prologul.deschis()) prologul.inchide();
   const continua = () => {
     if (stare.prolog === 'deschis') return prologul.incepeJocNou(dupaProlog);
-    prologul.inchide();
+    prologul.inchide({ lin: true });
     afiseaza();
     reiaDupaReincarcare();
     arataDeLuat();
@@ -1356,15 +1356,14 @@ function sfarsitActului() {
   ecran.append(titlu);
   ui.append(ecran);
   let gata = false;
+  // Meniul principal se deschide întâi sub ecranul negru, apoi negrul se stinge peste el (fără să se vadă satul între ele)
   const spreMeniu = () => {
     if (gata) return;
     gata = true;
+    afiseaza();
+    deschideMeniulPrincipal();
     ecran.classList.add('se-stinge');
-    setTimeout(() => {
-      ecran.remove();
-      afiseaza();
-      deschideMeniulPrincipal();
-    }, 1500);
+    setTimeout(() => ecran.remove(), 1500);
   };
   setTimeout(() => titlu.classList.add('vizibil'), 2500);
   setTimeout(() => {
