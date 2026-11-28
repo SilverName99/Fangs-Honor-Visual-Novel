@@ -28572,7 +28572,7 @@
     }
   },
   "finala_sobolani_1": {
-    "_nota": "CIORNĂ (Claude). Decis de autor: lupta finală, înainte de valul 2: șobolanii ies din pământ (2 cu gheare, unul care scuipă).",
+    "_nota": "CIORNĂ (Claude). Decis de autor: lupta finală, înainte de valul 2: șobolanii ies din pământ (2 cu gheare, unul care scuipă) și spun, ca șobolanii (docs/lore.md), că au stat ascunși, gata pentru orice, trimiși de Stăpânul-oaselor (Narco), ca să-i ajute pe orci.",
     "grup": "Lupta finală: între valuri",
     "partener": null,
     "start": "a",
@@ -28582,21 +28582,42 @@
         "gand": true,
         "emotie": "normal",
         "text": "Pământul de lângă zid se umflă și crapă. Din el ies șobolani cât câinii, cu ochii roșii.",
-        "urmator": "b",
-        "imagine": "events/finala_sobolani_1.png"
+        "imagine": "events/finala_sobolani_1.png",
+        "urmator": "b"
       },
       "b": {
         "vorbitor": "sobolan_scuipa",
         "emotie": "rade",
-        "text": "Om-lucru! Om-lucru vine la noi, da-da! Stăpânul-oaselor vrea satul, vrea-vrea! Ssss!",
-        "urmator": "c",
-        "imagine": "events/finala_sobolani_1.png"
+        "text": "Ssss! Om-lucru! Om-lucru de la pivniță, da-da! Ne ține minte, ne ține minte!",
+        "imagine": "events/finala_sobolani_1.png",
+        "urmator": "c"
       },
       "c": {
+        "vorbitor": "sobolan_gheare",
+        "emotie": "normal",
+        "text": "Cei-mulți au stat sub pământ, au așteptat, au ascultat. Zile-zile, nopți-nopți. Ssss!",
+        "imagine": "events/finala_sobolani_1.png",
+        "urmator": "d"
+      },
+      "d": {
+        "vorbitor": "sobolan_scuipa",
+        "emotie": "rade",
+        "text": "Stăpânul-oaselor a zis: stați jos, stați gata, pentru când oamenii-lucruri se ridică. Și oamenii-lucruri s-au ridicat, da-da!",
+        "imagine": "events/finala_sobolani_1.png",
+        "urmator": "e"
+      },
+      "e": {
+        "vorbitor": "sobolan_gheare",
+        "emotie": "rade",
+        "text": "Acum cei-mulți ies sus! Mușcă-mușcă, rupe-rupe! Stăpânul-oaselor vrea satul. Vrea și morții lui, vrea-vrea!",
+        "imagine": "events/finala_sobolani_1.png",
+        "urmator": "f"
+      },
+      "f": {
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Deci au venit și ei. Alături de orci.",
+        "text": "Deci au stat tot timpul sub picioarele noastre. Și au așteptat ziua asta.",
         "imagine": "events/finala_sobolani_1.png"
       }
     }
