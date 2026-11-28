@@ -7048,59 +7048,34 @@
               "revolta": "pornita"
             }
           },
-          "sfat": "Le pot spune de la 8/10 încredere. Îi chem ziua, iar ei vin la noapte (23–05) la locul de campare. Când e acolo măcar încă unul care luptă (domnul Bram, fratele Elian sau unchiul), vorbesc cu Kaia.",
-          "sfat_en": "I can tell them once their trust reaches 8/10. I invite them during the day, and they come that night (23–05) to the Campsite. When at least one more fighter is there (Mr. Bram, Brother Elian or my uncle), I talk to Kaia.",
+          "sfat": "Le pot spune de la 8/10 încredere. Îi chem ziua, iar ei vin la noapte (23–05) la locul de campare. Când sunt gata, vorbesc cu Kaia: seara, la foc, sau noaptea, cu cei care au venit. Cu cât suntem mai mulți, cu atât mai bine.",
+          "sfat_en": "I can tell them once their trust reaches 8/10. I invite them during the day, and they come that night (23–05) to the Campsite. When I’m ready, I talk to Kaia: in the evening by the fire, or at night with those who came. The more of us, the better.",
           "predare": {
             "text": "Kaia... a venit vremea?",
             "text_en": "Kaia... is it time?",
             "nod": "rn1",
             "conditii": {
               "loc": "padure/campsite",
-              "moment": [
-                "noaptea"
-              ],
               "oricare": [
                 {
-                  "noapteaDupa": {
-                    "marcaj": "chemat_fierar",
-                    "de": "23:00",
-                    "pana": "05:00"
-                  }
+                  "moment": [
+                    "noaptea"
+                  ]
                 },
                 {
-                  "noapteaDupa": {
-                    "marcaj": "chemat_mag",
-                    "de": "23:00",
-                    "pana": "05:00"
-                  }
-                },
-                {
-                  "noapteaDupa": {
-                    "marcaj": "chemat_soldat",
-                    "de": "23:00",
-                    "pana": "05:00"
+                  "ora": {
+                    "min": "18:00",
+                    "max": "22:59"
                   }
                 }
               ]
-            }
+            },
+            "_nota": "Decis de autor: și fără nimeni chemat (doar Vale și Kaia): seara, la foc, sau noaptea, cu cei chemați (Kaia doarme noaptea dacă nu vine nimeni)."
           },
           "indiciu": {
             "text": "Despre revoltă...",
             "text_en": "About the uprising...",
-            "nod": [
-              {
-                "nod": "rev_doar_finn",
-                "conditii": {
-                  "loc": "padure/campsite",
-                  "moment": [
-                    "noaptea"
-                  ]
-                }
-              },
-              {
-                "nod": "rev_ind"
-              }
-            ]
+            "nod": "rev_ind"
           }
         }
       ],
@@ -7108,7 +7083,7 @@
         "text": "Satul se ridică împotriva orcilor.",
         "text_en": "The village rises against the orcs."
       },
-      "_nota": "Decis de autor (planul în docs/misiuni.md, „Revolta”): de la Kaia, după „Baza”. Bucățile (Bram, Elian, Roderick, Finn) se bifează când îi spui de revoltă, de la 8/10; cine nu mai poate ajunge la 8/10 apare tăiat. Invitația pune „chemat_<id>”, iar el vine noaptea de după (23–05) la foc. Kaia, noaptea, cu măcar încă unul care luptă (ales de Claude: Finn nu luptă, deci nu ajunge singur): „Pornim revolta?”. Da = fără întoarcere: imaginile, zorii, cuvântul; „revolta: pornita”. Lupta finală și finalurile: TODO, de discutat."
+      "_nota": "Decis de autor (planul în docs/misiuni.md, „Revolta”): de la Kaia, după „Baza”. Bucățile (Bram, Elian, Roderick, Finn) se bifează când îi spui de revoltă, de la 8/10; cine nu mai poate ajunge la 8/10 apare tăiat. Invitația pune „chemat_<id>”, iar el vine noaptea de după (23–05) la foc. Kaia, seara la foc sau noaptea, cu cei chemați: „Pornim revolta?”; decis de autor: se poate și doar cu Vale și Kaia (fără „pierderea fără recruți”). Da = fără întoarcere: imaginile, zorii, cuvântul; „revolta: pornita”. Lupta finală și finalurile: TODO, de discutat."
     }
   ]
 }

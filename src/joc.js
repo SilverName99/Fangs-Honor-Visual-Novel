@@ -1072,6 +1072,7 @@ const joc = {
   conditii: (c) => verifica(c, context(stare)),
   // Pentru panoul debug (misiunile pornite direct, contoarele)
   aplicaEfecte: (e) => aplicaEfecte(e, joc),
+  sfarsitActului: () => sfarsitActului(),
   // O singură replică a unui personaj, ca un dialog scurt (orcii de la masa de zaruri)
   replica(cine, emotie, text) {
     dialog.porneste({ partener: cine, start: 'r', noduri: { r: { vorbitor: cine, emotie, text } } });
@@ -1273,15 +1274,100 @@ addEventListener('click', (e) => e.target.closest?.('.buton, .alegere') && !e.ta
 const carte = creeazaCarte(ui, joc);
 const prologul = creeazaPrologul(ui, joc);
 // La un joc nou, cartea se închide cu „Începe povestea” sau „Sari peste”, și de atunci nu mai apare singură
+function dupaProlog() {
+  stare.prolog = 'citit';
+  salveaza();
+  // Apoi Vale se trezește din coșmar, cu gândurile lui (cerut de autor: o mică introducere, nu direct în cameră)
+  if (dialoguri.inceput_joc && !dialog.activ()) dialog.porneste(dialoguri.inceput_joc);
+}
 function deschidePrologul() {
-  prologul.deschide({
-    laFinal: () => {
-      stare.prolog = 'citit';
-      salveaza();
-      // Apoi Vale se trezește din coșmar, cu gândurile lui (cerut de autor: o mică introducere, nu direct în cameră)
-      if (dialoguri.inceput_joc && !dialog.activ()) dialog.porneste(dialoguri.inceput_joc);
+  prologul.deschide({ laFinal: dupaProlog });
+}
+
+// Meniul principal (cerut de autor): la pornire și după finalul Actului I. Aceeași masă și aceeași carte închisă ca la
+// prolog, cu butoanele în stânga și comutatorul de limbă; „Joc nou” lasă cartea pe masă, gata de deschis.
+// „Continuă” apare doar când e o salvare; dacă jocul se oprise chiar în carte, o redeschide de acolo
+let aSalvare = !!salvata;
+function deschideMeniulPrincipal() {
+  if (prologul.deschis()) prologul.inchide();
+  const continua = () => {
+    if (stare.prolog === 'deschis') return prologul.incepeJocNou(dupaProlog);
+    prologul.inchide();
+    afiseaza();
+    reiaDupaReincarcare();
+    arataDeLuat();
+  };
+  const nou = () => {
+    joc.uitaInainteDeMisiuni();
+    stare = stareNoua(cfg);
+    stare.prolog = 'deschis';
+    ecranInventar.inchide();
+    dialog.inchide();
+    salveaza();
+    aSalvare = true;
+    afiseaza();
+    prologul.incepeJocNou(dupaProlog);
+  };
+  const butoane = () => [
+    ...(aSalvare ? [{ text: t('Continuă'), clic: continua }] : []),
+    {
+      text: t('Joc nou'),
+      clic: () => {
+        if (!aSalvare || stare.prolog === 'deschis') return nou();
+        intreaba(t('Începi un joc nou? Progresul de acum se pierde (dacă nu l-ai salvat într-un fișier).'), t('Joc nou'), t('Renunț')).then((da) => da && nou());
+      },
     },
-  });
+    {
+      text: t('Încarcă joc'),
+      clic: async () => {
+        try {
+          stare = await salvare.importa();
+          joc.uitaInainteDeMisiuni();
+          salveaza();
+          aSalvare = true;
+          prologul.inchide();
+          afiseaza();
+          reiaDupaReincarcare();
+          mesaj(t('Salvarea a fost încărcată.'));
+        } catch (e) {
+          mesaj(e.message);
+        }
+      },
+    },
+    { text: t('Galerie'), clic: () => deschideMeniul({ doar: 'galerie' }) },
+    { text: t('Opțiuni'), clic: () => deschideMeniul({ doar: 'optiuni' }) },
+  ];
+  prologul.deschide({ meniu: { titlu: () => t('Fangs&Honor: Recuperarea satului'), butoane } });
+}
+
+// Sfârșitul Actului I (cerut de autor): după filmulețul cu ochiul de dragon, ecranul stă negru câteva secunde, apoi
+// apare titlul, auriu; apoi meniul principal. Vale rămâne acasă, dimineața, în satul eliberat (salvarea merge mai departe)
+function sfarsitActului() {
+  dialog.inchide();
+  stare.reluare = null;
+  stare.scena = 'casa.camera_vale';
+  salveaza();
+  const ecran = div('sfarsit-act');
+  const titlu = div('titlu-sfarsit-act', t('Sfârșitul Actului I'));
+  ecran.append(titlu);
+  ui.append(ecran);
+  let gata = false;
+  const spreMeniu = () => {
+    if (gata) return;
+    gata = true;
+    ecran.classList.add('se-stinge');
+    setTimeout(() => {
+      ecran.remove();
+      afiseaza();
+      deschideMeniulPrincipal();
+    }, 1500);
+  };
+  setTimeout(() => titlu.classList.add('vizibil'), 2500);
+  setTimeout(() => {
+    ecran.classList.add('poate-continua');
+    ecran.onclick = spreMeniu;
+  }, 4500);
+  setTimeout(spreMeniu, 9500);
 }
 const zaruri = creeazaZaruri(ui, joc);
 const tafl = creeazaTafl(ui, joc);
@@ -1352,14 +1438,16 @@ function arataDeLuat() {
 
 // Meniul (decis de autor): o tablă de lemn atârnată, cu 6 butoane de pergament în grilă 2×3, fiecare cu iconița lui.
 // Galeria și Opțiunile se deschid în aceeași fereastră, cu „Înapoi” spre meniu.
-function deschideMeniul() {
-  const fundal = div('acoperitor ecran-meniu');
+// „doar”: deschis din meniul principal, doar cu Galeria sau Opțiunile; „Înapoi” îl închide, iar muzica rămâne a mesei
+function deschideMeniul({ doar } = {}) {
+  // Din meniul principal stă peste masa cu cartea (prologul e deasupra jocului)
+  const fundal = div(`acoperitor ecran-meniu${doar ? ' peste-prolog' : ''}`);
   const panou = div('panou-meniu-nou');
   // Meniul are melodia lui; la închidere revine ambianța locului
-  sunet.muzica('meniu');
+  if (!doar) sunet.muzica('meniu');
   const inchide = () => {
     fundal.remove();
-    sunet.muzica(null);
+    if (!doar) sunet.muzica(null);
   };
   const optiune = (id, simbol, text, clic) => {
     const b = buton('', 'buton-meniu', clic);
@@ -1396,7 +1484,7 @@ function deschideMeniul() {
     panou.replaceChildren(div('titlu-meniu-nou', t('Meniu')), grila);
   };
   // Butoanele mici din Galerie și Opțiuni folosesc același pergament ca butoanele mari ale meniului
-  const butonInapoi = () => buton(t('← Înapoi'), 'buton-mic-meniu inapoi-meniu', arataMeniul);
+  const butonInapoi = () => buton(t('← Înapoi'), 'buton-mic-meniu inapoi-meniu', doar ? inchide : arataMeniul);
 
   // Galeria: ilustrațiile evenimentelor pe care Vale le-a văzut deja, pe eveniment; un clic le arată mari
   function arataGaleria() {
@@ -1415,7 +1503,8 @@ function deschideMeniul() {
         for (const n of Object.values(d.noduri || {})) if (n.imagine && vazuteSub.has(n.imagine)) adauga(d.grup || id, n.imagine);
     const continut = div('continut-meniu galerie-meniu');
     // Prologul se poate reciti oricând de aici (cerut de autor), fără să strice grila de 6 butoane a meniului
-    continut.append(
+    // Din meniul principal, cartea e chiar pe masă: acolo nu se recitește de aici
+    if (!doar) continut.append(
       buton(t('📜 Cronica Aldariei (prologul)'), 'buton-mic-meniu recitire-prolog', () => {
         inchide();
         prologul.deschide({ recitire: true });
@@ -1533,7 +1622,9 @@ function deschideMeniul() {
     panou.replaceChildren(div('titlu-meniu-nou', t('Opțiuni')), continut, butonInapoi());
   }
 
-  arataMeniul();
+  if (doar === 'galerie') arataGaleria();
+  else if (doar === 'optiuni') arataOptiunile();
+  else arataMeniul();
   fundal.append(panou);
   fundal.onclick = (e) => e.target === fundal && inchide();
   ui.append(fundal);
@@ -1908,11 +1999,17 @@ laSchimbareaLimbii(() => {
   for (const [k, v] of noua) lume.set(k, v);
   afiseaza();
 });
-if (visCerut) pornesteVisulCerut(visCerut);
-else reiaDupaReincarcare();
-// Ce n-a încăput în rucsac înainte de refresh: panoul revine (după lupta sau discuția reluată)
-arataDeLuat();
-if (stare.prolog === 'deschis' && !visCerut) deschidePrologul();
+// La pornire, meniul principal (cerut de autor); nu la testele automate, la scenele deschise din editor, la visele
+// pornite din galerie și în previzualizarea meniului din editor
+const cuMeniuPrincipal = !parametri.has('test') && !scenaCeruta && !visCerut && !parametri.has('meniu');
+if (cuMeniuPrincipal) deschideMeniulPrincipal();
+else {
+  if (visCerut) pornesteVisulCerut(visCerut);
+  else reiaDupaReincarcare();
+  // Ce n-a încăput în rucsac înainte de refresh: panoul revine (după lupta sau discuția reluată)
+  arataDeLuat();
+  if (stare.prolog === 'deschis' && !visCerut) deschidePrologul();
+}
 // La un vis pornit din galerie, panoul debug rămâne închis (s-ar vedea peste filmuleț); se deschide cu F2
 if (parametri.has('debug') && !visCerut) debug.comuta();
 

@@ -73,6 +73,8 @@ const efecte = {
   },
   reia: (v, joc) => setTimeout(() => joc.reiaInstantaneu(v), 0),
   jocNou: (v, joc) => setTimeout(() => joc.jocNou(), 0),
+  // Sfârșitul Actului I: ecranul negru cu titlul auriu, apoi meniul principal
+  sfarsitActului: (v, joc) => setTimeout(() => joc.sfarsitActului(), 0),
   imbracaTot: (v, joc) => {
     const s = joc.stare;
     for (const id of [].concat(v)) {

@@ -55,6 +55,9 @@ export function creeazaPrologul(parinte, joc) {
   let recitire = false;
   let inchisa = true;
   let faraMuzica = false;
+  // Meniul principal (cerut de autor): aceeași masă și aceeași carte închisă, cu butoanele jocului în stânga;
+  // „Joc nou” îl scoate și lasă cartea pe masă, gata de deschis, ca trecerea spre prolog să nu se vadă
+  let meniu = null;
 
   const prolog = () => joc.date.prolog || { capitole: [] };
   const numarFoi = () => Math.ceil(pagini.length / 2);
@@ -257,7 +260,7 @@ export function creeazaPrologul(parinte, joc) {
   // Coperta se întoarce spre stânga în jurul cotorului, iar pe spatele ei e pagina cu titlul; cartea alunecă la
   // mijloc cât se deschide (închisă, coperta stă ea la mijlocul ecranului)
   function deschideCartea() {
-    if (!inchisa || animatie) return;
+    if (!inchisa || animatie || meniu) return;
     inchisa = false;
     joc.sunet.efect('pagina');
     const cadru = el.querySelector('.cadru-prolog');
@@ -350,6 +353,7 @@ export function creeazaPrologul(parinte, joc) {
   function taste(e) {
     if (!el || e.key === 'F2' || e.key === '`') return;
     e.stopImmediatePropagation();
+    if (meniu) return;
     if (e.key === 'ArrowRight') intoarce(1);
     if (e.key === 'ArrowLeft') intoarce(-1);
     if ((e.key === 'Enter' || e.key === ' ') && inchisa) deschideCartea();
@@ -359,12 +363,47 @@ export function creeazaPrologul(parinte, joc) {
     if (!el) return;
     el.remove();
     el = null;
+    meniu = null;
     animatie = false;
     removeEventListener('keydown', taste, true);
     joc.sunet.muzica(null);
     const dupa = laFinal;
     laFinal = null;
     dupa?.();
+  }
+
+  // Butoanele meniului principal vin din joc („meniu.butoane”: text, clic); textul se cere din nou la fiecare desen,
+  // ca la schimbarea limbii să se rescrie. Dedesubt, comutatorul de limbă, ca în carte
+  function deseneazaMeniul() {
+    const panou = el?.querySelector('.meniu-principal');
+    if (!panou || !meniu) return;
+    panou.replaceChildren(
+      div('titlu-meniu-principal', meniu.titlu?.() || ''),
+      ...meniu.butoane().map((b) => buton('buton-mic-meniu buton-meniu-principal', b.text, b.clic)),
+      buton('buton-mic-meniu limba-meniu-principal', LIMBI[limba].alta, schimbaLimbaMeniu),
+    );
+  }
+
+  function schimbaLimbaMeniu() {
+    if (animatie) return;
+    limba = limba === 'ro' ? 'en' : 'ro';
+    salveazaLimba(limba);
+    joc.sunet.efect('pagina');
+    imparte();
+    foaie = 0;
+    arata();
+    deseneazaMeniul();
+  }
+
+  // „Joc nou” din meniul principal: meniul pleacă, iar cartea închisă rămâne pe masă, ca la începutul unui joc nou
+  function incepeJocNou(dupa) {
+    if (!el) return deschide({ laFinal: dupa });
+    meniu = null;
+    recitire = false;
+    laFinal = dupa || null;
+    el.querySelector('.meniu-principal')?.remove();
+    el.classList.remove('cu-meniu');
+    butoane();
   }
 
   // „recitire”: deschis din galerie, doar ca să fie citit; altfel e începutul unui joc nou, iar „laFinal” pornește jocul
@@ -374,6 +413,7 @@ export function creeazaPrologul(parinte, joc) {
     limba = limbaSalvata();
     recitire = !!opt.recitire;
     laFinal = opt.laFinal || null;
+    meniu = opt.meniu || null;
     inchisa = true;
     faraMuzica = false;
     el = div('ecran-carte ecran-prolog inchisa');
@@ -405,6 +445,11 @@ export function creeazaPrologul(parinte, joc) {
       colt.append(ecran);
       el.append(colt);
     }
+    if (meniu) {
+      el.classList.add('cu-meniu');
+      el.append(div('meniu-principal'));
+      deseneazaMeniul();
+    }
     parinte.append(el);
     addEventListener('keydown', taste, true);
     // Cartea are melodia meniului, ca o pauză înainte de poveste
@@ -421,5 +466,5 @@ export function creeazaPrologul(parinte, joc) {
     arata();
   }
 
-  return { deschide, inchide, deschis: () => !!el };
+  return { deschide, inchide, incepeJocNou, deseneazaMeniul, deschis: () => !!el, cuMeniu: () => !!meniu };
 }

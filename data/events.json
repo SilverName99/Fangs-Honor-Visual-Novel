@@ -2530,7 +2530,12 @@
       "nume": "Finalul: victoria",
       "nume_en": "The Ending: Victory",
       "dialog": "final_victorie",
-      "repetare": "mereu"
+      "repetare": "mereu",
+      "visDinDialog": {
+        "grup": "Al șaselea vis",
+        "nod": "p1"
+      },
+      "_nota": "Decis de autor: „Al șaselea vis” în galerie (deși nu e vis): „▶ Pornește visul” pornește finalul de la pat (patul, perna, filmulețul, „Sfârșitul Actului I”, meniul principal)."
     },
     {
       "id": "final_infrangere",

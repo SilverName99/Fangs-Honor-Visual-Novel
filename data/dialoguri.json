@@ -27440,7 +27440,7 @@
       "ro9": {
         "vorbitor": "vanatoare",
         "emotie": "normal",
-        "text": "Tu, eu și încă unul care ține o armă în mână. Mai puțini... și nu mai e o revoltă. E o înmormântare.",
+        "text": "Cu cât suntem mai mulți, cu atât mai bine. Doar tu și cu mine... ar fi o nebunie. Dar nici nebunia nu e mai rea decât să așteptăm.",
         "efecte": {
           "misiune": {
             "kaia_revolta": "inceputa"
@@ -27450,12 +27450,7 @@
       "rev_ind": {
         "vorbitor": "vanatoare",
         "emotie": "normal",
-        "text": "Spune-le celor în care ai încredere. Apoi cheamă-i aici, noaptea. Eu nu dorm când vine cineva la foc."
-      },
-      "rev_doar_finn": {
-        "vorbitor": "vanatoare",
-        "emotie": "normal",
-        "text": "Finn e curajos, Vale. Dar poarta nu se deschide cu un lacăt. Ne mai trebuie unul care ține o armă în mână."
+        "text": "Spune-le celor în care ai încredere și cheamă-i aici, noaptea. Iar când ești gata, vino seara la foc și vorbim. Cu cine vine."
       },
       "rb1": {
         "vorbitor": "fierar",
@@ -27668,7 +27663,7 @@
             },
             "nod": "rg_hot"
           },
-          "rn3"
+          "rn3_singuri"
         ],
         "_nota": "CIORNĂ (Claude). „Revolta”: noaptea, la foc; cei de față se văd în gândurile lui Vale."
       },
@@ -28358,6 +28353,13 @@
             }
           }
         ]
+      },
+      "rn3_singuri": {
+        "vorbitor": "vanatoare",
+        "emotie": "normal",
+        "text": "Suntem doar noi doi, Vale. Și Ember. Poate e o nebunie... dar e nebunia noastră.",
+        "urmator": "rn4",
+        "_nota": "Decis de autor: revolta se poate porni și doar cu Kaia (lupta finală doar cu Vale și Kaia e aproape imposibilă, iar o înfrângere se poate relua)."
       }
     }
   },
@@ -29276,38 +29278,33 @@
         "efecte": {
           "panaLaOra": "23:00"
         },
-        "_nota": "Decis de autor: imaginile de după recapitulare nu se pot sări: Vale doarme, apoi fața lui pe pernă, apoi filmulețul în care fața lui trece în ochiul dragonului."
+        "_nota": "Decis de autor: imaginile de după recapitulare nu se pot sări: Vale doarme, apoi fața lui pe pernă, apoi filmulețul în care fața lui trece în ochiul dragonului.",
+        "grupGalerie": "Al șaselea vis"
       },
       "p2": {
         "imagine": "events/victorie_perna.png",
         "durata": 5000,
         "trecere": 1500,
-        "urmator": "p3"
+        "urmator": "p3",
+        "grupGalerie": "Al șaselea vis"
       },
       "p3": {
         "video": "events/victorie_dragon.mp4",
         "tine": 2500,
         "faraVideo": "p4",
         "urmator": "p4",
-        "grupGalerie": "Finalul: victoria"
+        "grupGalerie": "Al șaselea vis"
       },
       "p4": {
-        "text": "Sfârșitul Actului 1",
-        "_nota": "CIORNĂ (Claude). TODO (de discutat cu autorul): ce se schimbă în satul eliberat după final (orcii, taxa, poarta).",
-        "alegeri": [
-          {
-            "text": "(Continuă)",
-            "inchide": true,
-            "efecte": {
-              "muzica": null,
-              "stare": {
-                "satul": "eliberat"
-              },
-              "panaLaOra": "08:00",
-              "mergi": "casa.camera_vale"
-            }
-          }
-        ]
+        "_nota": "Decis de autor: după filmuleț, ecranul negru câteva secunde, apoi „Sfârșitul Actului I”, scris cu auriu, apoi meniul principal (efectul „sfarsitActului”). Vale rămâne acasă, a doua zi dimineață, în satul eliberat. TODO (de discutat): ce se schimbă în satul eliberat (orcii, taxa, poarta).",
+        "efecte": {
+          "muzica": null,
+          "stare": {
+            "satul": "eliberat"
+          },
+          "panaLaOra": "08:00",
+          "sfarsitActului": true
+        }
       }
     }
   },

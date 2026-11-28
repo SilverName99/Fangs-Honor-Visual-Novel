@@ -4609,3 +4609,75 @@ svg.zone {
 .panou-tafl-miza .nu-acum-tafl {
   margin-top: 6px;
 }
+
+/* ---------- Meniul principal (cerut de autor): masa prologului, cartea închisă, butoanele în stânga ---------- */
+.ecran-prolog.cu-meniu .indemn-prolog,
+.ecran-prolog.cu-meniu .butoane-prolog {
+  display: none;
+}
+.ecran-prolog.cu-meniu .fata-coperta {
+  cursor: default;
+}
+.meniu-principal {
+  position: absolute;
+  left: 120px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 70px 70px;
+  background: radial-gradient(closest-side, rgba(10, 6, 2, 0.72) 0%, rgba(10, 6, 2, 0.45) 65%, transparent 100%);
+}
+.titlu-meniu-principal {
+  max-width: 420px;
+  margin-bottom: 14px;
+  text-align: center;
+  font: 600 58px/1.1 'Dancing Script', cursive;
+  color: #ecc96a;
+  text-shadow: 0 2px 0 #4f3409, 0 0 22px rgba(255, 210, 120, 0.35);
+}
+.meniu-principal .buton-meniu-principal {
+  min-width: 300px;
+}
+.meniu-principal .limba-meniu-principal {
+  margin-top: 18px;
+  transform: scale(0.85);
+}
+
+/* ---------- Sfârșitul Actului I (cerut de autor): ecran negru, apoi titlul, scris frumos cu auriu ---------- */
+.sfarsit-act {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.titlu-sfarsit-act {
+  font: 700 120px/1.15 'Dancing Script', cursive;
+  color: #ecc96a;
+  text-shadow: 0 3px 0 #4f3409, 0 0 40px rgba(255, 205, 110, 0.45);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 2.2s ease, transform 3s ease;
+}
+.titlu-sfarsit-act.vizibil {
+  opacity: 1;
+  transform: scale(1);
+}
+.sfarsit-act.se-stinge .titlu-sfarsit-act {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.sfarsit-act.poate-continua {
+  cursor: pointer;
+}
+
+/* Galeria și Opțiunile din meniul principal stau peste masa cu cartea */
+.acoperitor.ecran-meniu.peste-prolog {
+  z-index: 40;
+}
