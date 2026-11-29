@@ -332,13 +332,15 @@ function deschidereRama(img, selector) {
     const dreapta = 1 - (mergi(1, 0)[0] + 1) / n;
     const sus = mergi(0, -1)[1] / h;
     const jos = 1 - (mergi(0, 1)[1] + 1) / h;
-    // Mutarea spre mijlocul deschiderii; iconița stă la 24,5% de margini, apoi urcă cu 10% din ramă (cerut de autor:
-    // la 27% era puțin prea mică și stătea prea jos)
+    // Mutarea spre mijlocul deschiderii: simbolurile ramelor goale stau la 22% de margini, ca până acum, iar obiectele
+    // echipate la 24,5% și urcate cu 10% din ramă (cerut de autor: mai mari și mai sus; simbolurile, pe loc)
     const dx = (stanga - dreapta) / 2;
     const dy = (sus - jos) / 2;
-    const sus10 = 0.1;
-    const p = (v) => `${((0.245 + v) * 100).toFixed(1)}%`;
-    return `${selector}{inset:${p(dy - sus10)} ${p(-dx)} ${p(-dy + sus10)} ${p(dx)}}`;
+    const inset = (baza, urca) => {
+      const p = (v) => `${((baza + v) * 100).toFixed(1)}%`;
+      return `inset:${p(dy - urca)} ${p(-dx)} ${p(-dy + urca)} ${p(dx)}`;
+    };
+    return `${selector}{${inset(0.22, 0)}}${selector.replace('*', '.iconita')}{${inset(0.245, 0.1)}}`;
   } catch {
     return '';
   }

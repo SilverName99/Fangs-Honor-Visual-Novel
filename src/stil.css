@@ -1060,10 +1060,14 @@ svg.zone {
 /* Iconița și simbolul stau în interiorul ramei (procentele din padding ar fi luate din lățimea ecranului, nu a slotului) */
 .slot > * {
   position: absolute;
-  /* Cu 5% din ramă mai mare și cu 10% mai sus decât mijlocul (cerut de autor) */
-  inset: 14.5% 24.5% 34.5%;
+  inset: 22%;
   width: auto;
   height: auto;
+}
+/* Obiectele echipate: cu 5% din ramă mai mari și cu 10% mai sus decât mijlocul (cerut de autor); simbolurile ramelor
+   goale rămân pe loc */
+.slot > .iconita {
+  inset: 14.5% 24.5% 34.5%;
 }
 /* Iconițele și simbolurile își păstrează forma (nu se turtesc, oricare ar fi mărimea imaginii) */
 .ecran-inventar .iconita img {
