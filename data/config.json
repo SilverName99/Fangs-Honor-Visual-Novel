@@ -219,6 +219,12 @@
               "manechin": "construit"
             }
           }
+        },
+        {
+          "_nota": "Cerut de autor: mulsul dă mereu lapte, 1 pe oră muncită (ales de Claude, TODO echilibru), pentru pâinea de la vatră.",
+          "obiect": "lapte",
+          "n": 1,
+          "peOra": true
         }
       ]
     },
@@ -281,6 +287,12 @@
               }
             }
           }
+        },
+        {
+          "_nota": "Cerut de autor: moara dă mereu făină, 1 pe oră muncită (ales de Claude, TODO echilibru), pentru pâinea de la vatră.",
+          "obiect": "faina",
+          "n": 1,
+          "peOra": true
         }
       ]
     }

@@ -4341,8 +4341,8 @@
             "obiect": "faina",
             "n": 4
           },
-          "sfat": "Cât muncesc la moară, morarul îmi dă și făină (2 la fiecare muncă).",
-          "sfat_en": "While I work at the mill, the miller gives me some flour too (2 each time I work).",
+          "sfat": "Cât muncesc la moară, morarul îmi dă și făină (cât e misiunea, încă 2 la fiecare muncă).",
+          "sfat_en": "While I work at the mill, the miller gives me some flour too (while the quest lasts, 2 extra each time I work).",
           "indiciu": {
             "text": "Despre pâine...",
             "text_en": "About the bread...",

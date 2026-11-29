@@ -160,16 +160,32 @@
                   "conditii": {
                     "stare": {
                       "acoperis": "reparat"
+                    },
+                    "areObiect": "patura_blana"
+                  },
+                  "factor": 1.5
+                },
+                {
+                  "conditii": {
+                    "stare": {
+                      "acoperis": "reparat"
                     }
                   },
                   "factor": 1.3
+                },
+                {
+                  "conditii": {
+                    "areObiect": "patura_blana"
+                  },
+                  "factor": 1.2
                 }
               ],
               "viataNoapte": {
                 "_nota": "Decis de autor (P13): o noapte dormită acasă (cel puțin 4 ore din 23–05) închide puțin rănile. Cifra, aleasă de Claude (TODO echilibru).",
                 "viata": 10,
                 "oreNoapte": 4
-              }
+              },
+              "_notaFactor": "Câștigă primul rând potrivit (ordinea contează): acoperișul reparat (+30%, decis de autor) și pătura de blană (+20%, ales de Claude), amândouă +50%."
             },
             {
               "id": "cufar",
@@ -259,9 +275,9 @@
             {
               "id": "gatit",
               "tip": "magazin",
-              "nume": "Frige o bucată de carne",
+              "nume": "Gătește la vatră",
               "titlu": "Vatra",
-              "_nota": "Decis de autor: zona desenată pe bucătărie deschide ecranul de schimb: 1 carne → 1 carne friptă, o dată pe zi, 30 de minute.",
+              "_nota": "Decis de autor: zona desenată pe bucătărie deschide ecranul de schimb: 1 carne → 1 carne friptă, o dată pe zi, 30 de minute. Cerut de autor: tot aici se coace pâine din făină și lapte (1 + 1 → 2 pâini, o dată pe zi, 45 de minute). Obiectele de umplutură (ales de Claude): ceaiul de mușețel (1 mușețel + 1 apă, de două ori pe zi) și tocana cu orz (din carne sau din ciuperci, o oală pe zi: cele două rânduri au același id, deci numără împreună). Cifrele: TODO echilibru.",
               "schimburi": [
                 {
                   "id": "gatit",
@@ -274,9 +290,77 @@
                   "buton": "Frige",
                   "minute": 30,
                   "maxPeZi": 1,
-                  "mesajMaxPeZi": "Am gătit deja azi. Mâine din nou."
+                  "mesajMaxPeZi": "Am gătit deja azi. Mâine din nou.",
+                  "buton_en": "Roast",
+                  "mesajMaxPeZi_en": "I’ve already cooked today. Tomorrow again."
+                },
+                {
+                  "id": "coace",
+                  "da": {
+                    "faina": 1,
+                    "lapte": 1
+                  },
+                  "primesti": {
+                    "paine": 2
+                  },
+                  "buton": "Coace",
+                  "minute": 45,
+                  "maxPeZi": 1,
+                  "mesajMaxPeZi": "Am copt deja azi. Vatra se răcește până mâine.",
+                  "buton_en": "Bake",
+                  "mesajMaxPeZi_en": "I’ve already baked today. The hearth cools down until tomorrow."
+                },
+                {
+                  "id": "ceai",
+                  "da": {
+                    "musetel": 1,
+                    "apa": 1
+                  },
+                  "primesti": {
+                    "ceai_musetel": 1
+                  },
+                  "buton": "Fierbe",
+                  "buton_en": "Brew",
+                  "minute": 15,
+                  "maxPeZi": 2,
+                  "mesajMaxPeZi": "Am fiert destul ceai azi. Mușețelul îl mai păstrez.",
+                  "mesajMaxPeZi_en": "I’ve brewed enough tea for today. I’ll save the rest of the chamomile."
+                },
+                {
+                  "id": "tocana",
+                  "da": {
+                    "carne": 1,
+                    "orz": 2
+                  },
+                  "primesti": {
+                    "tocana_orz": 2
+                  },
+                  "buton": "Fierbe",
+                  "buton_en": "Simmer",
+                  "minute": 60,
+                  "maxPeZi": 1,
+                  "mesajMaxPeZi": "Oala mare a fiert deja azi. Mâine pun alta.",
+                  "mesajMaxPeZi_en": "The big pot has already simmered today. Tomorrow I’ll put on another."
+                },
+                {
+                  "id": "tocana",
+                  "da": {
+                    "ciuperci": 3,
+                    "orz": 2
+                  },
+                  "primesti": {
+                    "tocana_orz": 2
+                  },
+                  "buton": "Fierbe",
+                  "buton_en": "Simmer",
+                  "minute": 60,
+                  "maxPeZi": 1,
+                  "mesajMaxPeZi": "Oala mare a fiert deja azi. Mâine pun alta.",
+                  "mesajMaxPeZi_en": "The big pot has already simmered today. Tomorrow I’ll put on another."
                 }
-              ]
+              ],
+              "nume_en": "Cook at the Hearth",
+              "titlu_en": "The Hearth"
             }
           ],
           "variante": [
@@ -367,13 +451,69 @@
                 "sageti"
               ],
               "cumpara": [
-                "blana_lup"
+                "blana_lup",
+                "sabie",
+                "sabie_mare",
+                "arc",
+                "scut_lemn",
+                "coif_fier",
+                "platosa_fier",
+                "jambiere_fier",
+                "scut_fier"
               ],
               "_nota": "Decis de autor: piesele de piele (gluga, vesta, jambierele, rucsacul) nu le mai vinde Bram; le coase Miriam din piei. Ales de Claude: Bram nu cumpără piei de mistreț (îi trebuie pentru foale și nu le are nimeni de vânzare); le cumpără negustorul din piață.",
               "preturi": {
                 "sageti": 2
               },
-              "_notaPreturi": "Decis de autor: Bram vinde și săgeți, dar mai scump decât Jarek (2 față de 1 monedă; TODO echilibru)."
+              "_notaPreturi": "Decis de autor: Bram vinde și săgeți, dar mai scump decât Jarek (2 față de 1 monedă; TODO echilibru).",
+              "schimburi": [
+                {
+                  "da": {
+                    "fier_vechi": 1,
+                    "piele": 1
+                  },
+                  "primesti": {
+                    "coif_fier": 1
+                  }
+                },
+                {
+                  "da": {
+                    "fier_vechi": 3,
+                    "piele": 1
+                  },
+                  "primesti": {
+                    "platosa_fier": 1
+                  }
+                },
+                {
+                  "da": {
+                    "fier_vechi": 2
+                  },
+                  "primesti": {
+                    "jambiere_fier": 1
+                  }
+                },
+                {
+                  "da": {
+                    "fier_vechi": 2,
+                    "lemn": 2
+                  },
+                  "primesti": {
+                    "scut_fier": 1
+                  }
+                },
+                {
+                  "da": {
+                    "fier_vechi": 1,
+                    "lemn": 2
+                  },
+                  "primesti": {
+                    "sageti": 10
+                  }
+                }
+              ],
+              "_notaSchimburi": "Cerut de autor: setul de fier, prin schimb, din fierul vechi pe care îl vinde Jarek (cu o piele de mistreț pentru căptușeală la coif și platoșă, lemn de stejar pentru scut). Cantitățile: ales de Claude, TODO echilibru. Ales de Claude (obiectele de umplutură): și 10 săgeți din 1 fier vechi + 2 lemne.",
+              "_notaCumpara": "Ales de Claude (obiectele de umplutură): Bram cumpără și armele și setul de fier, ca să nu rămână în cufăr după echipamentul tatălui (la jumătate din preț). Fără toporul mare (Jarek îl dă pe 3 blăni, deci s-ar câștiga fără sfârșit)."
             }
           ],
           "incuiat": [
@@ -918,7 +1058,15 @@
             "carne",
             "piele",
             "blana_lup",
-            "lemn"
+            "lemn",
+            "gluga",
+            "vesta_piele",
+            "jambiere_piele",
+            "rucsac_panza",
+            "rucsac_piele",
+            "franghie",
+            "sfoara",
+            "patura_blana"
           ],
           "ascuns": {
             "conditii": {
@@ -928,7 +1076,8 @@
                 "seara"
               ]
             }
-          }
+          },
+          "_notaCumpara": "Ales de Claude (obiectele de umplutură): negustorul ia și piesele de piele, rucsacii, frânghia, sfoara și pătura, la jumătate din preț, ca să nu rămână gunoi în cufăr."
         }
       ],
       "variante": [
@@ -1341,7 +1490,7 @@
           "gandNoapte_en": "It’s pitch-dark in the forest. I can’t see where I’m swinging the axe. I’d better come back in the morning."
         },
         {
-          "_nota": "Misiunea lui Elian (ciornă): apare de când e misiunea începută și rămâne și după; apare și cu „Rana lui Ember” sau „Ultima sticlă” (mușețelul pentru ceaiul lui Elian, ales de Claude); doar dimineața. Mini-jocul (decis de autor): 13 plante (4 sunătoare, câte 3 din celelalte), la întâmplare în zona desenată în editor; culegi cel mult 4, iar orice floare culeasă rămâne în rucsac (decis de autor, pentru poțiunile Bătrânei Morwen). Cu mini-jocurile oprite: 2 fire de sunătoare, singur.",
+          "_nota": "Misiunea lui Elian (ciornă): apare de când e misiunea începută și rămâne și după; apare și cu „Rana lui Ember” sau „Ultima sticlă” (mușețelul pentru ceaiul lui Elian, ales de Claude); doar dimineața. Mini-jocul (decis de autor): 16 plante (4 sunătoare, câte 3 din celelalte, plus 3 ciuperci, ales de Claude: obiectele de umplutură), la întâmplare în zona desenată în editor; culegi cel mult 4, iar orice floare culeasă rămâne în rucsac (decis de autor, pentru poțiunile Bătrânei Morwen). Cu mini-jocurile oprite: 2 fire de sunătoare, singur, și o ciupercă (faraJoc, ales de Claude).",
           "id": "ierburi",
           "tip": "culege",
           "nume": "Caută ierburi (1 oră)",
@@ -1427,6 +1576,11 @@
             {
               "id": "musetel",
               "cate": 3
+            },
+            {
+              "id": "ciuperci",
+              "cate": 3,
+              "faraJoc": 1
             }
           ],
           "minute": 60,

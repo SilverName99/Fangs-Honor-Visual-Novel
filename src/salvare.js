@@ -84,6 +84,20 @@ const migrari = {
       versiuneSalvare: 6,
     };
   },
+  // Laptele și făina nu mai sunt obiecte de poveste (cerut de autor: vacile dau mereu lapte, moara mereu făină, iar
+  // din ele se coace pâine la vatră): ce era numărat trece în cufărul de acasă, ca la orz (rucsacul poate fi plin)
+  6: (s) => {
+    const poveste = (s.poveste || []).filter((id) => id !== 'lapte' && id !== 'faina');
+    const povesteNumar = { ...(s.povesteNumar || {}) };
+    const stive = [];
+    for (const [id, stiva] of [['lapte', 5], ['faina', 10]]) {
+      for (let r = povesteNumar[id] || 0; r > 0; r -= stiva) stive.push({ id, n: Math.min(stiva, r) });
+      delete povesteNumar[id];
+    }
+    // „mutateV7”: jocul le trece apoi din cufăr în rucsac cât încap (aici nu se știe cât de mare e rucsacul), ca o
+    // predare dintr-o misiune în lucru (făina mamei, tortul Linei), care numără doar rucsacul, să nu dispară
+    return { ...s, poveste, povesteNumar, cufar: [...(s.cufar || []), ...stive], mutateV7: stive.map((x) => ({ ...x })), versiuneSalvare: 7 };
+  },
 };
 
 export function cheieSalvare(test) {

@@ -75,12 +75,20 @@ export function creeazaActiuni(parinte, joc) {
 
   // „bonus” la muncă (decis de autor: moara dă și orz, câmpul și paie): câte bucăți, până la cât trebuie.
   // Întoarce ce a intrat în rucsac, ca să urce pe ecran odată cu monedele
-  function bonusMunca(m) {
+  // „peOra” (laptele de la vaci, făina de la moară): câte bucăți pe fiecare oră muncită, ca 4 ore să dea cât 4 de câte una
+  function bonusMunca(m, ore = 1) {
     const castig = [];
     for (const b of m.bonus || []) {
       if (!verifica(b.conditii, context(joc.stare))) continue;
-      const n = Math.min(b.n, (b.max ?? Infinity) - cateAre(joc.stare, b.obiect));
+      const n = Math.min(b.peOra ? b.n * ore : b.n, (b.max ?? Infinity) - cateAre(joc.stare, b.obiect));
       if (n <= 0) continue;
+      // Laptele și făina de fiecare zi (fără „max”, nu sunt pentru o misiune): ce nu încape rămâne la fermă, fără
+      // panoul „N-ai loc” după fiecare muncă (la început, fără rucsac, rucsacul e mereu plin; ales de Claude)
+      if (b.peOra && b.max == null) {
+        const intrat = n - inv.adauga(b.obiect, n);
+        if (intrat > 0) castig.push({ tip: 'obiect', id: b.obiect, n: intrat });
+        continue;
+      }
       castig.push({ tip: 'obiect', id: b.obiect, n: joc.primeste(b.obiect, n) });
     }
     return castig;
@@ -126,10 +134,10 @@ export function creeazaActiuni(parinte, joc) {
             const scor = await mini[m.miniJoc]({ imagine: m.imagine, titlu: m.nume });
             const bani = Math.round(h * m.monedePeOra * (0.5 + scor));
             if (!munceste(bani)) return;
-            return joc.dupaActiune('', [{ tip: 'bani', n: bani }, ...bonusMunca(m)]);
+            return joc.dupaActiune('', [{ tip: 'bani', n: bani }, ...bonusMunca(m, h)]);
           }
           // Întâi imaginea cu Vale la muncă (cu sunetul muncii), apoi ce a câștigat
-          cuImagine(m, () => munceste(h * m.monedePeOra) && joc.dupaActiune('', [{ tip: 'bani', n: h * m.monedePeOra }, ...bonusMunca(m)]), 'munca');
+          cuImagine(m, () => munceste(h * m.monedePeOra) && joc.dupaActiune('', [{ tip: 'bani', n: h * m.monedePeOra }, ...bonusMunca(m, h)]), 'munca');
         }, s.nevoi.stamina < h * m.staminaPeOra), () => -h * m.staminaPeOra),
       );
       return [info, ...ore];
@@ -332,13 +340,21 @@ export function creeazaActiuni(parinte, joc) {
       return true;
     };
     const buna = a.plante.find((p) => p.corecta).id;
-    const primeste = (n) => joc.dupaActiune('', [{ tip: 'obiect', id: buna, n: n && joc.primeste(buna, n) }]);
     if (!miniJocuriPornite()) {
       // Cu mini-jocurile oprite, Vale culege singur ce-i trebuie: florile cerute acum de o misiune (alifia pentru
-      // Ember: păpădie, piciorul-cocoșului, mușețel; luminițele pentru Marta), altfel planta bună, ca până acum
+      // Ember: păpădie, piciorul-cocoșului, mușețel; luminițele pentru Marta), altfel planta bună, ca până acum.
+      // Plus plantele cu „faraJoc” (ciupercile, ales de Claude), cât mai e loc din cele 4, ca tocana din ciuperci să
+      // se poată face și fără mini-joc
       const cerute = floriCerute(a, buna);
-      if (cerute.length) return cuImagine(a, () => facut() && joc.dupaActiune('', cerute.map(([id, n]) => ({ tip: 'obiect', id, n: joc.primeste(id, n) }))), a.sunet);
-      return cuImagine(a, () => facut() && primeste(a.nFaraJoc ?? 2), a.sunet);
+      const lista = cerute.length ? cerute : [[buna, a.nFaraJoc ?? 2]];
+      let loc = (a.maxCulese || 4) - lista.reduce((suma, [, n]) => suma + n, 0);
+      for (const p of a.plante) {
+        if (!p.faraJoc || loc <= 0 || lista.some(([id]) => id === p.id)) continue;
+        const n = Math.min(p.faraJoc, loc);
+        lista.push([p.id, n]);
+        loc -= n;
+      }
+      return cuImagine(a, () => facut() && joc.dupaActiune('', lista.map(([id, n]) => ({ tip: 'obiect', id, n: joc.primeste(id, n) }))), a.sunet);
     }
     joc.salveaza();
     if (a.sunet) setTimeout(() => joc.sunet.efect(a.sunet), 150);

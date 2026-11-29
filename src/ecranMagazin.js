@@ -77,7 +77,8 @@ export function creeazaEcranMagazin(parinte, joc) {
     if (lipsa) return joc.gand(t('Îmi trebuie {n} × {obiect}. Am doar {am}.', { n: lipsa[1], obiect: inv.def(lipsa[0]).nume, am: cateAm(lipsa[0]) }));
     // Întâi dai, apoi primești: locul eliberat poate fi chiar cel în care intră ce primești
     for (const [id, n] of Object.entries(sch.da)) inv.scoate(id, n);
-    const nuIncape = Object.keys(sch.primesti).find((id) => !inv.incape(id));
+    // Toată cantitatea trebuie să încapă (2 pâini, 10 săgeți): altfel ce nu mai avea loc s-ar fi pierdut fără niciun mesaj
+    const nuIncape = Object.entries(sch.primesti).find(([id, n]) => !inv.incape(id, n));
     if (nuIncape) {
       for (const [id, n] of Object.entries(sch.da)) inv.adauga(id, n);
       return joc.gand(t('Nu mai am loc în rucsac.'));
@@ -165,9 +166,18 @@ export function creeazaEcranMagazin(parinte, joc) {
     const schimbAles = selectat?.schimb !== undefined ? magazin.schimburi[selectat.schimb] : null;
     const id = schimbAles ? Object.keys(schimbAles.primesti)[0] : selectat?.din === 'marfa' ? selectat.id : selectat?.din === 'rucsac' ? s.inventar[selectat.index]?.id : null;
     if (!id || selectat.din !== pe) {
-      const ajutor = magazin.schimburi
-        ? pe === 'marfa' ? t('Apasă pe un schimb ca să vezi ce primești.') : t('Aici vezi ce ai în rucsac.')
-        : pe === 'marfa' ? t('Apasă pe un obiect ca să vezi ce face și cât costă.') : t('Apasă pe un obiect din rucsac ca să-l vinzi.');
+      // După ce are magazinul de fapt: Bram și Jarek au și schimburi, și marfă, și cumpără, deci textul spune tot
+      const areMarfa = magazin.vinde?.length > 0;
+      const ajutor =
+        pe === 'marfa'
+          ? magazin.schimburi && areMarfa
+            ? t('Apasă pe un schimb sau pe un obiect ca să vezi ce face și cât costă.')
+            : magazin.schimburi
+              ? t('Apasă pe un schimb ca să vezi ce primești.')
+              : t('Apasă pe un obiect ca să vezi ce face și cât costă.')
+          : magazin.cumpara?.length
+            ? t('Apasă pe un obiect din rucsac ca să-l vinzi.')
+            : t('Aici vezi ce ai în rucsac.');
       casuta.append(div('ajutor-inv', ajutor));
       return casuta;
     }

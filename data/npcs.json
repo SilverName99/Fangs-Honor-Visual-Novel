@@ -209,7 +209,7 @@
       "intrebareVorba": "Ce mai faci, mamă?",
       "intrebareVorba_en": "How are you, Mother?",
       "magazin": {
-        "_nota": "Decis de autor: Miriam coase piesele de piele cât stă la cusut (11–14, în camera ei), pe ecranul de schimb. Câte piei cere fiecare: TODO echilibru (ales de Claude).",
+        "_nota": "Decis de autor: Miriam coase piesele de piele cât stă la cusut (11–14, în camera ei), pe ecranul de schimb. Câte piei cere fiecare: TODO echilibru (ales de Claude). Ales de Claude (obiectele de umplutură): și pătura de blană (4 blăni de lup + 1 sfoară), care face somnul de acasă mai odihnitor.",
         "titlu": "Ce poate coase mama",
         "titlu_en": "What Mother Can Sew",
         "schimburi": [
@@ -244,6 +244,16 @@
             },
             "primesti": {
               "rucsac_piele": 1
+            }
+          },
+          {
+            "id": "patura",
+            "da": {
+              "blana_lup": 4,
+              "sfoara": 1
+            },
+            "primesti": {
+              "patura_blana": 1
             }
           }
         ],
@@ -1623,13 +1633,19 @@
           "bere",
           "apa"
         ],
-        "cumpara": []
+        "cumpara": [
+          "faina",
+          "lapte",
+          "orz",
+          "ciuperci"
+        ],
+        "_notaCumpara": "Ales de Claude (obiectele de umplutură): taverna coace și face bere, deci ia făină, lapte, orz și ciuperci, la jumătate din preț."
       },
       "intrebareVorba": "Ce mai faceți, doamna Agnes?",
       "intrebareVorba_en": "How are you doing, Mistress Agnes?",
       "magazine": {
         "schimburi": {
-          "_nota": "Decis de autor: Agnes face carne friptă din carne crudă (2 → 1), ca schimburile lui Elian.",
+          "_nota": "Decis de autor: Agnes face carne friptă din carne crudă (2 → 1), ca schimburile lui Elian. Ales de Claude (obiectele de umplutură): și bere din orz (3 → 1), ca în misiunea „Berea”.",
           "titlu": "Bucătăria Agnesei",
           "titlu_en": "Agnes’s Kitchen",
           "schimburi": [
@@ -1639,6 +1655,14 @@
               },
               "primesti": {
                 "carne_gatita": 1
+              }
+            },
+            {
+              "da": {
+                "orz": 3
+              },
+              "primesti": {
+                "bere": 1
               }
             }
           ],

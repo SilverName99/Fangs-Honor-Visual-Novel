@@ -166,6 +166,41 @@
       "descriere_en": "Roast meat, warm and filling. It keeps hunger at bay far better than bread.",
       "_nota": "Decis de autor: la Agnes, 2 bucăți de carne crudă → 1 friptă; acasă, în bucătărie, 1 → 1, o dată pe zi. Cât sătură: TODO echilibru (ales de Claude)."
     },
+    "ceai_musetel": {
+      "nume": "Ceai de mușețel",
+      "nume_en": "Chamomile Tea",
+      "tip": "consumabil",
+      "stiva": 3,
+      "pret": 3,
+      "minute": 5,
+      "efecte": {
+        "nevoi": {
+          "sete": 25,
+          "stamina": 10
+        }
+      },
+      "sunet": "baut",
+      "descriere": "Ceai de mușețel, fiert la vatra noastră, într-o cană ciobită. Miroase a fân și îmi ia oboseala de pe umeri.",
+      "descriere_en": "Chamomile tea, brewed at our hearth, in a chipped mug. It smells of hay and lifts the weariness off my shoulders.",
+      "_nota": "CIORNĂ (Claude), obiectele de umplutură cerute de autor („ca jocul să fie mai viu”; alese de Claude după propunerile agenților). Cifrele: TODO echilibru. Se fierbe la vatră din 1 mușețel și 1 sticlă cu apă, de cel mult două ori pe zi; nu merge în luptă."
+    },
+    "tocana_orz": {
+      "nume": "Tocană cu orz",
+      "nume_en": "Barley Stew",
+      "tip": "consumabil",
+      "stiva": 3,
+      "pret": 5,
+      "minute": 15,
+      "efecte": {
+        "nevoi": {
+          "foame": 30,
+          "viata": 10
+        }
+      },
+      "descriere": "Orz fiert încet în oala mare a mamei, cu ce s-a găsit: o bucată de carne sau o mână de ciuperci. Din puțin, masă pentru doi, și parcă rănile dor mai puțin.",
+      "descriere_en": "Barley simmered slowly in Mother’s big pot, with whatever there was: a piece of meat or a handful of mushrooms. A meal for two out of very little, and somehow the wounds ache less.",
+      "_nota": "CIORNĂ (Claude), obiectele de umplutură cerute de autor („ca jocul să fie mai viu”; alese de Claude după propunerile agenților). Cifrele: TODO echilibru. La vatră: 1 carne + 2 orz sau 3 ciuperci + 2 orz → 2 tocane, o oală pe zi (orzul de după „Berea” capătă rost); fără inLupta, ca pansamentele și poțiunile să rămână pentru luptă."
+    },
     "piele": {
       "nume": "Piele de mistreț",
       "nume_en": "Boar Hide",
@@ -327,6 +362,63 @@
       "capacitate": 16,
       "pret": 25
     },
+    "coif_fier": {
+      "nume": "Coif de fier",
+      "nume_en": "Iron Helmet",
+      "tip": "echipament",
+      "slot": "cap",
+      "armura": 6,
+      "pret": 25,
+      "descriere": "Un coif simplu, bătut de Bram din fier vechi, căptușit cu piele. Strânge puțin la tâmple.",
+      "descriere_en": "A plain helmet Bram hammered out of scrap iron, lined with leather. It pinches a little at the temples.",
+      "_nota": "Cerut de autor: setul de fier de la Bram, prin schimb (fierul vechi îl vinde Jarek). Cifrele: TODO echilibru (bucata cu luptele); echipamentul tatălui rămâne cel mai bun. Descrierea: ciornă de Claude."
+    },
+    "platosa_fier": {
+      "nume": "Platoșă de fier",
+      "nume_en": "Iron Breastplate",
+      "tip": "echipament",
+      "slot": "armura",
+      "armura": 12,
+      "pret": 60,
+      "descriere": "Plăci de fier prinse cu curele de piele, din ce a mai găsit Bram prin fierăria lui. Grea, dar oprește o lovitură de topor.",
+      "descriere_en": "Iron plates bound with leather straps, made from whatever Bram could find around his smithy. Heavy, but it stops an axe blow.",
+      "_nota": "Cerut de autor: setul de fier de la Bram, prin schimb (fierul vechi îl vinde Jarek). Cifrele: TODO echilibru (bucata cu luptele); echipamentul tatălui rămâne cel mai bun. Descrierea: ciornă de Claude."
+    },
+    "jambiere_fier": {
+      "nume": "Jambiere de fier",
+      "nume_en": "Iron Greaves",
+      "tip": "echipament",
+      "slot": "jambiere",
+      "armura": 6,
+      "pret": 40,
+      "descriere": "Apărători de fier pentru fluierele picioarelor. Zornăie la fiecare pas.",
+      "descriere_en": "Iron guards for the shins. They clank with every step.",
+      "_nota": "Cerut de autor: setul de fier de la Bram, prin schimb (fierul vechi îl vinde Jarek). Cifrele: TODO echilibru (bucata cu luptele); echipamentul tatălui rămâne cel mai bun. Descrierea: ciornă de Claude."
+    },
+    "scut_fier": {
+      "nume": "Scut de fier",
+      "nume_en": "Iron Shield",
+      "tip": "echipament",
+      "slot": "arma_secundara",
+      "scut": true,
+      "blocare": 0.75,
+      "armura": 8,
+      "pret": 35,
+      "descriere": "Scut de lemn de stejar, ferecat cu fier pe margini și cu un umbo de fier la mijloc.",
+      "descriere_en": "An oak shield bound in iron at the rim, with an iron boss at the center.",
+      "_nota": "Cerut de autor: setul de fier de la Bram, prin schimb (fierul vechi îl vinde Jarek). Cifrele: TODO echilibru (bucata cu luptele); echipamentul tatălui rămâne cel mai bun. Descrierea: ciornă de Claude."
+    },
+    "patura_blana": {
+      "nume": "Pătură de blană",
+      "nume_en": "Fur Blanket",
+      "tip": "material",
+      "stiva": 1,
+      "pret": 20,
+      "faraConfiscare": true,
+      "descriere": "O pătură grea, cusută de mama din blănuri de lup. Nopțile s-au răcit, dar sub ea dorm ca pe vremuri. Cât o am, patul de acasă mă odihnește mai bine (stamina +20% la somn).",
+      "descriere_en": "A heavy blanket Mother sewed from wolf pelts. The nights have turned cold, but under it I sleep the way I used to. As long as I have it, my bed at home rests me better (stamina +20% while sleeping).",
+      "_nota": "CIORNĂ (Claude), obiectele de umplutură cerute de autor („ca jocul să fie mai viu”; alese de Claude după propunerile agenților). Cifrele: TODO echilibru. O coase Miriam (11–14) din 4 blăni de lup și 1 sfoară. Cât o are Vale (oriunde: rucsac, cufăr), somnul din patul lui reface stamina cu +20% (+50% cu acoperișul reparat), prin factorRefacere la „Dormi”. Orcii n-o iau (faraConfiscare: e de la mama)."
+    },
     "cheie_fierar": {
       "nume": "Cheia cufărului lui Bram",
       "nume_en": "Key to Bram’s Chest",
@@ -423,6 +515,16 @@
       "descriere": "Flori galbene care se deschid doar la apus. Elian zice că alină tusea; Bătrâna Morwen face poțiuni din ele.",
       "descriere_en": "Yellow flowers that open only at sunset. Elian says they ease a cough; Old Morwen makes potions from them.",
       "_nota": "Misiunea lui Finn „Mama lui Finn” (ciornă de Claude: luminița-nopții e numele popular al unei plante adevărate, care înflorește seara)."
+    },
+    "ciuperci": {
+      "nume": "Ciuperci",
+      "nume_en": "Mushrooms",
+      "tip": "material",
+      "stiva": 10,
+      "pret": 2,
+      "descriere": "Ciuperci de toamnă, culese din iarba udă de sub fagi. Crude nu-s bune de nimic, dar în oala cu orz țin loc de carne. Doamna Agnes le ia pentru tavernă.",
+      "descriere_en": "Autumn mushrooms, picked from the wet grass under the beeches. Raw, they’re good for nothing, but in the barley pot they stand in for meat. Mistress Agnes buys them for the tavern.",
+      "_nota": "CIORNĂ (Claude), obiectele de umplutură cerute de autor („ca jocul să fie mai viu”; alese de Claude după propunerile agenților). Cifrele: TODO echilibru. Se culeg dimineața, la „Caută ierburi” (3 pe imaginea culesului, printre flori; iconița e și planta din mini-joc). Intră în tocana cu orz; le cumpără Agnes."
     },
     "cheie_contrabandist": {
       "nume": "Cheia cocioabei",
@@ -653,12 +755,12 @@
     "faina": {
       "nume": "Făină",
       "nume_en": "Flour",
-      "tip": "poveste",
-      "numarabil": true,
-      "pret": 0,
-      "descriere": "Făină albă, măcinată pe ascuns. Morarul le mai dă câte un pumn celor care cară saci la moară.",
-      "descriere_en": "White flour, ground in secret. The miller slips a handful now and then to those who haul sacks at the mill.",
-      "_nota": "Misiunea Miriamei „Pâinea văduvelor” (decis de autor: făina vine de la moară). Obiect de poveste care se numără, ca mierea de la bere: 2 la fiecare muncă la moară cât e misiunea, până la 4 (ales de Claude, TODO echilibru)."
+      "tip": "material",
+      "stiva": 10,
+      "pret": 2,
+      "descriere": "Făină albă de la moară. Morarul le mai dă câte un pumn celor care cară saci. Cu lapte, la vatră, iese pâine.",
+      "descriere_en": "White flour from the mill. The miller slips a handful to those who haul sacks. With milk, at the hearth, it makes bread.",
+      "_nota": "Cerut de autor: făina vine mereu de la moară (1 pe oră muncită, ales de Claude), pentru pâinea de la vatră și pentru misiuni („Pâinea văduvelor”, tortul Linei). A fost obiect de poveste care se număra (salvarea v7 o mută în cufăr). Cifrele: TODO echilibru."
     },
     "steag_rupt": {
       "nume": "Steagul satului",
@@ -681,12 +783,20 @@
     "lapte": {
       "nume": "Lapte",
       "nume_en": "Milk",
-      "tip": "poveste",
-      "numarabil": true,
-      "pret": 0,
-      "descriere": "Lapte proaspăt de la ferma de vaci. Pentru tortul Linei.",
-      "descriere_en": "Fresh milk from the cow farm. For Lina’s cake.",
-      "_nota": "Misiunea lui Finn „Ziua Linei” (decis de autor: laptele vine de la muls). Obiect de poveste care se numără, ca făina: 2 la o muncă la vaci cât e misiunea (ales de Claude)."
+      "tip": "consumabil",
+      "stiva": 5,
+      "pret": 2,
+      "minute": 5,
+      "efecte": {
+        "nevoi": {
+          "sete": 15,
+          "foame": 5
+        }
+      },
+      "sunet": "baut",
+      "descriere": "Lapte proaspăt de la ferma de vaci. Bun de băut, sau de pus în aluat, la vatră, cu făină.",
+      "descriere_en": "Fresh milk from the cow farm. Good to drink, or to mix into dough at the hearth, with flour.",
+      "_nota": "Cerut de autor: laptele vine mereu de la muls (1 pe oră muncită la vaci, ales de Claude), iar din el și făină se coace pâine la vatră. A fost obiect de poveste doar pentru tortul Linei (salvarea v7 îl mută în cufăr). Cifrele: TODO echilibru."
     },
     "panglica_lina": {
       "nume": "Panglică albastră",

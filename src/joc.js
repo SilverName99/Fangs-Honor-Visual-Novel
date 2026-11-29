@@ -1267,6 +1267,20 @@ const dialog = creeazaDialog(ui, {
 
 const secventa = creeazaSecventa(ui);
 const inventar = creeazaInventar(date, () => stare);
+// Laptele și făina de dinainte de v7 (obiecte de poveste) au ajuns în cufăr la migrare: cât încap, trec în rucsac,
+// ca predările din misiuni (făina mamei, tortul Linei), care numără doar rucsacul, să nu dispară după actualizare
+function aseazaMutateV7() {
+  const mutate = stare.mutateV7;
+  if (!mutate) return;
+  delete stare.mutateV7;
+  let ramas = false;
+  for (const { id, n } of mutate) {
+    const i = stare.cufar.findLastIndex((x) => x.id === id && x.n === n);
+    if (i >= 0 && inventar.dinCufar(i)) ramas = true;
+  }
+  salveaza();
+  if (ramas) mesaj(t('Făina și laptele care n-au încăput în rucsac te așteaptă în cufărul de acasă.'));
+}
 const debug = creeazaDebug(ui, joc);
 const ecranInventar = creeazaEcranInventar(ui, joc);
 const ecranMagazin = creeazaEcranMagazin(ui, joc);
@@ -1325,6 +1339,7 @@ function deschideMeniulPrincipal() {
         try {
           stare = await salvare.importa();
           joc.uitaInainteDeMisiuni();
+          aseazaMutateV7();
           salveaza();
           aSalvare = true;
           // Ca la „Continuă”: o salvare făcută chiar în carte o redeschide, iar ce n-a încăput în rucsac reapare
@@ -1466,6 +1481,7 @@ function deschideMeniul({ doar } = {}) {
         try {
           stare = await salvare.importa();
           joc.uitaInainteDeMisiuni();
+          aseazaMutateV7();
           salveaza();
           inchide();
           afiseaza();
@@ -2005,6 +2021,7 @@ laSchimbareaLimbii(() => {
 });
 // La pornire, meniul principal (cerut de autor); nu la testele automate, la scenele deschise din editor, la visele
 // pornite din galerie și în previzualizarea meniului din editor
+aseazaMutateV7();
 const cuMeniuPrincipal = !parametri.has('test') && !scenaCeruta && !visCerut && !parametri.has('meniu');
 if (cuMeniuPrincipal) deschideMeniulPrincipal();
 else {
