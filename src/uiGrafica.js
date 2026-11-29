@@ -309,7 +309,7 @@ function fereastraRama(img) {
 
 // Deschiderea unei rame de slot (partea goală din mijloc): de la centru spre fiecare margine, până la primul pixel
 // opac. Iconița se mută pe mijlocul deschiderii, nu al pătratului, ca să stea centrată și când rama e mai groasă
-// într-o parte (decis de autor: rucsacul și gluga nu stăteau la mijloc). Cu mijlocul pictat (opac), rămâne 27%
+// într-o parte (decis de autor: rucsacul și gluga nu stăteau la mijloc). Cu mijlocul pictat (opac), rămâne regula din CSS
 function deschidereRama(img, selector) {
   try {
     const n = img.naturalWidth;
@@ -332,11 +332,13 @@ function deschidereRama(img, selector) {
     const dreapta = 1 - (mergi(1, 0)[0] + 1) / n;
     const sus = mergi(0, -1)[1] / h;
     const jos = 1 - (mergi(0, 1)[1] + 1) / h;
-    // Doar mutarea spre mijlocul deschiderii; iconița stă la 27% de margini (cerut de autor: la 22% umplea rama)
+    // Mutarea spre mijlocul deschiderii; iconița stă la 24,5% de margini, apoi urcă cu 10% din ramă (cerut de autor:
+    // la 27% era puțin prea mică și stătea prea jos)
     const dx = (stanga - dreapta) / 2;
     const dy = (sus - jos) / 2;
-    const p = (v) => `${((0.27 + v) * 100).toFixed(1)}%`;
-    return `${selector}{inset:${p(dy)} ${p(-dx)} ${p(-dy)} ${p(dx)}}`;
+    const sus10 = 0.1;
+    const p = (v) => `${((0.245 + v) * 100).toFixed(1)}%`;
+    return `${selector}{inset:${p(dy - sus10)} ${p(-dx)} ${p(-dy + sus10)} ${p(dx)}}`;
   } catch {
     return '';
   }
