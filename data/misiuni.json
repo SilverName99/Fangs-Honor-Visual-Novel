@@ -2296,7 +2296,7 @@
         "On the day the orcs entered the village, the collector took the Emberforge family hammer from Bram, handed down from father to son for generations. Now it hangs beside the Pit: the prize for whoever wins on the Hard level. I promised Bram I’d bring it back."
       ],
       "oferta": {
-        "_nota": "Decis de autor: cu Groapa deschisă. Ales de Claude: și după prima victorie în Groapă (verigheta mamei câștigată), ca Bram să fi auzit că Vale iese de acolo pe picioarele lui. Refuzul o ratează (⚠️, ca la „Fierul plugului”).",
+        "_nota": "Decis de autor: cu Groapa deschisă. Ales de Claude: și după prima victorie în Groapă (verigheta mamei câștigată), ca Bram să fi auzit că Vale iese de acolo pe picioarele lui. Refuzul o ratează (⚠️, ca la „Fierul plugului”). Cerut de autor: doar la fierărie (afară sau înăuntru), unde Bram se uită la ciocanul împrumutat; nu la biserică, la tavernă sau la foc.",
         "text": "Domnule Bram, de ce vă uitați așa la ciocan?",
         "text_en": "Master Bram, why are you looking at that hammer like that?",
         "nod": "ciocan_o1",
@@ -2304,7 +2304,13 @@
           "stare": {
             "groapa": "deschisa"
           },
-          "existaStare": "inel_castigat"
+          "existaStare": "inel_castigat",
+          "personajIn": {
+            "fierar": [
+              "fierar",
+              "fierar/interior"
+            ]
+          }
         }
       },
       "pasi": [

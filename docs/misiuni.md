@@ -125,7 +125,7 @@ Pe scurt, ce trebuie făcut ca să apară fiecare misiune (✅ făcută · 📝 
 6. ✅ **Cufărul**: după ce plugul fermierului e reparat (la „Fierul plugului” acceptat, imediat; refuzat, după cele 2 zile) și după „Lumina din pădure” (Elian, decis de autor), la fierărie: Bram e îngândurat → „Ce vă frământă, domnule Bram? !”.
 7. ✅ **Toiagul celor 23** (a lui Elian, +1 la Bram și la Elian): pornește singură, la sfârșitul „Secretului lui Elian”.
 8. ✅ **Platoșa tatălui**: după misiunea specială a Miriamei, cu platoșa crăpată la tine, la fierărie, cât lucrează Bram: „Domnule Bram... ați putea repara platoșa tatei? !”.
-9. ✅⚠️ **Ciocanul neamului** (se poate rata): cu Groapa deschisă și după prima victorie în ea (verigheta mamei câștigată, ales de Claude), oriunde e Bram treaz: „Domnule Bram, de ce vă uitați așa la ciocan? !”. Se ratează dacă refuzi.
+9. ✅⚠️ **Ciocanul neamului** (se poate rata): cu Groapa deschisă și după prima victorie în ea (verigheta mamei câștigată, ales de Claude), doar la fierărie, afară sau înăuntru (cerut de autor: nu la biserică, la tavernă sau la foc): „Domnule Bram, de ce vă uitați așa la ciocan? !”. Se ratează dacă refuzi.
 
 **Fratele Elian (preotul)**
 1. ✅ **Ierburile lui Elian**: la o zi după prima discuție, când Elian citește afară, pe scările bisericii (14–23): „Ce citești, frate Elian?”.
