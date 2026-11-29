@@ -978,7 +978,26 @@
           "max": 7,
           "tip": "apropiat"
         },
-        "armura": 0
+        "armura": 0,
+        "variante": {
+          "finala": {
+            "_nota": "Cerut de autor: în lupta finală, după fluier, Finn coboară și intră în luptă, pe un loc liber din spate, și aruncă cuțite de la distanță (poza combat/hot_arunca.png, cuțitul combat/cutit_aruncat.png, iconița ui_icon_cutit_aruncat.png). Cifrele, alese de Claude (TODO echilibru).",
+            "nume": "cu cuțitele aruncate",
+            "nume_en": "with thrown knives",
+            "atac": {
+              "min": 4,
+              "max": 7,
+              "tip": "distanta",
+              "poza": "arunca",
+              "proiectil": "combat/cutit_aruncat.png",
+              "numeProiectil": "cuțitul aruncat",
+              "numeProiectil_en": "the thrown knife",
+              "seIntoarce": false,
+              "sunet": "lupta_topor",
+              "iconita": "cutit_aruncat"
+            }
+          }
+        }
       },
       "dialoguriPeLoc": {
         "padure/campsite": "foc_hot"
@@ -1029,7 +1048,7 @@
         "padure"
       ],
       "lupta": {
-        "_nota": "TODO echilibru. locuri: 2 = ține toată linia. ricoseu: 3 = lovește până la 3 inamici. proiectil = imaginea armei aruncate, care zboară la ținte și se întoarce.",
+        "_nota": "TODO echilibru. pozaLata = poza e lată (Kaia pe Ember), dar ține un singur loc (cerut de autor: ca în lupta finală să încapă în față toți trei care lovesc de aproape). ricoseu: 3 = lovește până la 3 inamici. proiectil = imaginea armei aruncate, care zboară la ținte și se întoarce.",
         "viata": 115,
         "staminaMax": 100,
         "atac": {
@@ -1041,7 +1060,6 @@
           "sunet": "glaive"
         },
         "armura": 14,
-        "locuri": 2,
         "variante": {
           "groapa": {
             "_nota": "Decis de autor: în Groapă, Kaia vine pe jos, cu glugă, fără Ember (dacă orcii îl văd, îl vor în cușcă, ca pe bestiile din convoi). Pozele ei pe jos: combat/vanatoare_pejos_*.png (2:3); fața din medalion rămâne a ei. Viața, mai mică fără tigru: TODO echilibru.",
@@ -1052,10 +1070,12 @@
             "locuri": 1,
             "viata": 90,
             "grupGalerie": "Groapa (arena)",
-            "grupGalerie_en": "The Pit (arena)"
+            "grupGalerie_en": "The Pit (arena)",
+            "pozaLata": false
           }
         },
-        "_echilibru": "Ales de Claude (bucata „echilibrul luptelor”), cu tools/simulator_lupta.mjs: aliații sunt mai rezistenți decât la început, ca lupta finală să nu se rupă când lipsește unul dintre ei. TODO echilibru, dacă autorul vrea altfel."
+        "_echilibru": "Ales de Claude (bucata „echilibrul luptelor”), cu tools/simulator_lupta.mjs: aliații sunt mai rezistenți decât la început, ca lupta finală să nu se rupă când lipsește unul dintre ei. TODO echilibru, dacă autorul vrea altfel.",
+        "pozaLata": true
       },
       "dialog": "vanatoare",
       "program": [

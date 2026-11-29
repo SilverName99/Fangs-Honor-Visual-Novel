@@ -115,6 +115,12 @@ const migrari = {
     }
     return { ...s, echipat, inventar, cufar: [...(s.cufar || []), ...mutate.map((id) => ({ id, n: 1 }))], versiuneSalvare: 8 };
   },
+  // Kaia pe Ember ține acum un singur loc (cerut de autor): locul ei din formație trece în spate, unde aruncă glaive-ul
+  8: (s) => {
+    const formatie = { ...(s.formatie || {}) };
+    if (formatie.vanatoare) formatie.vanatoare = { ...formatie.vanatoare, rand: 'spate' };
+    return { ...s, formatie, versiuneSalvare: 9 };
+  },
 };
 
 export function cheieSalvare(test) {

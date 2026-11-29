@@ -206,8 +206,11 @@ export function creeazaLupta(parinte, joc) {
       // Strigătul inamicului când atacă (lupul mârâie, orcul răcnește) și sunetul loviturii lui
       sunet: x.sunet || null,
       sunetAtac: x.atac?.sunet || (x.atac?.tip === 'distanta' ? 'lupta_arc' : 'lupta_sabie'),
-      // „locuri: 2”: personaj mare (vânătoarea pe tigru) care ține toată linia, față și spate
+      // „locuri: 2”: personaj mare care ține toată linia, față și spate (acum nimeni)
       lat: x.locuri === 2,
+      // „pozaLata”: poza e lată (Kaia pe Ember), dar ține un singur loc (cerut de autor: ca în lupta finală să
+      // încapă în față toți trei care lovesc de aproape, iar Kaia, care aruncă glaive-ul, să stea în spate)
+      pozaLata: x.locuri === 2 || !!x.pozaLata,
       bara: intre(0, 30),
       // Pozele refolosite pot arăta altfel: lupul negru = pozele lupului, întunecate și puțin mai mari
       filtru: x.filtru || '',
@@ -250,7 +253,7 @@ export function creeazaLupta(parinte, joc) {
       const s = locPeHarta(f.tabara, f.linie, 'spate');
       p = { x: (p.x + s.x) / 2, y: (p.y + s.y) / 2, scara: p.scara };
     }
-    f.el.classList.toggle('lat', !!f.lat);
+    f.el.classList.toggle('lat', !!f.pozaLata);
     f.el.style.left = `${p.x * 100}%`;
     f.el.style.top = `${p.y * 100}%`;
     // Pe unele hărți luptătorii trebuie să pară mai mari sau mai mici (camera e mai aproape sau mai departe)
@@ -515,7 +518,8 @@ export function creeazaLupta(parinte, joc) {
   // Arma aruncată (glaive-ul Kaiei): zboară rotindu-se la fiecare țintă pe rând, apoi se întoarce în mâna ei.
   // Mărimea proiectilului se reglează din galerie, ca la poze (procent pe imagine)
   async function atacCuProiectil(sursa, tinte) {
-    poza(sursa, 'atac');
+    // „poza” la atac: aruncătorul are poza lui (Finn aruncă cuțitul, în lupta finală); până se încarcă, „atac”
+    poza(sursa, sursa.atac.poza || 'atac');
     const cale = sursa.atac.proiectil;
     const procent = joc.date.aranjare?.marimi_lupta?.marimi?.[cale] ?? 100;
     const p = elementImagine([cale], { clasa: 'proiectil', raport: 1, eticheta: sursa.atac.numeProiectil || 'glaive' });
@@ -857,7 +861,25 @@ export function creeazaLupta(parinte, joc) {
       if (x.viata <= 0) cade(x);
       else if (!x.apara) poza(x, 'idle');
     }
+    if (lf.intra) intraInLupta(lf.intra, sursa.tabara);
     return true;
+  }
+
+  // După ambuscadă, Finn coboară de pe acoperiș și intră în luptă (cerut de autor), pe un loc liber, întâi în spate:
+  // acolo aruncă cuțite. Rămâne până la sfârșitul luptei, dar nu intră în grup și nu-și ține minte locul
+  function intraInLupta({ id, varianta }, tabara) {
+    if (L.toti.some((x) => x.id === id)) return;
+    const p = joc.date.npcs.personaje.find((x) => x.id === id);
+    if (!p?.lupta) return;
+    const loc = ['spate', 'fata'].flatMap((rand) => [1, 0, 2].map((linie) => ({ linie, rand }))).find((x) => !laLoc(tabara, x.linie, x.rand));
+    if (!loc) return;
+    const f = { ...luptatorDinDate(id, cuVarianta(p.lupta, varianta), p.nume), numeScurt: p.numeScurt, tabara, temporar: true, ...loc };
+    L.toti.push(f);
+    L.scena.insertBefore(creeazaElement(f), L.elLocuri);
+    L.cheieOrdine = null;
+    jurnal(t('{nume} intră în luptă.', { nume: f.nume }));
+    actualizeazaBare();
+    arataOrdinea();
   }
 
   async function executa(sursa, actiune) {
@@ -1260,7 +1282,8 @@ export function creeazaLupta(parinte, joc) {
         ? []
         : [
             butonActiune(
-              'atac',
+              // „iconita” la atac: un atac altfel are iconița lui (cuțitul aruncat al lui Finn)
+              f.atac.iconita || 'atac',
               '⚔',
               etichetaAtac(f),
               () => alegeTinta(tintePosibile(f, f.atac.tip), (x) => executa(f, { tip: 'atac', tinta: x })),
@@ -1428,7 +1451,11 @@ export function creeazaLupta(parinte, joc) {
         return;
       }
       if (loc?.linie != null && !ocupate.has(`${loc.linie}${loc.rand}`)) Object.assign(f, { linie: loc.linie, rand: loc.rand });
-      else Object.assign(f, [1, 0, 2].flatMap((l) => ['fata', 'spate'].map((r) => ({ linie: l, rand: r }))).find((x) => !ocupate.has(`${x.linie}${x.rand}`)));
+      else {
+        // Fără loc ales: cine lovește de aproape merge întâi în față, cine aruncă sau vindecă (Kaia, Elian) întâi în spate
+        const randuri = f.faraAtac || f.atac?.tip !== 'apropiat' ? ['spate', 'fata'] : ['fata', 'spate'];
+        Object.assign(f, randuri.flatMap((r) => [1, 0, 2].map((l) => ({ linie: l, rand: r }))).find((x) => !ocupate.has(`${x.linie}${x.rand}`)));
+      }
       ocupate.add(`${f.linie}${f.rand}`);
     };
     for (const f of aliati) asaza(f, s.formatie[f.id]);
@@ -1442,6 +1469,13 @@ export function creeazaLupta(parinte, joc) {
       const f = { ...r, temporar: true };
       asaza(f, x);
       aliati.push(f);
+    }
+    // Un aliat de o luptă pus în spate, pe o linie fără nimeni în față (lupta finală fără Bram: Elian), trece în
+    // spatele cuiva care stă în față, ca să nu-l lovească orcii de aproape; formația se poate schimba oricum
+    for (const f of aliati.filter((x) => x.temporar && x.rand === 'spate')) {
+      if (aliati.some((x) => x.rand === 'fata' && x.linie === f.linie)) continue;
+      const l = [1, 0, 2].find((l) => aliati.some((x) => x.rand === 'fata' && x.linie === l) && !aliati.some((x) => x.rand === 'spate' && x.linie === l));
+      if (l != null) f.linie = l;
     }
     // Cu valuri (Groapa, lupta finală), întâi intră primul val; celelalte vin pe rând
     const inamici = inamiciDin(def.valuri ? def.valuri[0] : def.inamici, def);

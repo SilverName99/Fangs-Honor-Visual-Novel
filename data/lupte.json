@@ -625,7 +625,7 @@
         {
           "id": "vanatoare",
           "linie": 1,
-          "rand": "fata"
+          "rand": "spate"
         }
       ],
       "inamici": [
@@ -682,7 +682,7 @@
         {
           "id": "vanatoare",
           "linie": 1,
-          "rand": "fata"
+          "rand": "spate"
         }
       ],
       "inamici": [
@@ -1169,8 +1169,8 @@
       "aliati": [
         {
           "id": "vanatoare",
-          "linie": 0,
-          "rand": "fata"
+          "linie": 1,
+          "rand": "spate"
         },
         {
           "id": "fierar",
@@ -1184,8 +1184,8 @@
         },
         {
           "id": "soldat",
-          "linie": 1,
-          "rand": "spate",
+          "linie": 0,
+          "rand": "fata",
           "conditii": {
             "stare": {
               "revolta_foc_soldat": "da"
@@ -1379,9 +1379,9 @@
         }
       },
       "putere": {
-        "viata": 1,
-        "armura": 1,
-        "atac": 3.6,
+        "viata": 1.12,
+        "armura": 1.12,
+        "atac": 4.03,
         "viteza": 1
       }
     }

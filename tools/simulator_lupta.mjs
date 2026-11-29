@@ -247,6 +247,12 @@ export function simuleaza(sc, samanta = 1) {
         x.viata = Math.max(0, x.viata - Math.max(1, Math.round(x.viataMax * rana)));
         if (x.viata <= 0) cade(x);
       }
+      // După ambuscadă intră Finn, cu cuțitele aruncate, pe un loc liber (întâi în spate), ca în joc (intraInLupta)
+      const intra = obiect('fluier')?.luptaFinala?.intra;
+      if (intra && !L.toti.some((x) => x.id === intra.id)) {
+        const loc = ['spate', 'fata'].flatMap((rand) => [1, 0, 2].map((linie) => ({ linie, rand }))).find((x) => !laLoc(sursa.tabara, x.linie, x.rand));
+        if (loc) L.toti.push(Object.assign(recrut(intra.id, intra.varianta, R), { tabara: sursa.tabara, ...loc }));
+      }
     } else if (act.tip === 'obiect') {
       const d = obiect(act.id);
       obiecte[act.id]--;
@@ -424,8 +430,18 @@ const SABIE = { arma: 'sabie' };
 const POTIUNI = { potiune_viata: 3, pansament: 3, potiune_piatra: 2, potiune_furie: 2, leac_otrava: 2 };
 const MULTE = { potiune_viata: 10, pansament: 5, potiune_piatra: 3, potiune_furie: 3, leac_otrava: 4 };
 const PUTINE = { potiune_viata: 2, pansament: 2 };
-const LOC = { vale: [1, 'fata'], vanatoare: [0, 'fata'], fierar: [2, 'fata'], soldat: [1, 'spate'], mag: [2, 'spate'] };
-const echipa = (ids) => ids.map((id) => ({ id, linie: LOC[id][0], rand: LOC[id][1], varianta: id === 'soldat' ? 'steag' : undefined }));
+// Kaia pe Ember ține un singur loc, în spate (cerut de autor), deci în față încap Vale, Bram și Roderick
+const LOC = { vale: [1, 'fata'], vanatoare: [1, 'spate'], fierar: [2, 'fata'], soldat: [0, 'fata'], mag: [2, 'spate'] };
+// Cei din spate (Kaia, Elian) stau, ca în joc, în spatele cuiva care e în față (asazaInSpate în lupta.js)
+const echipa = (ids) => {
+  const e = ids.map((id) => ({ id, linie: LOC[id][0], rand: LOC[id][1], varianta: id === 'soldat' ? 'steag' : undefined }));
+  for (const a of e.filter((x) => x.rand === 'spate')) {
+    if (e.some((x) => x.rand === 'fata' && x.linie === a.linie)) continue;
+    const l = [1, 0, 2].find((l) => e.some((x) => x.rand === 'fata' && x.linie === l) && !e.some((x) => x.rand === 'spate' && x.linie === l));
+    if (l != null) a.linie = l;
+  }
+  return e;
+};
 const TOTI = ['vale', 'vanatoare', 'fierar', 'soldat', 'mag'];
 const fara = (id) => TOTI.filter((x) => x !== id);
 const fin = (ids, extra = {}) => ({ lupta: 'lupta_finala', aliati: echipa(ids), vale: TATA, obiecte: POTIUNI, toiag: true, fluier: true, ...extra });

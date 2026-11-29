@@ -872,7 +872,12 @@
         "rana": 0.5,
         "sunet": "fluier",
         "jurnal": "Vale suflă în fluier. Din umbră, săgețile lui Finn, Pip, Ned și Wil cad peste orci: fiecare pierde jumătate din viață.",
-        "jurnal_en": "Vale blows the whistle. From the shadows, the arrows of Finn, Pip, Ned and Wil rain down on the orcs: each of them loses half their health."
+        "jurnal_en": "Vale blows the whistle. From the shadows, the arrows of Finn, Pip, Ned and Wil rain down on the orcs: each of them loses half their health.",
+        "intra": {
+          "id": "hot",
+          "varianta": "finala"
+        },
+        "_notaIntra": "Cerut de autor: după ambuscadă, Finn intră în luptă (pe un loc liber, întâi în spate) și aruncă cuțite până la sfârșit."
       }
     }
   }
