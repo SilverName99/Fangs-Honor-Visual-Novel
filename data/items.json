@@ -344,6 +344,8 @@
       "nume_en": "Leather Leggings",
       "tip": "echipament",
       "slot": "jambiere",
+      "scaraIconita": 0.95,
+      "_notaIconita": "Cerut de autor: iconița jambierelor de piele cu 5% mai mică decât a celorlalte, peste tot unde apare.",
       "armura": 5,
       "pret": 8
     },

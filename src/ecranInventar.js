@@ -57,6 +57,9 @@ export function iconita(inv, id) {
     if (!img?.complete || !img.naturalWidth) return;
     const c = centrare(img);
     if (c) img.style.translate = `${(c.x * 100).toFixed(1)}% ${(c.y * 100).toFixed(1)}%`;
+    // „scaraIconita” la obiect: o iconiță desenată mai mare decât celelalte se micșorează doar ea (cerut de autor)
+    const scara = inv.def(id).scaraIconita;
+    if (scara) img.style.scale = String(scara);
   };
   el.addEventListener('incarcat', aplica);
   // Deja încărcată (din memoria imaginilor): se aplică pe loc, după ce intră în pagină
