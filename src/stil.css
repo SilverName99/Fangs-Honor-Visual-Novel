@@ -4622,8 +4622,11 @@ svg.zone {
 .ecran-prolog.cu-meniu .coperta-prolog {
   pointer-events: none;
 }
+/* Puțin mai mică și chiar pe mijlocul spațiului din dreapta panoului (cerut de autor: părea mutată într-o parte):
+   mijlocul copertei = 768 + (1920 − 768) / 2 = 1344 px, adică 384 px la dreapta mijlocului ecranului;
+   coperta e jumătatea dreaptă a cadrului (mijlocul ei e la +400), deci 0.72 × (400 + 133) ≈ 384 */
 .ecran-prolog.cu-meniu .cadru-prolog.inchisa {
-  transform: translateY(-75px) scale(0.8) translateX(80px);
+  transform: translateY(-6px) scale(0.72) translateX(133px);
 }
 /* „Joc nou”: îndemnul și butoanele cărții apar încet, după ce panoul a plecat și cartea a ajuns la mijloc */
 .ecran-prolog.dupa-meniu .indemn-prolog {
@@ -4671,10 +4674,29 @@ svg.zone {
   justify-content: center;
   gap: 20px;
   padding: 40px 50px;
-  background: linear-gradient(to right, rgba(252, 246, 232, 0.3), rgba(252, 246, 232, 0.2));
+}
+/* Fundalul albicios stă pe un strat al lui, ca marginea din dreapta să se stingă ușor spre masă (fără linie tare)
+   fără să se stingă și butoanele */
+.meniu-principal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(252, 246, 232, 0.24);
   backdrop-filter: blur(4px);
-  border-right: 2px solid rgba(236, 201, 106, 0.4);
-  box-shadow: 10px 0 36px rgba(0, 0, 0, 0.35);
+  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
+  mask-image: linear-gradient(to right, #000 86%, transparent);
+}
+.grila-meniu-principal {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 22px 26px;
+}
+/* Fără „Continuă” rămân 5: ultimul stă singur, pe mijloc */
+.grila-meniu-principal > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
 }
 .titlu-meniu-principal {
   max-width: 560px;
@@ -4686,10 +4708,7 @@ svg.zone {
 }
 /* Până se încarcă pergamentul (ui_meniu_buton.png); cu el, lățimea și forma vin din imagine (uiGrafica.js) */
 .meniu-principal .buton-meniu-principal {
-  min-width: 340px;
-}
-.meniu-principal .limba-meniu-principal {
-  margin-top: 16px;
+  min-width: 300px;
 }
 
 /* ---------- Sfârșitul Actului I (cerut de autor): ecran negru, apoi titlul, scris frumos cu auriu ---------- */

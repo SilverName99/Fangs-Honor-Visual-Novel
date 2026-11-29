@@ -394,11 +394,13 @@ export function creeazaPrologul(parinte, joc) {
   function deseneazaMeniul() {
     const panou = el?.querySelector('.meniu-principal');
     if (!panou || !meniu) return;
-    panou.replaceChildren(
-      div('titlu-meniu-principal', meniu.titlu?.() || ''),
+    // Câte două pe rând (cerut de autor), cu limba în ultima căsuță, ca grila să rămână plină
+    const grila = div('grila-meniu-principal');
+    grila.append(
       ...meniu.butoane().map((b) => buton('buton-mic-meniu buton-meniu-principal', b.text, b.clic)),
-      buton('buton-mic-meniu limba-meniu-principal', LIMBI[limba].alta, schimbaLimbaMeniu),
+      buton('buton-mic-meniu buton-meniu-principal limba-meniu-principal', LIMBI[limba].alta, schimbaLimbaMeniu),
     );
+    panou.replaceChildren(div('titlu-meniu-principal', meniu.titlu?.() || ''), grila);
   }
 
   function schimbaLimbaMeniu() {

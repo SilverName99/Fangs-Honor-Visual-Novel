@@ -11,12 +11,11 @@ const SELECTOR_BUTON_PANOU =
   '.panou-tafl-miza .buton.buton-mic-meniu:not(.buton-intrebare),.panou-tafl .buton.buton-mic-meniu';
 const LATIME_BUTON_PANOU = 300;
 // Și butoanele meniului principal (cerut de autor: întinse arătau turtite), puțin mai late, iar „English / Română” mai mic
+// (câte două pe rând, cu limba în ultima căsuță, deci toate la fel de late)
 const SELECTOR_MENIU_PRINCIPAL = '.meniu-principal .buton.buton-meniu-principal';
-const SELECTOR_LIMBA_MENIU_PRINCIPAL = '.meniu-principal .buton.limba-meniu-principal';
 const FORME_PERGAMENT = [
   [SELECTOR_BUTON_PANOU, LATIME_BUTON_PANOU, 24],
-  [SELECTOR_MENIU_PRINCIPAL, 340, 30],
-  [SELECTOR_LIMBA_MENIU_PRINCIPAL, 230, 24],
+  [SELECTOR_MENIU_PRINCIPAL, 310, 27],
 ];
 const SELECTOR_FORMA_PERGAMENT = FORME_PERGAMENT.map(([sel]) => sel).join(',');
 function butonPanou(url, img) {
