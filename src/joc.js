@@ -1434,7 +1434,9 @@ function deschideMeniulPrincipal() {
     { text: t('Galerie'), clic: () => deschideMeniul({ doar: 'galerie' }) },
     { text: t('Opțiuni'), clic: () => deschideMeniul({ doar: 'optiuni' }) },
   ];
-  prologul.deschide({ meniu: { titlu: () => t('Fangs&Honor: Recuperarea satului'), butoane } });
+  // Titlul pe trei rânduri (cerut de autor): numele jocului sus, „Actul I” încadrat la mijloc, subtitlul dedesubt
+  const titlu = () => ({ joc: 'Fangs&Honor', act: t('Actul I'), subtitlu: t('Recuperarea satului') });
+  prologul.deschide({ meniu: { titlu, butoane } });
 }
 
 // Sfârșitul Actului I (cerut de autor): după filmulețul cu ochiul de dragon, ecranul stă negru câteva secunde, apoi

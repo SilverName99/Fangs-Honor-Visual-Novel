@@ -404,7 +404,20 @@ export function creeazaPrologul(parinte, joc) {
     );
     // Imaginea de fundal (dacă e încărcată) rămâne la redesenare (schimbarea limbii)
     const fundal = panou.querySelector('.fundal-meniu-principal') || imagineOptionala(IMAGINI_PROLOG.panouMeniu, 'fundal-meniu-principal', () => panou.classList.add('cu-fundal'));
-    panou.replaceChildren(fundal, div('titlu-meniu-principal', meniu.titlu?.() || ''), grila);
+    panou.replaceChildren(fundal, titluMeniu(meniu.titlu?.()), grila);
+  }
+
+  // Titlul: un text simplu sau { joc, act, subtitlu }; „Actul I” stă între două linii aurii cu romburi, ca pe steag
+  function titluMeniu(x) {
+    const el = div('titlu-meniu-principal');
+    if (!x || typeof x === 'string') {
+      el.textContent = x || '';
+      return el;
+    }
+    const act = div('act-meniu-principal');
+    act.append(div('linie-act'), div('text-act', x.act), div('linie-act'));
+    el.append(div('joc-meniu-principal', x.joc), act, div('subtitlu-meniu-principal', x.subtitlu));
+    return el;
   }
 
   function schimbaLimbaMeniu() {
