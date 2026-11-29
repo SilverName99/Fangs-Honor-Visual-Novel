@@ -4688,17 +4688,16 @@ svg.zone {
   -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
   mask-image: linear-gradient(to right, #000 85%, transparent);
 }
-/* Cu imaginea autorului (ui_meniu_principal_panou.png), ea ține locul fundalului albicios, cu aceeași margine stinsă */
+/* Cu imaginea autorului (ui_meniu_principal_panou.png), ea ține locul fundalului albicios: întreagă și plină, fără
+   marginea stinsă (cerut de autor: pergamentul are marginea lui ruptă, desenată în imagine) */
 .fundal-meniu-principal {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   z-index: -1;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
-  mask-image: linear-gradient(to right, #000 85%, transparent);
 }
 .meniu-principal.cu-fundal::before {
   display: none;
