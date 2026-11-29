@@ -4709,25 +4709,28 @@ svg.zone {
   padding: 40px;
   gap: 34px;
 }
-/* Pe pergament, titlul e scris cu cerneală neagră (cerut de autor: auriul se pierdea pe hârtia deschisă) */
+/* Pe pergament (cerut de autor): „Fangs&Honor” sus, în capul foii, scris cu negru, ca o cerneală; „Actul I” și
+   „Recuperarea satului” rămân unde erau, cu auriul lor și un contur închis, ca să se vadă pe hârtia deschisă */
 .meniu-principal.cu-fundal .titlu-meniu-principal {
   margin-bottom: 0;
+  text-shadow: 0 2px 0 #4f3409, 0 0 2px #3a2507, 0 0 6px rgba(60, 35, 8, 0.55);
+}
+.meniu-principal.cu-fundal .joc-meniu-principal {
+  position: absolute;
+  top: 92px;
+  left: 0;
+  right: 0;
+  font-size: 92px;
   color: #22160b;
   text-shadow: 0 1px 0 rgba(255, 245, 220, 0.5);
 }
+/* Locul lăsat de „Fangs&Honor” (78px × 1.1), ca restul să nu urce */
+.meniu-principal.cu-fundal .act-meniu-principal {
+  margin-top: 94px;
+}
 .meniu-principal.cu-fundal .text-act {
-  color: #3a2814;
-  text-shadow: 0 1px 0 rgba(255, 245, 220, 0.5);
-}
-.meniu-principal.cu-fundal .linie-act {
-  background: linear-gradient(to right, transparent, #4a3218);
-}
-.meniu-principal.cu-fundal .linie-act:last-child {
-  background: linear-gradient(to left, transparent, #4a3218);
-}
-.meniu-principal.cu-fundal .linie-act::after {
-  background: #3a2814;
-  box-shadow: none;
+  color: #b8862c;
+  text-shadow: 0 1px 0 rgba(255, 245, 220, 0.6);
 }
 .grila-meniu-principal {
   display: grid;
