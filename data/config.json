@@ -55,9 +55,9 @@
         "prag": 20,
         "plataMunca": 0.75,
         "infoMunca": "Ți-e foame: muncești mai slab (−25% monede).",
-        "infoMunca_en": "You’re hungry: you work slower (−25% coins).",
+        "infoMunca_en": "You’re hungry: you don’t work as well (−25% coins).",
         "gandFaraMunca": "Mi se învârte capul de foame. Întâi mănânc ceva, apoi muncesc.",
-        "gandFaraMunca_en": "My head is spinning with hunger. I need to eat something before I can work."
+        "gandFaraMunca_en": "My head is spinning with hunger. I’ll eat something first, then work."
       },
       "sete": {
         "prag": 20,
@@ -65,11 +65,11 @@
         "infoMunca": "Ți-e sete: obosești mai repede (+25% stamina).",
         "infoMunca_en": "You’re thirsty: you tire faster (+25% stamina).",
         "gandFaraMunca": "Nu pot munci cu gâtul atât de uscat. Întâi beau ceva.",
-        "gandFaraMunca_en": "I can’t work with a throat this dry. I need a drink first."
+        "gandFaraMunca_en": "I can’t work with a throat this dry. I’ll have a drink first."
       },
       "stamina": {
         "gandVanatoare": "Abia mă mai țin pe picioare. Așa obosit, în pădure eu aș fi vânatul. Întâi mă odihnesc.",
-        "gandVanatoare_en": "I can barely stay on my feet. This tired, I’d be the hunted one in that forest. I need to rest first."
+        "gandVanatoare_en": "I can barely stay on my feet. This tired, I’d be the prey in the forest. I’ll rest first."
       }
     },
     "avertizari": {
@@ -78,7 +78,7 @@
       "foame": {
         "prag": 20,
         "text": "Mi-e o foame de-mi chiorăie mațele. Dacă nu mănânc ceva, n-o să mai am putere nici de muncă, nici de luptă.",
-        "text_en": "I’m so hungry my stomach’s growling. If I don’t eat something soon, I won’t have the strength to work, or to fight.",
+        "text_en": "I’m so hungry my stomach’s growling. If I don’t eat something, I won’t have the strength left to work or to fight.",
         "la0": "Mi se învârte capul de foame. Dacă nu mănânc acum, o să cad din picioare.",
         "la0_en": "My head is spinning with hunger. If I don’t eat now, I’ll collapse.",
         "sfat": "Mama lasă dimineața o pâine pe masă, iar seara mâncăm împreună.",
@@ -96,7 +96,7 @@
       "stamina": {
         "prag": 15,
         "text": "Abia îmi mai țin ochii deschiși. Dacă nu mă culc, o să adorm unde mă prinde.",
-        "text_en": "I can barely keep my eyes open. If I don’t get some sleep, I’ll nod off wherever I am.",
+        "text_en": "I can barely keep my eyes open. If I don’t get to bed, I’ll fall asleep wherever I am.",
         "sfat": "Patul meu de acasă nu costă nimic.",
         "sfat_en": "My bed at home doesn’t cost a thing."
       }
@@ -106,7 +106,7 @@
       "ore": 3,
       "stamina": 20,
       "gand": "Picioarele nu mă mai țin... Mă las jos, doar o clipă...",
-      "gand_en": "My legs won’t hold me anymore... I’ll just sit down, only for a moment...",
+      "gand_en": "My legs won’t hold me anymore... I’ll sit down, just for a moment...",
       "text": "Ai adormit acolo unde ai căzut. Te trezești după trei ore, înțepenit și tot obosit.",
       "text_en": "You fell asleep right where you dropped. You wake three hours later, stiff and still tired."
     }
@@ -128,7 +128,7 @@
     "faraRucsac": 3,
     "cufar": 40,
     "gandDoarLaRevolta": "Lucrurile tatei rămân aici, în cufăr, până în dimineața revoltei. Dacă vreun orc mă prinde cu armura unui soldat căzut, o să întrebe de unde o am... și n-am voie să le dau nimic de gândit.",
-    "gandDoarLaRevolta_en": "Father’s things stay here, in the chest, until the morning of the uprising. If an orc catches me in a fallen soldier’s armor, he’ll ask where I got it... and I can’t give them anything to think about.",
+    "gandDoarLaRevolta_en": "Father’s things stay here, in the chest, until the morning of the uprising. If an orc catches me in a fallen soldier’s armor, he’ll ask where I got it... and I mustn’t give them anything to think about.",
     "_notaDoarLaRevolta": "Cerut de autor: gândul lui Vale când vrea să scoată din cufăr echipamentul tatălui (obiectele cu „doarLaRevolta”). Ciornă de Claude."
   },
   "munca": {

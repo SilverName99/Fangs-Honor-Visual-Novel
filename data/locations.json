@@ -134,12 +134,14 @@
         {
           "id": "camera_vale",
           "nume": "Camera lui Vale",
+          "nume_en": "Vale’s Room",
           "imagine": "locations/casa_camera_vale.png",
           "actiuni": [
             {
               "id": "dormi",
               "tip": "dormi",
               "nume": "Dormi",
+              "nume_en": "Sleep",
               "imagine": "locations/somn_casa.png",
               "imagineZi": "locations/somn_casa_zi.png",
               "varianteImagine": [
@@ -151,10 +153,12 @@
                   },
                   "imagine": "locations/somn_casa_reparata.png",
                   "imagineZi": "locations/somn_casa_zi_reparata.png",
-                  "nume": "acoperișul reparat"
+                  "nume": "acoperișul reparat",
+                  "nume_en": "roof repaired"
                 }
               ],
               "text": "Vale doarme...",
+              "text_en": "Vale sleeps...",
               "factorRefacere": [
                 {
                   "conditii": {
@@ -190,13 +194,15 @@
             {
               "id": "cufar",
               "tip": "cufar",
-              "nume": "Cufărul"
+              "nume": "Cufărul",
+              "nume_en": "The Chest"
             }
           ],
           "variante": [
             {
               "imagine": "locations/casa_camera_vale_noaptea.png",
               "nume": "noaptea",
+              "nume_en": "at night",
               "conditii": {
                 "moment": [
                   "noaptea"
@@ -208,32 +214,39 @@
         {
           "id": "camera_mama",
           "nume": "Camera mamei",
+          "nume_en": "Mother’s Room",
           "imagine": "locations/casa_camera_mama.png",
           "incuiat": {
             "conditii": {
               "nuDoarme": "miriam"
             },
             "mesaj": "Nu o deranjez pe mama mea la ora asta. Trebuie să se odihnească.",
-            "mesajIesire": "Mama se pregătește de culcare. Ies încet și închid ușa după mine."
+            "mesaj_en": "I won’t disturb my mother at this hour. She needs her rest.",
+            "mesajIesire": "Mama se pregătește de culcare. Ies încet și închid ușa după mine.",
+            "mesajIesire_en": "Mother is getting ready for bed. I slip out quietly and close the door behind me."
           }
         },
         {
           "id": "bucatarie",
           "nume": "Bucătăria",
+          "nume_en": "The Kitchen",
           "imagine": "locations/casa_bucatarie.png",
           "actiuni": [
             {
               "id": "apa",
               "tip": "obtine",
               "nume": "Ia apă de la fântână",
+              "nume_en": "Draw Water from the Well",
               "obiect": "apa",
               "n": 1,
               "minute": 5,
               "sunet": "apa",
               "imagine": "locations/munca_apa.png",
               "text": "Scoți apă de la fântână...",
+              "text_en": "You draw water from the well...",
               "maxPeZi": 2,
               "mesajMaxPeZi": "Am cărat deja de două ori apă azi. Fântâna mai poate aștepta până mâine.",
+              "mesajMaxPeZi_en": "I’ve already hauled water twice today. The well can wait until tomorrow.",
               "incuiat": {
                 "_nota": "Decis de autor: seara și noaptea nu se mai ia, dar zona rămâne de apăsat, cu gândul lui Vale (ciornă, Claude).",
                 "conditii": {
@@ -244,7 +257,8 @@
                     ]
                   }
                 },
-                "mesaj": "Găleata e goală, iar la fântână nu mai ies pe întuneric. Mâine dimineață."
+                "mesaj": "Găleata e goală, iar la fântână nu mai ies pe întuneric. Mâine dimineață.",
+                "mesaj_en": "The bucket is empty, and I’m not going out to the well in the dark. Tomorrow morning."
               }
             },
             {
@@ -252,13 +266,16 @@
               "id": "paine",
               "tip": "obtine",
               "nume": "Ia o pâine de pe masă",
+              "nume_en": "Take a Loaf from the Table",
               "obiect": "paine",
               "n": 1,
               "minute": 2,
               "imagine": "locations/munca_paine.png",
               "text": "Iei o pâine caldă de pe masă...",
+              "text_en": "You take a warm loaf from the table...",
               "maxPeZi": 1,
               "mesajMaxPeZi": "Am luat deja pâinea de azi. Restul e pentru mama.",
+              "mesajMaxPeZi_en": "I’ve already taken today’s loaf. The rest is for Mother.",
               "incuiat": {
                 "_nota": "Decis de autor: seara și noaptea nu se mai ia, dar zona rămâne de apăsat, cu gândul lui Vale (ciornă, Claude).",
                 "conditii": {
@@ -269,14 +286,17 @@
                     ]
                   }
                 },
-                "mesaj": "Pâinea de pe masă mama a pus-o deoparte pentru mâine dimineață. Nu mă apuc acum s-o ciupesc."
+                "mesaj": "Pâinea de pe masă mama a pus-o deoparte pentru mâine dimineață. Nu mă apuc acum s-o ciupesc.",
+                "mesaj_en": "Mother has set aside the bread on the table for tomorrow morning. I’m not going to start picking at it now."
               }
             },
             {
               "id": "gatit",
               "tip": "magazin",
               "nume": "Gătește la vatră",
+              "nume_en": "Cook at the Hearth",
               "titlu": "Vatra",
+              "titlu_en": "The Hearth",
               "_nota": "Decis de autor: zona desenată pe bucătărie deschide ecranul de schimb: 1 carne → 1 carne friptă, o dată pe zi, 30 de minute. Cerut de autor: tot aici se coace pâine din făină și lapte (1 + 1 → 2 pâini, o dată pe zi, 45 de minute). Obiectele de umplutură (ales de Claude): ceaiul de mușețel (1 mușețel + 1 apă, de două ori pe zi) și tocana cu orz (din carne sau din ciuperci, o oală pe zi: cele două rânduri au același id, deci numără împreună). Cifrele: TODO echilibru.",
               "schimburi": [
                 {
@@ -288,11 +308,11 @@
                     "carne_gatita": 1
                   },
                   "buton": "Frige",
+                  "buton_en": "Roast",
                   "minute": 30,
                   "maxPeZi": 1,
                   "mesajMaxPeZi": "Am gătit deja azi. Mâine din nou.",
-                  "buton_en": "Roast",
-                  "mesajMaxPeZi_en": "I’ve already cooked today. Tomorrow again."
+                  "mesajMaxPeZi_en": "I’ve already cooked today. More tomorrow."
                 },
                 {
                   "id": "coace",
@@ -304,11 +324,11 @@
                     "paine": 2
                   },
                   "buton": "Coace",
+                  "buton_en": "Bake",
                   "minute": 45,
                   "maxPeZi": 1,
                   "mesajMaxPeZi": "Am copt deja azi. Vatra se răcește până mâine.",
-                  "buton_en": "Bake",
-                  "mesajMaxPeZi_en": "I’ve already baked today. The hearth cools down until tomorrow."
+                  "mesajMaxPeZi_en": "I’ve already baked today. The hearth can cool off until tomorrow."
                 },
                 {
                   "id": "ceai",
@@ -340,7 +360,7 @@
                   "minute": 60,
                   "maxPeZi": 1,
                   "mesajMaxPeZi": "Oala mare a fiert deja azi. Mâine pun alta.",
-                  "mesajMaxPeZi_en": "The big pot has already simmered today. Tomorrow I’ll put on another."
+                  "mesajMaxPeZi_en": "The big pot has already simmered today. I’ll put on another tomorrow."
                 },
                 {
                   "id": "tocana",
@@ -356,17 +376,16 @@
                   "minute": 60,
                   "maxPeZi": 1,
                   "mesajMaxPeZi": "Oala mare a fiert deja azi. Mâine pun alta.",
-                  "mesajMaxPeZi_en": "The big pot has already simmered today. Tomorrow I’ll put on another."
+                  "mesajMaxPeZi_en": "The big pot has already simmered today. I’ll put on another tomorrow."
                 }
-              ],
-              "nume_en": "Cook at the Hearth",
-              "titlu_en": "The Hearth"
+              ]
             }
           ],
           "variante": [
             {
               "imagine": "locations/casa_bucatarie_noaptea.png",
               "nume": "noaptea",
+              "nume_en": "at night",
               "conditii": {
                 "moment": [
                   "noaptea"
@@ -435,13 +454,16 @@
         {
           "id": "interior",
           "nume": "Magazinul",
+          "nume_en": "The Shop",
           "imagine": "locations/fierar_interior.png",
           "actiuni": [
             {
               "id": "magazin",
               "tip": "magazin",
               "nume": "Magazinul fierarului",
+              "nume_en": "The Blacksmith’s Shop",
               "titlu": "Marfa lui Bram",
+              "titlu_en": "Bram’s Wares",
               "vinde": [
                 "sabie",
                 "scut_lemn",
@@ -533,7 +555,8 @@
                   }
                 ]
               },
-              "mesaj": "Ușa fierăriei e zăvorâtă. De când i-a luat colectorul fierul, Bram nu mai primește pe nimeni înăuntru."
+              "mesaj": "Ușa fierăriei e zăvorâtă. De când i-a luat colectorul fierul, Bram nu mai primește pe nimeni înăuntru.",
+              "mesaj_en": "The smithy door is barred. Ever since the collector took his iron, Bram won’t let anyone inside."
             },
             {
               "conditii": {
@@ -541,7 +564,8 @@
                   "magazin_bram": "deschis"
                 }
               },
-              "mesaj": "Ușa fierăriei e zăvorâtă. Bram nu primește pe nimeni înăuntru. Nu încă."
+              "mesaj": "Ușa fierăriei e zăvorâtă. Bram nu primește pe nimeni înăuntru. Nu încă.",
+              "mesaj_en": "The smithy door is barred. Bram won’t let anyone inside. Not yet."
             },
             {
               "_nota": "Decis de autor: noaptea, cât doarme Bram (22–06), alt gând la ușă. Ciornă de Claude.",
@@ -549,7 +573,9 @@
                 "nuDoarme": "fierar"
               },
               "mesaj": "La fierărie nu mai arde nicio lumină: Bram s-a culcat. Revin după ce se luminează.",
-              "mesajIesire": "Bram stinge focul din forjă și mă conduce la ușă: „E noapte, băiete. Mâine.”"
+              "mesaj_en": "There’s no light burning at the smithy anymore: Bram has gone to bed. I’ll come back once it’s light.",
+              "mesajIesire": "Bram stinge focul din forjă și mă conduce la ușă: „E noapte, băiete. Mâine.”",
+              "mesajIesire_en": "Bram puts out the forge fire and walks me to the door: “It’s night, boy. Tomorrow.”"
             },
             {
               "conditii": {
@@ -561,7 +587,9 @@
                 }
               },
               "mesaj": "Ușa fierăriei e închisă. Bram nu e aici acum; poate îl găsesc mai târziu.",
-              "mesajIesire": "Bram închide fierăria și pleacă. Ies odată cu el."
+              "mesaj_en": "The smithy door is shut. Bram isn’t here right now; maybe I’ll find him later.",
+              "mesajIesire": "Bram închide fierăria și pleacă. Ies odată cu el.",
+              "mesajIesire_en": "Bram closes up the smithy and leaves. I head out with him."
             }
           ],
           "_incuiat": "Decis de autor: magazinul lui Bram e închis până la misiunea cu fierul; după ea, Bram îl invită înăuntru."
@@ -569,6 +597,7 @@
         {
           "id": "camera",
           "nume": "Camera fierarului",
+          "nume_en": "The Blacksmith’s Room",
           "din": "interior",
           "imagine": "locations/fierar_camera.png",
           "incuiat": [
@@ -577,7 +606,9 @@
                 "nuDoarme": "fierar"
               },
               "mesaj": "Bram doarme. Nu vreau să-l deranjez acum.",
-              "mesajIesire": "Bram vine să se culce. Ies din camera lui."
+              "mesaj_en": "Bram is asleep. I don’t want to disturb him now.",
+              "mesajIesire": "Bram vine să se culce. Ies din camera lui.",
+              "mesajIesire_en": "Bram is coming to bed. I step out of his room."
             }
           ],
           "_incuiat": "Decis de autor: cheia de la Bram e a cufărului din cameră, nu a camerei. În cameră se intră din magazin, cât Bram e treaz.",
@@ -586,6 +617,7 @@
               "id": "cufar_bram",
               "tip": "eveniment",
               "nume": "Cufărul lui Bram",
+              "nume_en": "Bram’s Chest",
               "eveniment": "bram_cufar",
               "_nota": "Decis de autor: în misiunea „Cufărul”, cu cheia de la Bram, cufărul se deschide peste o imagine (events/bram_cufar.png, săbiile celor căzuți). Altfel, gândul lui Vale (altul după ce a văzut săbiile, altul când cufărul e gol). Zona se desenează în editor, pe cufăr.",
               "cand": [
@@ -604,15 +636,22 @@
                       "conditii": {
                         "existaStare": "toiag_batut"
                       },
-                      "text": "Cufărul lui Bram e gol acum. Din cele douăzeci și două de săbii a ieșit un singur toiag."
+                      "text": "Cufărul lui Bram e gol acum. Din cele douăzeci și două de săbii a ieșit un singur toiag.",
+                      "text_en": "Bram’s chest is empty now. Out of the twenty-two swords came a single staff."
                     },
                     {
                       "conditii": {
                         "existaStare": "cufar_vazut"
                       },
-                      "text": "Săbiile celor căzuți dorm în cufăr, pe pânza lor albastră. Nu le mai trezesc."
+                      "text": "Săbiile celor căzuți dorm în cufăr, pe pânza lor albastră. Nu le mai trezesc.",
+                      "text_en": "The swords of the fallen sleep in the chest, on their blue cloth. I won’t wake them again."
                     },
                     "Un cufăr vechi, ferecat în fier, cu un lacăt cât pumnul. E al lui Bram; fără cheia lui n-am ce căuta în el."
+                  ],
+                  "gand_en": [
+                    null,
+                    null,
+                    "An old chest bound in iron, with a lock the size of a fist. It’s Bram’s; without his key, I have no business in it."
                   ]
                 }
               ],
@@ -621,15 +660,22 @@
                   "conditii": {
                     "existaStare": "toiag_batut"
                   },
-                  "text": "Cufărul lui Bram e gol acum. Din cele douăzeci și două de săbii a ieșit un singur toiag."
+                  "text": "Cufărul lui Bram e gol acum. Din cele douăzeci și două de săbii a ieșit un singur toiag.",
+                  "text_en": "Bram’s chest is empty now. Out of the twenty-two swords came a single staff."
                 },
                 {
                   "conditii": {
                     "existaStare": "cufar_vazut"
                   },
-                  "text": "Săbiile celor căzuți dorm în cufăr, pe pânza lor albastră. Nu le mai trezesc."
+                  "text": "Săbiile celor căzuți dorm în cufăr, pe pânza lor albastră. Nu le mai trezesc.",
+                  "text_en": "The swords of the fallen sleep in the chest, on their blue cloth. I won’t wake them again."
                 },
                 "Un cufăr vechi, ferecat în fier, cu un lacăt cât pumnul. E al lui Bram; fără cheia lui n-am ce căuta în el."
+              ],
+              "gandAltfel_en": [
+                null,
+                null,
+                "An old chest bound in iron, with a lock the size of a fist. It’s Bram’s; without his key, I have no business in it."
               ]
             }
           ]
@@ -717,11 +763,13 @@
         {
           "id": "parter",
           "nume": "Sala tavernei",
+          "nume_en": "The Taproom",
           "imagine": "locations/taverna_parter.png",
           "variante": [
             {
               "imagine": "locations/taverna_parter_pranz.png",
               "nume": "prânz (12–14)",
+              "nume_en": "lunch (12–14)",
               "conditii": {
                 "ora": {
                   "min": "12:00",
@@ -732,6 +780,7 @@
             {
               "imagine": "locations/taverna_parter_dupa_amiaza.png",
               "nume": "după-amiază (14–18)",
+              "nume_en": "afternoon (14–18)",
               "conditii": {
                 "ora": {
                   "min": "14:00",
@@ -742,6 +791,7 @@
             {
               "imagine": "locations/taverna_parter_plin.png",
               "nume": "plină (18–02)",
+              "nume_en": "full (18–02)",
               "conditii": {
                 "oricare": [
                   {
@@ -801,7 +851,9 @@
                 ]
               },
               "mesaj": "Ușa e zăvorâtă. Agnes a închis pe ziua de azi. Revin mâine dimineață.",
-              "mesajIesire": "Agnes stinge lămpile și închide taverna. Ies în noapte."
+              "mesaj_en": "The door is barred. Agnes has closed up for the day. I’ll come back tomorrow morning.",
+              "mesajIesire": "Agnes stinge lămpile și închide taverna. Ies în noapte.",
+              "mesajIesire_en": "Agnes puts out the lamps and closes the tavern. I step out into the night."
             },
             {
               "conditii": {
@@ -818,19 +870,22 @@
                   }
                 ]
               },
-              "mesaj": "Ușa e încă zăvorâtă. Agnes n-a deschis încă. Revin mai târziu."
+              "mesaj": "Ușa e încă zăvorâtă. Agnes n-a deschis încă. Revin mai târziu.",
+              "mesaj_en": "The door is still barred. Agnes hasn’t opened yet. I’ll come back later."
             }
           ]
         },
         {
           "id": "etaj",
           "nume": "Camera de la etaj",
+          "nume_en": "The Upstairs Room",
           "imagine": "locations/taverna_etaj.png",
           "actiuni": [
             {
               "id": "goleste",
               "tip": "lucrare",
               "nume": "Strânge lucrurile chiriașului",
+              "nume_en": "Pack Up the Lodger’s Things",
               "minute": 90,
               "stamina": 10,
               "efecte": {
@@ -871,9 +926,11 @@
               "id": "dormi",
               "tip": "dormi",
               "nume": "Dormi",
+              "nume_en": "Sleep",
               "imagine": "locations/somn_taverna.png",
               "imagineZi": "locations/somn_taverna_zi.png",
               "text": "Vale doarme...",
+              "text_en": "Vale sleeps...",
               "ascuns": {
                 "conditii": {
                   "stare": {
@@ -897,7 +954,9 @@
               ]
             },
             "mesaj": "Nu pot urca așa, fără să plătesc. Mai întâi vorbesc cu Agnes.",
-            "mesajIesire": "A trecut prânzul și camera nu mai e a mea. Îmi strâng lucrurile și cobor."
+            "mesaj_en": "I can’t just go up without paying. I’ll talk to Agnes first.",
+            "mesajIesire": "A trecut prânzul și camera nu mai e a mea. Îmi strâng lucrurile și cobor.",
+            "mesajIesire_en": "Noon has passed, and the room isn’t mine anymore. I gather my things and go downstairs."
           },
           "ascuns": {
             "_nota": "Decis de autor: camera se vede de la misiunea lui Agnes „Camera de sus”.",
@@ -920,6 +979,7 @@
             {
               "imagine": "events/agnes_camera_1.png",
               "nume": "plină de lucrurile soldatului (misiunea lui Agnes)",
+              "nume_en": "full of the soldier’s things (Agnes’s quest)",
               "conditii": {
                 "misiune": {
                   "agnes_camera": "inceputa"
@@ -934,6 +994,7 @@
         {
           "id": "pivnita",
           "nume": "Pivnița",
+          "nume_en": "The Cellar",
           "imagine": "locations/taverna_pivnita.png",
           "din": "parter",
           "_nota": "Decis de autor: pivnița lui Agnes; se intră doar din sala tavernei; apare cu misiunea „Pivnița” și rămâne deschisă după ea (pentru mai mult lore).",
@@ -958,6 +1019,7 @@
               "id": "cercuri_vechi",
               "tip": "eveniment",
               "nume": "Cercurile vechi",
+              "nume_en": "The Old Hoops",
               "eveniment": "cercuri_pivnita_luate",
               "_nota": "Decis de autor: cercurile vechi se iau de aici, din pivniță (zona o desenează autorul, lângă butoaie); apare după ce Vale l-a rugat pe Bram și dispare după ce le-a luat.",
               "ascuns": {
@@ -1174,11 +1236,13 @@
         {
           "id": "arat",
           "nume": "Câmpul de arat",
+          "nume_en": "The Plowed Field",
           "actiune": "munca_arat"
         },
         {
           "id": "vaci",
           "nume": "Ferma de vaci",
+          "nume_en": "The Cow Farm",
           "actiune": "munca_vaci"
         }
       ]
@@ -1219,6 +1283,7 @@
         {
           "id": "moara",
           "nume": "Moara",
+          "nume_en": "The Mill",
           "actiune": "munca_moara"
         }
       ]
@@ -1245,6 +1310,7 @@
         {
           "id": "interior",
           "nume": "Adâncul pădurii (vânătoare)",
+          "nume_en": "The Deep Forest (hunt)",
           "imagine": "locations/padure_interior.png",
           "_nota": "Nu e un loc în care stai: imaginea apare câteva secunde (ecran de încărcare), apoi pornește o luptă de vânătoare aleasă la întâmplare.",
           "vanatoare": {
@@ -1269,7 +1335,9 @@
             "minute": 60,
             "secunde": 3,
             "text": "Cauți urme de vânat...",
+            "text_en": "You search for game tracks...",
             "gandNoapte": "Noaptea, în pădure, eu aș fi vânatul. Mai bine aștept să se lumineze.",
+            "gandNoapte_en": "At night, in the forest, I’d be the prey. I’d better wait for daylight.",
             "_notaFaraArma": "Decis de autor (P4): prima vânătoare fără nicio armă (nici în mână, nici în rucsac), înainte de luptă, un gând că poate fugi; o singură dată (src/joc.js, vaneaza).",
             "gandFaraArma": "Cu mâinile goale... Dacă dau de lupi, fug. Nu sunt erou de baladă.",
             "gandFaraArma_en": "Bare-handed... If I run into wolves, I run. I’m no hero from a ballad.",
@@ -1352,11 +1420,13 @@
         {
           "id": "campsite",
           "nume": "Locul de campare",
+          "nume_en": "The Campsite",
           "imagine": "locations/padure_campsite.png",
           "variante": [
             {
               "imagine": "locations/padure_campsite_foc.png",
               "nume": "noaptea, cu oameni la foc (focul aprins)",
+              "nume_en": "at night, with people at the fire (fire lit)",
               "conditii": {
                 "moment": [
                   "noaptea"
@@ -1396,6 +1466,7 @@
             {
               "imagine": "locations/padure_campsite_seara.png",
               "nume": "noaptea (Kaia doarme, focul stins)",
+              "nume_en": "at night (Kaia asleep, fire out)",
               "umbrire": "usoara",
               "conditii": {
                 "moment": [
@@ -1406,6 +1477,7 @@
             {
               "imagine": "locations/padure_campsite_foc.png",
               "nume": "adunarea secretă",
+              "nume_en": "the secret gathering",
               "conditii": {
                 "stare": {
                   "adunare": "acum"
@@ -1423,6 +1495,7 @@
             {
               "id": "glaive",
               "nume": "Glaive-ul Kaiei (decor)",
+              "nume_en": "Kaia’s Glaive (decor)",
               "imagine": "sprites/glaive_padure_campsite.png",
               "apare": {
                 "oricare": [
@@ -1531,7 +1604,7 @@
                 }
               },
               "text": "Elian: mușețel, floarea mică, albă, cu mijlocul galben, care miroase a fân. Trei fire ajung. Culege cel mult 4.",
-              "text_en": "Elian: chamomile, the small white flower with the yellow centre that smells of hay. Three stems will do. Pick no more than 4."
+              "text_en": "Elian: chamomile, the small white flower with the yellow center that smells of hay. Three stems will do. Pick no more than 4."
             },
             {
               "conditii": {
@@ -1746,6 +1819,7 @@
         {
           "id": "arena",
           "nume": "Groapa",
+          "nume_en": "The Pit",
           "imagine": "locations/poarta_arena.png",
           "_nota": "Decis de autor: arena orcilor, lângă poartă; se intră apăsând pe poartă (zona o desenează autorul pe imaginea porții). Apare când colectorul îi spune lui Vale de ea (misiunea „Inelul mamei”) și rămâne. Nu e un loc în care stai: peste imaginea ei apare panoul în care alegi nivelul și aliații (src/groapa.js, „groapa” în config.json).",
           "ascuns": {
@@ -1764,7 +1838,8 @@
                   "max": "22:59"
                 }
               },
-              "mesaj": "Groapa e goală acum. Orcii coboară acolo doar seara, după ce se aprind torțele."
+              "mesaj": "Groapa e goală acum. Orcii coboară acolo doar seara, după ce se aprind torțele.",
+              "mesaj_en": "The Pit is empty now. The orcs only go down there in the evening, once the torches are lit."
             },
             {
               "_nota": "O singură luptă pe seară (decis de autor). Ciornă.",
@@ -1773,7 +1848,8 @@
                   "marcatAzi": "groapa"
                 }
               },
-              "mesaj": "Pentru azi am luptat destul. Orcii nu mă mai lasă în Groapă până mâine seară."
+              "mesaj": "Pentru azi am luptat destul. Orcii nu mă mai lasă în Groapă până mâine seară.",
+              "mesaj_en": "I’ve fought enough for today. The orcs won’t let me into the Pit again until tomorrow evening."
             }
           ],
           "groapa": true
@@ -1844,11 +1920,13 @@
         {
           "id": "interior",
           "nume": "Interiorul bisericii",
+          "nume_en": "Inside the Church",
           "imagine": "locations/biserica_interior.png",
           "variante": [
             {
               "imagine": "locations/biserica_interior_dimineata.png",
               "nume": "dimineața (05–08)",
+              "nume_en": "morning (05–08)",
               "conditii": {
                 "ora": {
                   "min": "05:00",
@@ -1859,6 +1937,7 @@
             {
               "imagine": "locations/biserica_interior_noaptea.png",
               "nume": "noaptea",
+              "nume_en": "at night",
               "conditii": {
                 "moment": [
                   "noaptea"
@@ -1905,6 +1984,7 @@
         {
           "id": "interior",
           "nume": "Casa lui Finn",
+          "nume_en": "Finn’s House",
           "imagine": "locations/casa_finn_interior.png",
           "incuiat": {
             "_nota": "Ales de Claude: noaptea familia doarme (fără sprite-uri de somn).",
@@ -1916,7 +1996,9 @@
               }
             },
             "mesaj": "E noapte. Finn și ai lui dorm. Nu vreau să-i trezesc.",
-            "mesajIesire": "Se face noapte. Finn și ai lui se pregătesc de culcare; e timpul să plec."
+            "mesaj_en": "It’s night. Finn and his family are asleep. I don’t want to wake them.",
+            "mesajIesire": "Se face noapte. Finn și ai lui se pregătesc de culcare; e timpul să plec.",
+            "mesajIesire_en": "Night is falling. Finn and his family are getting ready for bed; it’s time for me to go."
           },
           "variante": [
             {
@@ -1949,6 +2031,7 @@
               "id": "mama_bolnava",
               "tip": "gand",
               "nume": "Marta (bolnavă, în pat)",
+              "nume_en": "Marta (sick, in bed)",
               "_nota": "Decis de autor: cât e bolnavă, nu se vorbește cu ea; Vale doar se gândește (zona se desenează pe ea, în editor). Ciornă de Claude.",
               "text": [
                 {
@@ -2109,6 +2192,7 @@
         {
           "id": "interior",
           "nume": "Cocioaba",
+          "nume_en": "The Shack",
           "imagine": "locations/contrabandist_interior.png",
           "incuiat": [
             {
@@ -2136,13 +2220,15 @@
                   }
                 ]
               },
-              "mesaj": "Un lacăt greu atârnă pe ușă. Fără cheie nu intru. Finn îi știe pe toți de la Margine; poate știe și cum se intră la Jarek."
+              "mesaj": "Un lacăt greu atârnă pe ușă. Fără cheie nu intru. Finn îi știe pe toți de la Margine; poate știe și cum se intră la Jarek.",
+              "mesaj_en": "A heavy lock hangs on the door. Without a key, I’m not getting in. Finn knows everyone at the Edge; maybe he knows how to get into Jarek’s place too."
             },
             {
               "conditii": {
                 "areObiect": "cheie_contrabandist"
               },
-              "mesaj": "Un lacăt greu atârnă pe ușă. Fără cheie nu intru."
+              "mesaj": "Un lacăt greu atârnă pe ușă. Fără cheie nu intru.",
+              "mesaj_en": "A heavy lock hangs on the door. Without a key, I’m not getting in."
             }
           ],
           "laPlecare": {
@@ -2155,6 +2241,7 @@
               "id": "scaunel",
               "tip": "eveniment",
               "nume": "Scăunelul (aștepți 30 de minute)",
+              "nume_en": "The Stool (wait 30 minutes)",
               "_nota": "Decis de autor: contrabandistul vine doar după ce se asigură că Vale n-a fost urmărit; doar 18–02. Ascuns cât e el aici.",
               "eveniment": "contrabandist_asteptare",
               "cand": [
@@ -2283,6 +2370,7 @@
         {
           "id": "interior",
           "nume": "Coliba ierbăresei",
+          "nume_en": "The Herbwoman’s Hut",
           "imagine": "locations/coliba_interior.png",
           "incuiat": {
             "_nota": "Ales de Claude: noaptea bătrâna doarme. Decis de autor: în noaptea nașterii („Noaptea nașterii”), până se luminează, Vale bate la ușă și o trezește.",
@@ -2314,11 +2402,14 @@
               ]
             },
             "mesaj": "E întuneric la geam. Bătrâna doarme; mă întorc mâine.",
-            "mesajIesire": "Bătrâna Morwen stinge opaițul. E vremea să plec."
+            "mesaj_en": "The window is dark. The old woman is asleep; I’ll come back tomorrow.",
+            "mesajIesire": "Bătrâna Morwen stinge opaițul. E vremea să plec.",
+            "mesajIesire_en": "Old Morwen blows out the oil lamp. It’s time for me to go."
           },
           "zoneVariante": [
             {
               "nume": "noapte",
+              "nume_en": "night",
               "conditii": {
                 "moment": [
                   "noaptea"

@@ -2504,7 +2504,9 @@
       "manual": true,
       "repetare": "o_data",
       "nume": "Roderick: drumul trezirii",
+      "nume_en": "Roderick: The Road to Awakening",
       "grup": "Roderick: drumul trezirii",
+      "grup_en": "Roderick: The Road to Awakening",
       "dialog": "drumul_trezirii",
       "efecte": {
         "taxaPrinMama": "drum_taxa_mama",
@@ -2519,6 +2521,7 @@
       "_nota": "Decis de autor: mama plătește taxa săptămânii cu banii lăsați de Vale (dacă nu era plătită), ca orcii să nu-l prindă dator cât lipsește șase zile; atunci pune starea „drum_taxa_mama”, ca la întoarcere s-o spună. Tot ea îi hrănește la plecare (ales de Claude: până la primul foc nu mănâncă nimic). „visDinDialog”: visul e în mijlocul dialogului (la crăpătură, nu după somnul din pat); din galerie, „▶ Pornește visul” îl pornește de la ultima poveste de la foc.",
       "visDinDialog": {
         "grup": "Al cincilea vis",
+        "grup_en": "The Fifth Dream",
         "nod": "p73"
       }
     },
@@ -2533,6 +2536,7 @@
       "repetare": "mereu",
       "visDinDialog": {
         "grup": "Al șaselea vis",
+        "grup_en": "The Sixth Dream",
         "nod": "p1"
       },
       "_nota": "Decis de autor: „Al șaselea vis” în galerie (deși nu e vis): „▶ Pornește visul” pornește finalul de la pat (patul, perna, filmulețul, „Sfârșitul Actului I”, meniul principal)."

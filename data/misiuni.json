@@ -1128,7 +1128,7 @@
       "pasi": [
         {
           "text": "Scandalul din tavernă",
-          "text_en": "Trouble at the tavern",
+          "text_en": "Trouble at the Tavern",
           "gata": {
             "existaStare": "scandal_taverna"
           }
@@ -2767,13 +2767,16 @@
     {
       "id": "roderick_drumul",
       "titlu": "Drumul trezirii",
+      "titlu_en": "The Road to Awakening",
       "dela": "soldat",
       "dialog": "soldat",
       "_nota": "Decis de autor: ultima misiune a lui Roderick (+1, ajunge la 10/10), nu se ratează; fără solzi găsiți (un dragon nu iese din lumea lui fără să fie legat de cineva); trei zile dus, trei întors; poveștile de la foc: luminile din mlaștină, cerbul alb, păsările de foc; al cincilea vis la crăpătură (un glas, poarta de piatră neagră cu un craniu în vârf, fără ochi); trezirea în mâna lui Roderick, deasupra prăpastiei (prima imagine după vis, văzută prin ochii lui Vale); în zori crăpătura a dispărut; mama, înainte și după, plătește taxa cu banii lăsați de Vale. Replicile, ciorne de Claude.",
       "descriere": "CIORNĂ: Unchiul Roderick vrea să meargă pe drumul de pe harta prietenului lui, până la crăpătura din pământ, să vadă dacă solzul de pe hârtie era adevărat. Trei zile dus, trei înapoi, dincolo de zid. Drumul ăsta îl știu. L-am văzut în vis.",
+      "descriere_en": "Uncle Roderick wants to follow the road on his friend’s map, all the way to the rift in the earth, to see whether the scale on the paper was real. Three days there, three back, beyond the wall. I know this road. I saw it in a dream.",
       "oferta": {
         "_nota": "Decis de autor: doar după al patrulea vis (ca jucătorul să recunoască drumul). Ales de Claude: după „Seara celor 23” (făcută sau ratată) și „Antrenamentul”, oriunde e unchiul treaz (biserica, taverna).",
         "text": "Unchiule, mă tot gândesc la harta soldatului.",
+        "text_en": "Uncle, I keep thinking about the soldier’s map.",
         "nod": "drum_o1",
         "conditii": {
           "misiune": {
@@ -2800,38 +2803,47 @@
       "pasi": [
         {
           "text": "Strâng proviziile pentru drum",
+          "text_en": "I gather provisions for the road",
           "numara": [
             {
               "obiect": "carne_gatita",
               "n": 4,
-              "nume": "carne friptă"
+              "nume": "carne friptă",
+              "nume_en": "roast meat"
             },
             {
               "obiect": "apa",
               "n": 4,
-              "nume": "sticle cu apă"
+              "nume": "sticle cu apă",
+              "nume_en": "bottles of water"
             },
             {
               "obiect": "franghie",
               "n": 1,
-              "nume": "frânghie"
+              "nume": "frânghie",
+              "nume_en": "rope"
             }
           ],
           "sfat": "Carnea o frig acasă, la vatră, sau o schimb la Agnes; apa, de la fântână; frânghia, de la negustorul din piață.",
+          "sfat_en": "I roast the meat at home, at the hearth, or trade for it at Agnes’s; the water, from the well; the rope, from the merchant in the market.",
           "indiciu": {
             "text": "Ce iau pentru drum, unchiule?",
+            "text_en": "What should I take for the road, Uncle?",
             "nod": "drum_ind_provizii"
           }
         },
         {
           "text": "Îi spun mamei că plec șase zile",
+          "text_en": "I tell Mother I’ll be gone for six days",
           "la": "miriam",
           "gata": {
             "existaStare": "drum_mama"
           },
           "sfat": "Mama e acasă: dimineața în bucătărie (până la 11), la prânz coase în camera ei, seara e iar în bucătărie (18–23).",
+          "sfat_en": "Mother is at home: in the morning in the kitchen (until 11), around midday she sews in her room, and in the evening she’s back in the kitchen (18–23).",
           "predare": {
             "text": "Mamă... trebuie să-ți spun ceva.",
+            "text_en": "Mother... I need to tell you something.",
             "nod": "drum_m1",
             "conditii": {
               "oricare": [
@@ -2847,6 +2859,7 @@
         },
         {
           "text": "Plec cu unchiul, seara, pe la gardul putred de la Margine",
+          "text_en": "I set out with Uncle in the evening, by the rotten fence at the Edge",
           "gata": {
             "stare": {
               "drumul_trezirii": "intors"
@@ -2863,19 +2876,22 @@
                   }
                 }
               },
-              "text": "Îmi lipsesc provizii: 4 bucăți de carne friptă, 4 sticle cu apă și o frânghie."
+              "text": "Îmi lipsesc provizii: 4 bucăți de carne friptă, 4 sticle cu apă și o frânghie.",
+              "text_en": "I’m short on provisions: 4 pieces of roast meat, 4 bottles of water and a rope."
             },
             {
               "conditii": {
                 "taxaAcoperita": false
               },
-              "text": "Îi las mamei banii de taxă: îmi trebuie cât e taxa săptămânii."
+              "text": "Îi las mamei banii de taxă: îmi trebuie cât e taxa săptămânii.",
+              "text_en": "I leave Mother the tax money: I need enough for this week’s tax."
             },
             {
               "conditii": {
                 "datorieBlanuri": true
               },
-              "text": "Întâi scap de datoria de blănuri la orci: nu pot lipsi cât curge termenul."
+              "text": "Întâi scap de datoria de blănuri la orci: nu pot lipsi cât curge termenul.",
+              "text_en": "First I get clear of my pelt debt to the orcs: I can’t be gone while the clock is running."
             },
             {
               "conditii": {
@@ -2888,7 +2904,8 @@
                   }
                 }
               },
-              "text": "Văduvele încă așteaptă lemnele de la mine. Dacă plec acum șase zile, nu le mai primesc la timp."
+              "text": "Văduvele încă așteaptă lemnele de la mine. Dacă plec acum șase zile, nu le mai primesc la timp.",
+              "text_en": "The widows are still waiting for my logs. If I leave for six days now, they won’t get them in time."
             },
             {
               "conditii": {
@@ -2904,7 +2921,8 @@
                   }
                 }
               },
-              "text": "Hanna naște la noapte și trebuie s-o aduc pe Bătrâna Morwen. Nu pot pleca acum."
+              "text": "Hanna naște la noapte și trebuie s-o aduc pe Bătrâna Morwen. Nu pot pleca acum.",
+              "text_en": "Hanna is giving birth tonight, and I have to fetch Old Morwen. I can’t leave now."
             },
             {
               "conditii": {
@@ -2920,12 +2938,23 @@
                   }
                 }
               },
-              "text": "Kaia mă așteaptă la noapte, pentru convoi. Dacă plec cu unchiul, merge singură."
+              "text": "Kaia mă așteaptă la noapte, pentru convoi. Dacă plec cu unchiul, merge singură.",
+              "text_en": "Kaia is waiting for me tonight, for the convoy. If I go with Uncle, she goes alone."
             },
             "Seara (21–23), la gardul putred de la Margine. Lipsesc șase zile: întâi termin ce le-am promis altora."
           ],
+          "sfat_en": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "In the evening (21–23), at the rotten fence at the Edge. I’ll be gone six days: first I finish what I’ve promised others."
+          ],
           "predare": {
             "text": "Sunt gata, unchiule.",
+            "text_en": "I’m ready, Uncle.",
             "nod": "drum_p1",
             "conditii": {
               "loc": "iesirea",
@@ -2940,12 +2969,14 @@
           },
           "indiciu": {
             "text": "Despre plecare...",
+            "text_en": "About leaving...",
             "nod": "drum_ind_plecare"
           }
         }
       ],
       "recompensa": {
         "text": "Încrederea unchiului Roderick +1. Am mers amândoi până la capătul hărții. Ce-am văzut acolo rămâne între noi.",
+        "text_en": "Uncle Roderick’s trust +1. The two of us walked to the end of the map. What we saw there stays between us.",
         "efecte": {
           "relatie": {
             "soldat": 1
@@ -4348,7 +4379,7 @@
             "n": 4
           },
           "sfat": "Cât muncesc la moară, morarul îmi dă și făină (cât e misiunea, încă 2 la fiecare muncă).",
-          "sfat_en": "While I work at the mill, the miller gives me some flour too (while the quest lasts, 2 extra each time I work).",
+          "sfat_en": "When I work at the mill, the miller gives me flour too (while the quest lasts, 2 more each time I work).",
           "indiciu": {
             "text": "Despre pâine...",
             "text_en": "About the bread...",
@@ -6342,7 +6373,7 @@
       "pasi": [
         {
           "text": "Trag cu arcul cu Kaia, câte o dată pe zi",
-          "text_en": "I practise with the bow with Kaia, once a day",
+          "text_en": "I practice with the bow with Kaia, once a day",
           "numara": {
             "contor": "antrenamente_arc",
             "n": 3
@@ -6351,7 +6382,7 @@
           "sfat_en": "In the morning (05–10), at the Campsite. Kaia lends me her bow. It takes an hour and 20 stamina; the day counts if I hit the tree at least two times out of three.",
           "predare": {
             "text": "Tragem cu arcul?",
-            "text_en": "Shall we practise with the bow?",
+            "text_en": "Shall we practice with the bow?",
             "nod": "arc_s1",
             "conditii": {
               "loc": "padure/campsite",
@@ -6846,7 +6877,7 @@
           "subpasi": [
             {
               "text": "Domnul Bram: îi spun de revoltă",
-              "text_en": "Mr. Bram: I tell him about the uprising",
+              "text_en": "Master Bram: I tell him about the uprising",
               "la": "fierar",
               "gata": {
                 "existaStare": "revolta_fierar"
@@ -6898,7 +6929,7 @@
               },
               "predare": {
                 "text": "Domnule Bram... trebuie să vă spun ceva. Dar rămâne între noi.",
-                "text_en": "Mr. Bram... I need to tell you something. But it stays between us.",
+                "text_en": "Master Bram... I need to tell you something. But it stays between us.",
                 "nod": "rb1",
                 "conditii": {
                   "relatie": {
@@ -7055,7 +7086,7 @@
             }
           },
           "sfat": "Le pot spune de la 8/10 încredere. Îi chem ziua, iar ei vin la noapte (23–05) la locul de campare. Când sunt gata, vorbesc cu Kaia: seara, la foc, sau noaptea, cu cei care au venit. Cu cât suntem mai mulți, cu atât mai bine.",
-          "sfat_en": "I can tell them once their trust reaches 8/10. I invite them during the day, and they come that night (23–05) to the Campsite. When I’m ready, I talk to Kaia: in the evening by the fire, or at night with those who came. The more of us, the better.",
+          "sfat_en": "I can tell them once their trust reaches 8/10. I invite them during the day, and they come that night (23–05) to the campsite. When I’m ready, I talk to Kaia: in the evening by the fire, or at night with those who came. The more of us, the better.",
           "predare": {
             "text": "Kaia... a venit vremea?",
             "text_en": "Kaia... is it time?",

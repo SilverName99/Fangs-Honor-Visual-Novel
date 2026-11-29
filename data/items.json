@@ -365,13 +365,13 @@
     },
     "coif_fier": {
       "nume": "Coif de fier",
-      "nume_en": "Iron Helmet",
+      "nume_en": "Iron Helm",
       "tip": "echipament",
       "slot": "cap",
       "armura": 6,
       "pret": 25,
       "descriere": "Un coif simplu, bătut de Bram din fier vechi, căptușit cu piele. Strânge puțin la tâmple.",
-      "descriere_en": "A plain helmet Bram hammered out of scrap iron, lined with leather. It pinches a little at the temples.",
+      "descriere_en": "A plain helm Bram hammered out of scrap iron, lined with leather. It pinches a little at the temples.",
       "_nota": "Cerut de autor: setul de fier de la Bram, prin schimb (fierul vechi îl vinde Jarek). Cifrele: TODO echilibru (bucata cu luptele); echipamentul tatălui rămâne cel mai bun. Descrierea: ciornă de Claude."
     },
     "platosa_fier": {
@@ -387,7 +387,7 @@
     },
     "jambiere_fier": {
       "nume": "Jambiere de fier",
-      "nume_en": "Iron Greaves",
+      "nume_en": "Iron Leggings",
       "tip": "echipament",
       "slot": "jambiere",
       "armura": 6,
@@ -417,7 +417,7 @@
       "pret": 20,
       "faraConfiscare": true,
       "descriere": "O pătură grea, cusută de mama din blănuri de lup. Nopțile s-au răcit, dar sub ea dorm ca pe vremuri. Cât o am, patul de acasă mă odihnește mai bine (stamina +20% la somn).",
-      "descriere_en": "A heavy blanket Mother sewed from wolf pelts. The nights have turned cold, but under it I sleep the way I used to. As long as I have it, my bed at home rests me better (stamina +20% while sleeping).",
+      "descriere_en": "A heavy blanket Mother sewed from wolf pelts. The nights have turned cold, but under it I sleep the way I used to. As long as I have it, my bed at home gives me better rest (stamina +20% while sleeping).",
       "_nota": "CIORNĂ (Claude), obiectele de umplutură cerute de autor („ca jocul să fie mai viu”; alese de Claude după propunerile agenților). Cifrele: TODO echilibru. O coase Miriam (11–14) din 4 blăni de lup și 1 sfoară. Cât o are Vale (oriunde: rucsac, cufăr), somnul din patul lui reface stamina cu +20% (+50% cu acoperișul reparat), prin factorRefacere la „Dormi”. Orcii n-o iau (faraConfiscare: e de la mama)."
     },
     "cheie_fierar": {
@@ -772,7 +772,7 @@
       "stiva": 10,
       "pret": 2,
       "descriere": "Făină albă de la moară. Morarul le mai dă câte un pumn celor care cară saci. Cu lapte, la vatră, iese pâine.",
-      "descriere_en": "White flour from the mill. The miller slips a handful to those who haul sacks. With milk, at the hearth, it makes bread.",
+      "descriere_en": "White flour from the mill. The miller slips a handful now and then to those who haul sacks. With milk, at the hearth, it makes bread.",
       "_nota": "Cerut de autor: făina vine mereu de la moară (1 pe oră muncită, ales de Claude), pentru pâinea de la vatră și pentru misiuni („Pâinea văduvelor”, tortul Linei). A fost obiect de poveste care se număra (salvarea v7 o mută în cufăr). Cifrele: TODO echilibru."
     },
     "steag_rupt": {

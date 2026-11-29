@@ -386,6 +386,7 @@
     "{sursa}: {putere}! {tinta} ({d1}) și {tinta2} ({d2}).": "{sursa}: {putere}! {tinta} ({d1}) and {tinta2} ({d2}).",
     "Gata la tura următoare": "Ready next turn",
     "Nu sunt doi inamici așezați așa": "There aren’t two enemies standing like that",
-    "Muncește {h} ore, până cazi din picioare (+{bani} monede)": "Work {h} Hours, Until You Drop (+{bani} coins)"
+    "Muncește {h} ore, până cazi din picioare (+{bani} monede)": "Work {h} Hours, Until You Drop (+{bani} coins)",
+    "Sari peste": "Skip"
   }
 }
