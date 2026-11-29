@@ -16,17 +16,17 @@
     "combat/topor_aruncat.png": 90
   },
   "harti": {
-    "lupta_taverna_parter": 110,
-    "lupta_padure_interior": 110,
-    "lupta_poarta": 110,
-    "lupta_piata": 110,
-    "lupta_fierar": 110,
-    "lupta_campuri": 110,
+    "lupta_taverna_parter": 107,
+    "lupta_padure_interior": 107,
+    "lupta_poarta": 107,
+    "lupta_piata": 107,
+    "lupta_fierar": 107,
+    "lupta_campuri": 107,
     "lupta_poarta_zori": 107,
-    "lupta_tabara_vanatori": 110,
-    "lupta_cimitir": 110,
-    "lupta_poarta_arena": 110,
-    "lupta_taverna_pivnita": 110
+    "lupta_tabara_vanatori": 107,
+    "lupta_cimitir": 107,
+    "lupta_poarta_arena": 107,
+    "lupta_taverna_pivnita": 107
   },
   "personajeHarti": {
     "lupta_taverna_parter": {
