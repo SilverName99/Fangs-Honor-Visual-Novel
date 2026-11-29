@@ -1533,6 +1533,18 @@
       "lupta_poarta_arena": 135,
       "lupta_cimitir": 135,
       "lupta_tabara_vanatori": 135
+    },
+    "combat/soldat_steag_special.png": {
+      "lupta_taverna_parter": 260,
+      "lupta_padure_interior": 260,
+      "lupta_poarta": 260,
+      "lupta_piata": 260,
+      "lupta_fierar": 260,
+      "lupta_campuri": 260,
+      "lupta_taverna_pivnita": 260,
+      "lupta_poarta_arena": 260,
+      "lupta_cimitir": 260,
+      "lupta_tabara_vanatori": 260
     }
   }
 }
