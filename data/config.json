@@ -61,7 +61,10 @@
   "inventar": {
     "_nota": "Sloturi fără rucsac; rucsacul dă capacitatea lui. Cufărul de acasă (TODO cifre).",
     "faraRucsac": 3,
-    "cufar": 40
+    "cufar": 40,
+    "gandDoarLaRevolta": "Lucrurile tatei rămân aici, în cufăr, până în dimineața revoltei. Dacă vreun orc mă prinde cu armura unui soldat căzut, o să întrebe de unde o am... și n-am voie să le dau nimic de gândit.",
+    "gandDoarLaRevolta_en": "Father’s things stay here, in the chest, until the morning of the uprising. If an orc catches me in a fallen soldier’s armor, he’ll ask where I got it... and I can’t give them anything to think about.",
+    "_notaDoarLaRevolta": "Cerut de autor: gândul lui Vale când vrea să scoată din cufăr echipamentul tatălui (obiectele cu „doarLaRevolta”). Ciornă de Claude."
   },
   "munca": {
     "_nota": "Muncile de la câmpuri și de la moară: monede și stamina pe oră (TODO echilibru). „imagine”: arătată câteva secunde cât muncești (ca la vânătoare); „text”: ce scrie pe ea; „gandNoapte”: gândul lui Vale noaptea, când nu se poate lucra (decis de autor). Textele sunt ciorne. „miniJoc” (decis de autor): arat = semnul oprit în zona verde, muls = clic în ritm, moara = clic repede să umpli sacul; perfect = +50% monede, ratat de tot = jumătate; cu mini-jocurile oprite din Opțiuni, suma de pe oră.",

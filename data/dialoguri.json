@@ -8557,7 +8557,8 @@
           },
           "mergi": "fierar"
         },
-        "sfarsit": true
+        "sfarsit": true,
+        "urmator": "plat_m7"
       },
       "plat_m3b": {
         "vorbitor": "miriam",
@@ -8891,6 +8892,18 @@
         "efecte": {
           "marcheaza": "chemat_fierar"
         }
+      },
+      "plat_m7": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Acasă, o pun în cufăr, lângă coiful, jambierele și sabia tatei. Dacă vreun orc mă vede cu ea pe mine, o să vrea să știe de unde o am. Rămâne acolo până în ziua în care o să conteze cu adevărat.",
+        "efecte": {
+          "inCufar": [
+            "platosa_tata"
+          ]
+        },
+        "_nota": "Cerut de autor: echipamentul tatălui stă în cufăr până la lupta finală. Ciornă de Claude."
       }
     },
     "_nota": "CIORNĂ. Meniu de discuție (meniu: true): start = prezentarea (prima dată), apoi salutul; vorbeste = replicile din „Ce mai faci?” (cele noi primele); optiuni = opțiunile lui din meniu; misiunile apar singure.",

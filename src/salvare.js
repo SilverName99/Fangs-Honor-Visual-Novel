@@ -98,6 +98,23 @@ const migrari = {
     // predare dintr-o misiune în lucru (făina mamei, tortul Linei), care numără doar rucsacul, să nu dispară
     return { ...s, poveste, povesteNumar, cufar: [...(s.cufar || []), ...stive], mutateV7: stive.map((x) => ({ ...x })), versiuneSalvare: 7 };
   },
+  // Echipamentul tatălui stă în cufăr până la lupta finală (cerut de autor): ce purta Vale sau avea în rucsac trece acolo
+  7: (s) => {
+    const tata = ['coif_tata', 'jambiere_tata', 'sabia_tata', 'platosa_tata'];
+    const echipat = { ...(s.echipat || {}) };
+    const mutate = [];
+    for (const [slot, id] of Object.entries(echipat))
+      if (tata.includes(id)) {
+        delete echipat[slot];
+        mutate.push(id);
+      }
+    const inventar = [];
+    for (const x of s.inventar || []) {
+      if (!tata.includes(x.id)) inventar.push(x);
+      else for (let k = 0; k < x.n; k++) mutate.push(x.id);
+    }
+    return { ...s, echipat, inventar, cufar: [...(s.cufar || []), ...mutate.map((id) => ({ id, n: 1 }))], versiuneSalvare: 8 };
+  },
 };
 
 export function cheieSalvare(test) {

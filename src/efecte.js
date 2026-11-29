@@ -75,6 +75,17 @@ const efecte = {
   jocNou: (v, joc) => setTimeout(() => joc.jocNou(), 0),
   // Sfârșitul Actului I: ecranul negru cu titlul auriu, apoi meniul principal
   sfarsitActului: (v, joc) => setTimeout(() => joc.sfarsitActului(), 0),
+  // Lucrurile tatei stau în cufărul de acasă până la lupta finală (cerut de autor): platoșa, după ce i-o pune Bram pe
+  // umeri și îl vede mama, trece și ea acolo, de pe Vale sau din rucsac (și peste limita cufărului, ca să nu se piardă)
+  inCufar: (v, joc) =>
+    [].concat(v).forEach((id) => {
+      const s = joc.stare;
+      const slot = Object.keys(s.echipat).find((sl) => s.echipat[sl] === id);
+      if (slot) delete s.echipat[slot];
+      else if (joc.inventar.scoate(id, 1) > 0) return;
+      const rest = joc.inventar.adaugaInCufar(id, 1);
+      if (rest > 0) joc.inventar.adaugaInCufar(id, rest, true);
+    }),
   imbracaTot: (v, joc) => {
     const s = joc.stare;
     for (const id of [].concat(v)) {

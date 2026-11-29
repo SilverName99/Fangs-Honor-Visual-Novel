@@ -107,6 +107,7 @@ export function creeazaInventar(date, getStare) {
     const x = s.cufar[index];
     const d = def(x?.id);
     if (!x || d.tip !== 'echipament') return t('Obiectul ăsta nu se poate echipa.');
+    if (d.doarLaRevolta) return { gand: cfg.gandDoarLaRevolta };
     const slot = d.slot;
     const josDe = new Set([slot]);
     if (d.douaMaini) josDe.add('arma_secundara');
@@ -200,7 +201,8 @@ export function creeazaInventar(date, getStare) {
       return unde;
     },
     spreCufar: (index) => mutaStiva(getStare().inventar, getStare().cufar, cfg.cufar, index),
-    dinCufar: (index) => mutaStiva(getStare().cufar, getStare().inventar, capacitate(), index),
+    // Echipamentul tatălui nu iese din cufăr până la lupta finală (cerut de autor): doar gândul lui Vale
+    dinCufar: (index) => (def(getStare().cufar[index]?.id)?.doarLaRevolta ? { gand: cfg.gandDoarLaRevolta } : mutaStiva(getStare().cufar, getStare().inventar, capacitate(), index)),
     echipeaza,
     echipeazaDinCufar,
     dezechipeaza,

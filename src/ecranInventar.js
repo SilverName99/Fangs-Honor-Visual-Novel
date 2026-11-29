@@ -125,8 +125,10 @@ export function creeazaEcranInventar(parinte, joc) {
     return eroare;
   }
 
+  // „eroare” e un text (un mesaj scurt) sau { gand } (echipamentul tatălui, care nu iese din cufăr: gândul lui Vale)
   function ruleaza(eroare) {
-    if (eroare) joc.mesaj(eroare);
+    if (eroare?.gand) joc.gand(eroare.gand);
+    else if (eroare) joc.mesaj(eroare);
     selectat = null;
     joc.salveaza();
     joc.actualizeazaHud();
