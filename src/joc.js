@@ -33,7 +33,7 @@ import { creeazaActiuni } from './actiuni.js';
 import { creeazaLupta } from './lupta.js';
 import { creeazaGroapa, aliatiGroapa } from './groapa.js';
 import { undeEste, intrareProgram, registreazaConditiiPersonaje } from './rutine.js';
-import { aplicaGraficaUi, aplicaMeniu, MARIME_CURSOR, marimeCursor, seteazaMarimeCursor, seteazaSemneMisiuni, semneMisiuniPornite, miniJocuriPornite, seteazaMiniJocuri } from './uiGrafica.js';
+import { aplicaGraficaUi, aplicaMeniu, MARIME_CURSOR, marimeCursor, seteazaMarimeCursor, seteazaSemneMisiuni, semneMisiuniPornite, miniJocuriPornite, seteazaMiniJocuri, bareLuptaMereu, seteazaBareLupta } from './uiGrafica.js';
 
 const parametri = new URLSearchParams(location.search);
 const CHEIE = salvare.cheieSalvare(parametri.has('test'));
@@ -1782,6 +1782,17 @@ function deschideMeniul({ doar } = {}) {
         arataOptiunile();
       }),
     );
+    // Barele de viață și stamina din luptă (cerut de autor): mereu sau doar la hover
+    const randBare = div('rand-optiune');
+    const alegeriBare = div('alegeri-optiune');
+    for (const [mereu, nume] of [[true, t('Mereu')], [false, t('Doar la hover')]])
+      alegeriBare.append(
+        buton(nume, `buton-mic-meniu${mereu === bareLuptaMereu() ? ' ales' : ''}`, () => {
+          seteazaBareLupta(mereu);
+          arataOptiunile();
+        }),
+      );
+    randBare.append(div('nume-optiune', t('Viața și stamina în luptă')), alegeriBare);
     // Limba (decis de autor): aceeași cu cea aleasă în cartea prologului; se schimbă pe loc, fără să pierzi nimic
     const randLimba = div('rand-optiune');
     const alegeriLimba = div('alegeri-optiune');
@@ -1793,7 +1804,7 @@ function deschideMeniul({ doar } = {}) {
         }),
       );
     randLimba.append(div('nume-optiune', 'Limba / Language'), alegeriLimba);
-    continut.append(randLimba, randViteza, ...randuriSunet, randMut, randCursor, randSemne, randMini, randEcran);
+    continut.append(randLimba, randViteza, ...randuriSunet, randMut, randCursor, randSemne, randMini, randBare, randEcran);
     panou.replaceChildren(div('titlu-meniu-nou', t('Opțiuni')), continut, butonInapoi());
   }
 

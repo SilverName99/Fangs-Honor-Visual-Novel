@@ -445,6 +445,23 @@ export function seteazaMiniJocuri(da) {
     localStorage.setItem(CHEIE_MINI, da ? 'da' : 'nu');
   } catch {}
 }
+// Viața și stamina din luptă (cerut de autor): mereu lângă fiecare luptător sau doar la hover (barele de deasupra,
+// cu numerele). Clasa stă pe tot documentul, ca alegerea să se vadă pe loc, chiar și cu o luptă deschisă
+const CHEIE_BARE = 'fh_bare_lupta';
+export function bareLuptaMereu() {
+  try {
+    return localStorage.getItem(CHEIE_BARE) !== 'hover';
+  } catch {
+    return true;
+  }
+}
+export function seteazaBareLupta(mereu) {
+  try {
+    localStorage.setItem(CHEIE_BARE, mereu ? 'mereu' : 'hover');
+  } catch {}
+  document.documentElement.classList.toggle('bare-la-hover', !mereu);
+}
+document.documentElement.classList.toggle('bare-la-hover', !bareLuptaMereu());
 export function seteazaMarimeCursor(px) {
   try {
     localStorage.setItem(CHEIE_CURSOR, String(px));
