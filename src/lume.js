@@ -749,6 +749,7 @@ export function imaginiCerute(date, scene) {
   adauga(IMAGINI_PROLOG.coperta, 'Prologul: coperta cărții închise, fără niciun scris (4:5, de exemplu 1024 × 1280; titlul îl scrie jocul)', true);
   adauga(IMAGINI_PROLOG.muzica, 'Prologul: butonul muzicii, cât merge muzica (apeși ca s-o oprești; fundal transparent)', true);
   adauga(IMAGINI_PROLOG.faraMuzica, 'Prologul: butonul muzicii, cu muzica oprită (apeși ca s-o pornești; fundal transparent)', true);
+  adauga(IMAGINI_PROLOG.panouMeniu, 'Meniul principal: fundalul panoului din stânga, cu butoanele (opțional; 900 × 1080, marginea din dreapta se stinge singură spre masă)', true);
   grup = 'Obiecte';
   for (const [id, o] of Object.entries(date.items?.obiecte || {})) adauga(`items/${id}.png`, `Iconiță: ${o.nume}`);
   grup = 'Interfață';

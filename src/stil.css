@@ -4623,10 +4623,10 @@ svg.zone {
   pointer-events: none;
 }
 /* Puțin mai mică și chiar pe mijlocul spațiului din dreapta panoului (cerut de autor: părea mutată într-o parte):
-   mijlocul copertei = 768 + (1920 − 768) / 2 = 1344 px, adică 384 px la dreapta mijlocului ecranului;
-   coperta e jumătatea dreaptă a cadrului (mijlocul ei e la +400), deci 0.72 × (400 + 133) ≈ 384 */
+   mijlocul copertei = 883 + (1920 − 883) / 2 ≈ 1402 px (panoul e 46%), adică 442 px la dreapta mijlocului ecranului;
+   coperta e jumătatea dreaptă a cadrului (mijlocul ei e la +400), deci 0.72 × (400 + 213) ≈ 442 */
 .ecran-prolog.cu-meniu .cadru-prolog.inchisa {
-  transform: translateY(-6px) scale(0.72) translateX(133px);
+  transform: translateY(-6px) scale(0.72) translateX(213px);
 }
 /* „Joc nou”: îndemnul și butoanele cărții apar încet, după ce panoul a plecat și cartea a ajuns la mijloc */
 .ecran-prolog.dupa-meniu .indemn-prolog {
@@ -4653,7 +4653,8 @@ svg.zone {
     opacity: 0;
   }
 }
-/* Panoul din stânga (cerut de autor): 40% din ecran, albicios și străveziu, cu butoanele pe el */
+/* Panoul din stânga (cerut de autor): albicios și străveziu, cu butoanele pe el; 46% din ecran (cerut de autor: la 40%,
+   butoanele din dreapta stăteau chiar unde se stingea marginea), cu butoanele mutate spre stânga, pe partea plină */
 .meniu-principal.pleaca {
   opacity: 0;
   transform: translateX(-60px);
@@ -4665,7 +4666,7 @@ svg.zone {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 40%;
+  width: 46%;
   box-sizing: border-box;
   z-index: 6;
   display: flex;
@@ -4673,7 +4674,7 @@ svg.zone {
   align-items: center;
   justify-content: center;
   gap: 20px;
-  padding: 40px 50px;
+  padding: 40px 120px 40px 40px;
 }
 /* Fundalul albicios stă pe un strat al lui, ca marginea din dreapta să se stingă ușor spre masă (fără linie tare)
    fără să se stingă și butoanele */
@@ -4684,8 +4685,23 @@ svg.zone {
   z-index: -1;
   background: rgba(252, 246, 232, 0.24);
   backdrop-filter: blur(4px);
-  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
-  mask-image: linear-gradient(to right, #000 86%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+/* Cu imaginea autorului (ui_meniu_principal_panou.png), ea ține locul fundalului albicios, cu aceeași margine stinsă */
+.fundal-meniu-principal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+.meniu-principal.cu-fundal::before {
+  display: none;
 }
 .grila-meniu-principal {
   display: grid;

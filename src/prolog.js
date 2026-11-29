@@ -24,6 +24,8 @@ export const IMAGINI_PROLOG = {
   // Butonul muzicii (făcut de autor): cât merge muzica și cu muzica oprită; până se încarcă, pergament cu text
   muzica: 'ui/ui_prolog_muzica.png',
   faraMuzica: 'ui/ui_prolog_fara_muzica.png',
+  // Fundalul panoului din stânga al meniului principal (opțional, cerut de autor): până se încarcă, panoul albicios din CSS
+  panouMeniu: 'ui/ui_meniu_principal_panou.png',
 };
 
 const div = (clasa, text) => Object.assign(document.createElement('div'), { className: clasa, textContent: text ?? '' });
@@ -400,7 +402,9 @@ export function creeazaPrologul(parinte, joc) {
       ...meniu.butoane().map((b) => buton('buton-mic-meniu buton-meniu-principal', b.text, b.clic)),
       buton('buton-mic-meniu buton-meniu-principal limba-meniu-principal', LIMBI[limba].alta, schimbaLimbaMeniu),
     );
-    panou.replaceChildren(div('titlu-meniu-principal', meniu.titlu?.() || ''), grila);
+    // Imaginea de fundal (dacă e încărcată) rămâne la redesenare (schimbarea limbii)
+    const fundal = panou.querySelector('.fundal-meniu-principal') || imagineOptionala(IMAGINI_PROLOG.panouMeniu, 'fundal-meniu-principal', () => panou.classList.add('cu-fundal'));
+    panou.replaceChildren(fundal, div('titlu-meniu-principal', meniu.titlu?.() || ''), grila);
   }
 
   function schimbaLimbaMeniu() {
