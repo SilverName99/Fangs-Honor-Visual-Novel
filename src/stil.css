@@ -4702,6 +4702,21 @@ svg.zone {
 .meniu-principal.cu-fundal::before {
   display: none;
 }
+/* Pe pergamentul autorului, cu ramă pe toate laturile (cerut de autor: „încadrează mai bine”), titlul și butoanele
+   stau chiar pe mijlocul foii, nu mutate spre stânga ca pe panoul care se stingea; titlul primește un contur mai
+   închis, ca auriul să se vadă pe hârtia deschisă */
+.meniu-principal.cu-fundal {
+  padding: 40px;
+  gap: 34px;
+}
+.meniu-principal.cu-fundal .titlu-meniu-principal {
+  margin-bottom: 0;
+  text-shadow: 0 2px 0 #4f3409, 0 0 2px #3a2507, 0 0 6px rgba(60, 35, 8, 0.55);
+}
+.meniu-principal.cu-fundal .text-act {
+  color: #b8862c;
+  text-shadow: 0 1px 0 rgba(255, 245, 220, 0.6);
+}
 .grila-meniu-principal {
   display: grid;
   grid-template-columns: repeat(2, auto);
