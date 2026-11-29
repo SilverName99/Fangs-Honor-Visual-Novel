@@ -1212,8 +1212,18 @@
           },
           {
             "id": "orc_taverna",
+            "linie": 1,
+            "rand": "fata"
+          },
+          {
+            "id": "orc_taverna",
             "linie": 2,
             "rand": "fata"
+          },
+          {
+            "id": "orc_toba",
+            "linie": 0,
+            "rand": "spate"
           },
           {
             "id": "orc_aruncator",
@@ -1222,7 +1232,7 @@
           },
           {
             "id": "orc_toba",
-            "linie": 0,
+            "linie": 2,
             "rand": "spate"
           }
         ],
@@ -1383,7 +1393,8 @@
         "armura": 1.12,
         "atac": 4.03,
         "viteza": 1
-      }
+      },
+      "_notaVal1": "Cerut de autor: primul val, 3 orci, 2 Toboșari și un Aruncător."
     }
   },
   "_notaSunet": "sunet = strigătul inamicului când atacă (data/sunete.json, efecte); atac.sunet = sunetul loviturii (implicit: sabie, arc la distanță)",

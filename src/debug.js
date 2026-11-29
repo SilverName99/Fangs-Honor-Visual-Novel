@@ -70,6 +70,20 @@ export function creeazaDebug(parinte, joc) {
   const derulare = {};
   // Alegerile din „Testare luptă” rămân ținute minte cât e pagina deschisă (panoul se redesenează des)
   const test = { fundal: null, arma: '__echipat', scut: false, aliati: new Set(), inamici: {}, puternici: false, slabi: false, finala: false };
+  // Luptele din joc pornite de aici (cerut de autor): cu ce echipament luptă Vale și dacă are toiagul și fluierul
+  const testJoc = { set: '__salvare', obiecteFinale: false };
+  const SETURI_VALE = {
+    pumni: { nume: 'pumni, fără armură' },
+    piele: { nume: 'piele: sabie, scut de lemn, glugă, vestă, jambiere', arma: 'sabie', scut: 'scut_lemn', piese: ['gluga', 'vesta_piele', 'jambiere_piele'] },
+    fier: { nume: 'fier: sabie, scut de fier, coif, platoșă, jambiere', arma: 'sabie', scut: 'scut_fier', piese: ['coif_fier', 'platosa_fier', 'jambiere_fier'] },
+    tata: { nume: 'tot echipamentul tatălui', arma: 'sabia_tata', piese: ['coif_tata', 'platosa_tata', 'jambiere_tata'], tata: true },
+  };
+  function pornesteLuptaJoc(id) {
+    const def = joc.date.lupte.lupte[id];
+    const set = SETURI_VALE[testJoc.set];
+    if (!set && !testJoc.obiecteFinale) return joc.pornesteLupta(id);
+    joc.pornesteLupta({ ...def, ...(set ? { echipamentVale: set } : {}), ...(testJoc.obiecteFinale ? { obiecteFinale: true } : {}) });
+  }
   const LOCURI = [1, 0, 2].map((l) => ({ linie: l, rand: 'fata' })).concat([1, 0, 2].map((l) => ({ linie: l, rand: 'spate' })));
   const numePersonaj = (id) => joc.date.npcs.personaje.find((p) => p.id === id)?.nume || id;
   // Încrederea o au doar cei 6 din carte fără „faraIncredere” (decis de autor)
@@ -291,6 +305,11 @@ export function creeazaDebug(parinte, joc) {
       testareLupta() +
       sectiune(
         'Luptele din joc',
+        `<div class="d-rand"><span class="d-eticheta">Vale luptă cu</span><select data-ch="lj-set">
+          <option value="__salvare" ${testJoc.set === '__salvare' ? 'selected' : ''}>ce are echipat (din salvare)</option>
+          ${Object.entries(SETURI_VALE).map(([k, x]) => `<option value="${k}" ${testJoc.set === k ? 'selected' : ''}>${esc(x.nume)}</option>`).join('')}</select></div>
+        <label class="d-rand"><input type="checkbox" data-ch="lj-finale" ${testJoc.obiecteFinale ? 'checked' : ''}> Toiagul celor 23 și fluierul lui Finn (în lupta finală), chiar dacă nu le are</label>
+        <p class="d-info">Echipamentul ales e doar pentru lupta asta: cel din salvare rămâne neatins.</p>` +
         lupte.map(([id, l]) => `<div class="d-rand d-element"><span class="d-nume">${esc(l.nume)}<small>${id}</small></span><button data-act="lupta" data-id="${id}">Pornește</button></div>`).join('') || gol(),
       ) +
       sectiune(
@@ -456,7 +475,7 @@ export function creeazaDebug(parinte, joc) {
       joc.primeste(b.dataset.id, Number(b.dataset.n));
       joc.dupaSchimbare(true);
     },
-    lupta: (b) => joc.pornesteLupta(b.dataset.id),
+    lupta: (b) => pornesteLuptaJoc(b.dataset.id),
     'lupta-test': pornesteLuptaTest,
     // Jocul de zaruri și Masa regelui pornesc de oriunde, fără să mergi la poartă sau la tavernă (doar pentru testare)
     zaruri: () => joc.pornesteZaruri(),
@@ -533,6 +552,8 @@ export function creeazaDebug(parinte, joc) {
     if (ch === 'tl-puternici') test.puternici = t.checked;
     if (ch === 'tl-slabi') test.slabi = t.checked;
     if (ch === 'tl-finala') test.finala = t.checked;
+    if (ch === 'lj-set') testJoc.set = t.value;
+    if (ch === 'lj-finale') testJoc.obiecteFinale = t.checked;
   });
 
   return {

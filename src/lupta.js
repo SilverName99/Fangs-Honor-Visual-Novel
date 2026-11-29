@@ -109,6 +109,10 @@ export function creeazaLupta(parinte, joc) {
 
   function luptatorVale(def) {
     const s = joc.stare;
+    // „echipamentVale” (F2 → Luptele din joc, cerut de autor): Vale luptă cu un set ales din panou, fără să i se schimbe
+    // echipamentul din salvare, ca o luptă din joc să se poată încerca și cu armura de fier sau cu a tatălui
+    const ev = def?.echipamentVale;
+    if (ev) return valeCuEchipament(def, ev);
     const piese = (def?.test && def.armaVale === '__tata' ? Object.values(SET_TATA) : Object.values(s.echipat).filter(Boolean)).map((id) => inv.def(id));
     // În lupta de test, arma lui Vale se alege din panou (ca să se vadă fiecare set de poze), fără să-i schimbe echipamentul
     const deTest = def?.test && def.armaVale !== undefined;
@@ -136,6 +140,28 @@ export function creeazaLupta(parinte, joc) {
       abilitati: [],
       // Vale obosit, flămând sau însetat (cerut de autor: consecințe reale) pornește cu bara goală, odihnit cu ea pe jumătate
       bara: s.nevoi.stamina < joc.date.config.nevoi.prag || s.nevoi.foame < (joc.date.config.nevoi.consecinte?.foame?.prag ?? 0) || s.nevoi.sete < (joc.date.config.nevoi.consecinte?.sete?.prag ?? 0) ? 0 : 50,
+    };
+  }
+
+  function valeCuEchipament(def, ev) {
+    const s = joc.stare;
+    const arma = ev.arma ? inv.def(ev.arma) : null;
+    const scut = ev.scut && !arma?.douaMaini ? inv.def(ev.scut) : null;
+    const piese = [...(ev.piese || []).map((id) => inv.def(id)), ...(scut ? [scut] : [])];
+    const tipDeBaza = arma?.tipArma || 'pumni';
+    const tipArma = ev.tata ? 'tata' : tipDeBaza === 'sabie' && scut?.scut ? 'sabie_scut' : tipDeBaza;
+    return {
+      ...dupaArma(arma, scut, tipArma),
+      id: 'vale',
+      idPoze: 'vale',
+      nume: 'Vale',
+      viata: Math.round(s.nevoi.viata),
+      viataMax: 100,
+      staminaMax: cfg.vale.staminaMax,
+      armura: armuraDin(piese),
+      armuraMax: armuraDin(piese),
+      abilitati: [],
+      bara: 50,
     };
   }
 
@@ -1269,7 +1295,7 @@ export function creeazaLupta(parinte, joc) {
     const speciale =
       f.id === 'vale' && L.def.finala
         ? toiage
-            .filter((id) => (L.def.test || ((joc.stare.poveste || []).includes(id) && !joc.stare.stari?.[`folosit_${id}`])) && !L.folosite.has(id))
+            .filter((id) => (L.def.test || L.def.obiecteFinale || ((joc.stare.poveste || []).includes(id) && !joc.stare.stari?.[`folosit_${id}`])) && !L.folosite.has(id))
             .map((id) => ({ id, n: 1 }))
         : [];
     const consumabile = [...speciale, ...(inv.def ? joc.stare.inventar.filter((x) => inv.def(x.id).inLupta) : [])];
@@ -1675,7 +1701,8 @@ export function creeazaLupta(parinte, joc) {
           L = null;
           return joc.dupaLupta(null, 0);
         }
-        for (const id of L.folosite) s.stari[`folosit_${id}`] = 'da';
+        // Cu toiagul și fluierul date din F2 („obiecteFinale”), folosirea nu se ține minte: Vale nu le are cu adevărat
+        if (!L.def.obiecteFinale) for (const id of L.folosite) s.stari[`folosit_${id}`] = 'da';
         if (vale) s.nevoi.viata = vale.cazut ? cfg.viataDupaCadere : Math.max(1, vale.viata);
         s.nevoi.stamina = Math.max(0, s.nevoi.stamina - cfg.staminaConsumata);
         el.hidden = true;

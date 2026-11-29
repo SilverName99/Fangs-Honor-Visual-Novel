@@ -2123,6 +2123,12 @@ addEventListener('keydown', (e) => {
     e.preventDefault();
     return debug.comuta();
   }
+  // F = ecran complet (cerut de autor), oriunde în joc: și în luptă, la zaruri, în carte sau în meniu; nu și când se
+  // scrie într-un câmp (panoul debug)
+  if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input, textarea, select')) {
+    e.preventDefault();
+    return comutaEcranComplet();
+  }
   // Nici pe ecranul de sfârșit tastele nu mută și nu deschid nimic (sub meniul principal le oprește cartea)
   if (lupta.activa() || zaruri.activ() || tafl.activ() || ui.querySelector('.sfarsit-act')) return;
   // Literele scrise într-un câmp (panoul debug) nu deschid inventarul sau cartea
