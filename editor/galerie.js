@@ -219,6 +219,9 @@ export function creeazaGalerie(container, comun, reincarcaImagini) {
         .filter((ev) => (ev.laTrezire || ev.visDinDialog) && ev.dialog)
         .map((ev) => [`Eveniment: ${ev.visDinDialog?.grup || comun.date.dialoguri?.[ev.dialog]?.grup || ev.dialog}`, ev]),
     );
+    // Finalul (cerut de autor): tot ce urmează după victoria din lupta finală, pornit din grupul imaginilor lui
+    const evFinal = (comun.date.events?.evenimente || []).find((ev) => ev.id === 'final_victorie');
+    const GRUP_FINAL = evFinal ? `Eveniment: ${evFinal.grup || evFinal.id}` : null;
     const sectiuneGrup = (g) => {
       // Încărcate primele, apoi ce lipsește (obligatoriile înaintea opționalelor)
       const lista = cerute
@@ -232,10 +235,12 @@ export function creeazaGalerie(container, comun, reincarcaImagini) {
       const totul = lista.every((c) => comun.imagini.has(c.cale));
       // Un vis rămâne la vedere și când e complet: are butonul lui
       const vis = vise.get(g);
-      if (totul && ascundeComplete && !vis) return '';
+      if (totul && ascundeComplete && !vis && g !== GRUP_FINAL) return '';
       return `<details class="grup-galerie" data-grup="${esc(g)}" ${(inchiseImplicit.has(g) || totul) && !deschise.has(g) ? '' : 'open'}>
         <summary><b>${esc(g)}</b> <span class="${complet ? 'bine' : 'avertisment'}">${gataObl} / ${obl.length} obligatorii</span>
         <span class="sumar">· ${gataOpt} / ${lista.length - obl.length} opționale</span>
+        ${g === GRUP_FINAL ? `<button class="btn principal porneste-final" data-final="victorie" title="Deschide Testarea: ce urmează după victoria din lupta finală, de la lovitura de grație, cu recapitularea pe melodie, patul, filmulețul și „Sfârșitul Actului I”">▶ Pornește finalul</button>
+        <button class="btn porneste-final" data-final="victorie_armura" title="La fel, cu imaginile în care Vale poartă armura tatei">▶ Cu armura tatei</button>` : ''}
         ${vis ? `<button class="btn principal porneste-vis" data-vis="${esc(vis.id)}" title="${vis.visDinDialog ? 'Deschide Testarea: visul pornește de la ultima poveste de la foc, chiar înainte să adoarmă Vale (cu filmulețul, dacă e încărcat)' : 'Deschide Testarea: Vale se culcă în camera lui, apoi vine visul (cu filmulețul, dacă e încărcat)'}">▶ Pornește visul</button>` : ''}</summary>
         <div class="grila">${carduri(lista)}</div></details>`;
     };
@@ -370,6 +375,13 @@ export function creeazaGalerie(container, comun, reincarcaImagini) {
         e.preventDefault();
         e.stopPropagation();
         document.dispatchEvent(new CustomEvent('porneste-vis', { detail: b.dataset.vis }));
+      };
+    }
+    for (const b of container.querySelectorAll('.porneste-final')) {
+      b.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        document.dispatchEvent(new CustomEvent('porneste-final', { detail: b.dataset.final }));
       };
     }
     for (const b of container.querySelectorAll('.locuri-lupta')) {

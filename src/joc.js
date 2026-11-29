@@ -2184,6 +2184,23 @@ function pornesteVisulCerut(ev) {
   secventa.arata([v?.imagine].filter(Boolean), () => pornesteEveniment(ev.id, true), { automat: 2500, text: pat?.text || '' });
 }
 
+// Din galerie (editor), „Pornește finalul” (cerut de autor): exact ce urmează după victoria din lupta finală, de la
+// lovitura de grație (cu sau fără armura tatei), cu recapitularea pe melodie, patul, filmulețul și „Sfârșitul Actului I”
+const FINALURI = { victorie: 'nu', victorie_armura: 'da' };
+const finalCerut = Object.hasOwn(FINALURI, parametri.get('final') || '') ? parametri.get('final') : null;
+function pornesteFinalulCerut(fel) {
+  const url = new URL(location.href);
+  url.searchParams.delete('final');
+  history.replaceState(null, '', url);
+  stare.reluare = null;
+  stare.luptaInCurs = null;
+  // Doar starea care alege imaginile (cu armura sau fără); restul jocului de test rămâne cum era
+  stare.stari.revolta_armura = FINALURI[fel];
+  stare.scena = 'poarta';
+  afiseaza();
+  pornesteEveniment('final_victorie', true);
+}
+
 // Titlul paginii (fila browserului, fereastra din .exe) urmează limba jocului. În index.html rămâne cel românesc, care
 // se vede doar cât se încarcă scriptul
 const puneTitlulPaginii = () => {
@@ -2204,17 +2221,18 @@ laSchimbareaLimbii(() => {
 // La pornire, meniul principal (cerut de autor); nu la testele automate, la scenele deschise din editor, la visele
 // pornite din galerie și în previzualizarea meniului din editor
 aseazaMutateV7();
-const cuMeniuPrincipal = !parametri.has('test') && !scenaCeruta && !visCerut && !parametri.has('meniu');
+const cuMeniuPrincipal = !parametri.has('test') && !scenaCeruta && !visCerut && !finalCerut && !parametri.has('meniu');
 if (cuMeniuPrincipal) deschideMeniulPrincipal();
 else {
   if (visCerut) pornesteVisulCerut(visCerut);
+  else if (finalCerut) pornesteFinalulCerut(finalCerut);
   else reiaDupaReincarcare();
   // Ce n-a încăput în rucsac înainte de refresh: panoul revine (după lupta sau discuția reluată)
   arataDeLuat();
-  if (stare.prolog === 'deschis' && !visCerut) deschidePrologul();
+  if (stare.prolog === 'deschis' && !visCerut && !finalCerut) deschidePrologul();
 }
 // La un vis pornit din galerie, panoul debug rămâne închis (s-ar vedea peste filmuleț); se deschide cu F2
-if (parametri.has('debug') && !visCerut) debug.comuta();
+if (parametri.has('debug') && !visCerut && !finalCerut) debug.comuta();
 
 // Toate imaginile jocului se încarcă de la pornire (decis de autor), ca trecerile (noaptea pe hartă, imaginile
 // evenimentelor) să nu se mai vadă încărcându-se. Întâi scena de acum, apoi restul; un ecran arată cât s-a ajuns.
