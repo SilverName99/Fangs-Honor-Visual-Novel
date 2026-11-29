@@ -1675,7 +1675,8 @@
           "orz",
           "ciuperci"
         ],
-        "_notaCumpara": "Ales de Claude (obiectele de umplutură): taverna coace și face bere, deci ia făină, lapte, orz și ciuperci, la jumătate din preț."
+        "_notaCumpara": "Ales de Claude (obiectele de umplutură): taverna coace și face bere, deci ia făină, lapte, orz și ciuperci, la jumătate din preț.",
+        "reputatie": true
       },
       "intrebareVorba": "Ce mai faceți, doamna Agnes?",
       "intrebareVorba_en": "How are you doing, Mistress Agnes?",
@@ -1941,23 +1942,6 @@
             "primesti": {
               "topor_mare": 1
             }
-          },
-          {
-            "da": {
-              "piele": 2,
-              "carne": 2
-            },
-            "primesti": {
-              "potiune_viata": 1
-            }
-          },
-          {
-            "da": {
-              "blana_lup": 2
-            },
-            "primesti": {
-              "leac_otrava": 1
-            }
           }
         ],
         "cumpara": [
@@ -1965,7 +1949,25 @@
           "blana_lup",
           "carne"
         ],
-        "_notaEchilibru": "Bucata „banii și nevoile” (ales de Claude): toporul mare pe 5 blăni (înainte 3: o singură vânătoare, față de 45 de monede la Bram)."
+        "_notaEchilibru": "Bucata „banii și nevoile” (ales de Claude): toporul mare pe 5 blăni (înainte 3: o singură vânătoare, față de 45 de monede la Bram).",
+        "stocZilnic": {
+          "_nota": "Decis de autor (răspunsul 14): fără leacul de otravă și fără poțiuni la schimb; în fiecare zi, 2–3 feluri de poțiuni (altele de la o zi la alta), puține bucăți, pe monede. Cât din fiecare și felurile, ales de Claude (TODO echilibru).",
+          "id": "jarek",
+          "feluri": {
+            "min": 2,
+            "max": 3
+          },
+          "bucati": {
+            "min": 1,
+            "max": 3
+          },
+          "din": [
+            "potiune_viata",
+            "potiune_vigoare",
+            "potiune_piatra",
+            "potiune_furie"
+          ]
+        }
       },
       "locuriSprite": [
         "contrabandist/interior"
@@ -2220,8 +2222,8 @@
     },
     {
       "id": "fermier",
-      "nume": "Fermierul",
-      "nume_en": "The Farmer",
+      "nume": "Fermierul Issem",
+      "nume_en": "Farmer Issem",
       "carte": {
         "_nota": "CIORNĂ (Claude), de revăzut de autor",
         "descriere": "Fermierul. Ară câmpul de grâu de la ivirea zorilor până la prânz, împreună cu ceilalți săteni. Orcii îi iau o parte din recoltă când le vine cheful.",
@@ -2282,7 +2284,7 @@
           "ce": "acasă (după 13:00 nu mai lucrează nimeni la câmpuri)"
         }
       ],
-      "_numeTODO": "Numele fermierului e TODO (nedecis).",
+      "_numeTODO": "Numele, decis de autor (răspunsul 15): Fermierul Issem.",
       "intrebareVorba": "Ce mai faceți?",
       "intrebareVorba_en": "How are you doing?",
       "clicabil": {

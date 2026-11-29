@@ -110,7 +110,21 @@ const tipuri = {
   // „datorieBlanuri: false” = orcii nu așteaptă blănuri de la Vale acum (cu termenul curgând, nu poate pleca departe)
   datorieBlanuri: (v, c) => !!c.datorieBlanuri === v,
   inchiriat: (v, c) => (c.inchirieri?.[v] ?? -1) > (c.minute ?? 0),
+  // „reputatie: { min: 8 }” = cum îl văd sătenii pe Vale (Agnes și negustorul îl salută altfel, decis de autor)
+  reputatie: (v, c) => {
+    const r = c.reputatie || 0;
+    return (v.min == null || r >= v.min) && (v.max == null || r <= v.max);
+  },
+  // „incredereTotala: { min: 20 }” = suma încrederii celor 6 care au încredere: tonul satului se încălzește odată cu
+  // ea (decis de autor: replicile lui Agnes, ale negustorului, ale bătrânului Hagen și ale paznicului, pe 3 trepte)
+  incredereTotala: (v, c) => {
+    const r = PERSONAJE_INCREDERE.reduce((s, id) => s + (c.relatii?.[id] || 0), 0);
+    return (v.min == null || r >= v.min) && (v.max == null || r <= v.max);
+  },
 };
+
+// Cei 6 cu încredere (decis de autor): Miriam, Roderick, Bram, Kaia, Elian, Finn
+export const PERSONAJE_INCREDERE = ['miriam', 'soldat', 'fierar', 'vanatoare', 'mag', 'hot'];
 
 export function registreazaConditie(nume, functie) {
   tipuri[nume] = functie;

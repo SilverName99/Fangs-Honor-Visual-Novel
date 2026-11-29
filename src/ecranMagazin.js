@@ -44,14 +44,44 @@ export function creeazaEcranMagazin(parinte, joc) {
 
   // Prețul la negustorul ăsta: „preturi” la magazin îl schimbă (săgețile, mai scumpe la Bram decât la Jarek,
   // decis de autor); altfel, prețul obiectului
-  const pretAici = (id) => magazin.preturi?.[id] ?? inv.def(id).pret;
+  // Reputația (decis de autor): la negustor și la Agnes („reputatie: true” la magazin), peste un prag Vale primește
+  // reducere, sub alt prag plătește mai mult. Doar la cumpărat: cât dau ei pe marfa lui rămâne la fel.
+  function pretAici(id) {
+    const baza = magazin.preturi?.[id] ?? inv.def(id).pret;
+    const r = joc.date.config.reputatie;
+    if (!magazin.reputatie || !r) return baza;
+    const rep = joc.stare.reputatie || 0;
+    const procent = rep >= r.sus.prag ? -r.sus.reducere : rep <= r.jos.prag ? r.jos.scumpire : 0;
+    return procent ? Math.max(1, Math.round(baza * (1 + procent / 100))) : baza;
+  }
+
+  // Stocul zilnic (Jarek, decis de autor): câteva feluri de poțiuni, altele în fiecare zi, puține bucăți. Se alege
+  // cu zarul zilei (aceeași zi = aceeași marfă) și se ține în salvare, ca bucățile cumpărate să rămână cumpărate
+  function stocAzi() {
+    const st = magazin.stocZilnic;
+    if (!st) return null;
+    const s = joc.stare;
+    s.stocuri ||= {};
+    const zi = ziua(s);
+    if (s.stocuri[st.id]?.zi === zi) return s.stocuri[st.id].marfa;
+    let a = (zi * 2654435761) >>> 0;
+    const zar = () => ((a = (Math.imul(a ^ (a >>> 15), 2246822507) + 0x9e3779b9) >>> 0) / 4294967296);
+    const intre = (x) => x.min + Math.floor(zar() * (x.max - x.min + 1));
+    const feluri = [...st.din].sort(() => zar() - 0.5).slice(0, intre(st.feluri));
+    const marfa = Object.fromEntries(st.din.filter((id) => feluri.includes(id)).map((id) => [id, intre(st.bucati)]));
+    s.stocuri[st.id] = { zi, marfa };
+    return marfa;
+  }
 
   function cumpara(id) {
     const s = joc.stare;
     const pret = pretAici(id);
+    const stoc = stocAzi();
+    if (stoc && id in stoc && stoc[id] <= 0) return joc.gand(t('Jarek n-a mai rămas cu așa ceva azi.'));
     if (s.bani < pret) return joc.gand(t('N-am destui bani. Îmi trebuie {suma}.', { suma: monede(pret) }));
     if (!inv.incape(id)) return joc.gand(t('Nu mai am loc în rucsac.'));
     s.bani -= pret;
+    if (stoc && id in stoc) stoc[id] -= 1;
     inv.adauga(id, 1);
     joc.sunet.efect('monede');
     schimbat();
@@ -223,11 +253,15 @@ export function creeazaEcranMagazin(parinte, joc) {
         c.append(capFoaie(magazin.titlu || magazin.nume || t('Marfa')));
         const g = div('grila-inv grila-marfa');
         (magazin.schimburi || []).forEach((sch, k) => g.append(randSchimb(sch, k)));
-        for (const id of magazin.vinde || []) {
+        const stoc = stocAzi() || {};
+        // Marfa stocului zilnic stă după cea de mereu, cu câte bucăți au mai rămas; cea terminată nu mai apare
+        const deVanzare = [...(magazin.vinde || []), ...Object.keys(stoc).filter((id) => stoc[id] > 0)];
+        for (const id of deVanzare) {
           const m = div('marfa');
           const cel = div('celula');
           if (selectat?.din === 'marfa' && selectat.id === id) cel.classList.add('selectata');
           cel.append(iconita(inv, id));
+          if (id in stoc) cel.append(div('numar', String(stoc[id])));
           cel.title = inv.def(id).nume;
           m.append(cel, pret(pretAici(id), s.bani < pretAici(id)));
           m.onclick = () => ((selectat = { din: 'marfa', id }), arata());

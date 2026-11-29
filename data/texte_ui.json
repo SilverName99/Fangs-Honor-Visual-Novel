@@ -392,6 +392,11 @@
     "Recuperarea satului": "Reclaiming the Village",
     "{min}–{max} daune": "{min}–{max} damage",
     "până la {n} ținte": "up to {n} targets",
-    "blochează {p}% din lovituri": "blocks {p}% of blows"
+    "blochează {p}% din lovituri": "blocks {p}% of blows",
+    "Reputația în sat": "Reputation in the village",
+    "Sătenii te privesc cu respect: {p}% reducere la negustor și la Agnes.": "The villagers look at you with respect: {p}% off at the merchant’s and at Agnes’s.",
+    "Sătenii se feresc de tine: prețuri cu {p}% mai mari la negustor și la Agnes.": "The villagers keep their distance: prices {p}% higher at the merchant’s and at Agnes’s.",
+    "Sătenii nu știu încă ce să creadă despre tine.": "The villagers don’t know what to make of you yet.",
+    "Jarek n-a mai rămas cu așa ceva azi.": "Jarek has none of that left today."
   }
 }

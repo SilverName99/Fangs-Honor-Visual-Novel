@@ -121,6 +121,7 @@ export const ELEMENTE_UI = [
     ['ecran', 'Iconița Ecran complet'],
     ['monede', 'Iconița monedelor'],
     ['incredere', 'Iconița încrederii (la recompensele misiunilor: „+1”)'],
+    ['reputatie', 'Iconița reputației în sat (panoul lui Vale, lângă monede și taxă)'],
     ['inapoi', 'Iconița Înapoi (săgeată)'],
     ['continua', 'Meniu: iconița Continuă (ușa)'],
     ['salveaza', 'Meniu: iconița Salvează (pana)'],

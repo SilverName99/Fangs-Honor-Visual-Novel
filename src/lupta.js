@@ -1,3 +1,4 @@
+import { completeazaVal } from './valuri.js';
 import { elementImagine } from './imagini.js';
 import { iconita as iconitaObiect } from './ecranInventar.js';
 import { candidati, LOCURI_LUPTA, idHartaLupta } from './lume.js';
@@ -316,35 +317,49 @@ export function creeazaLupta(parinte, joc) {
   // Barele celui de sub mouse vin deasupra tuturor, cu numerele exacte pe ele (cerut de autor: la cei din spate, cei din
   // față le acopereau): o copie a barelor lui, pusă peste scenă, în același loc; se reface doar când se schimbă ceva
   function arataBareHover(f) {
-    const cheie = f && !f.cazut ? `${f.nume}|${Math.max(0, Math.round(f.viata))}|${f.armura}|${Math.round(Math.min(100, f.bara))}|${f.el.style.left}|${f.el.style.top}` : '';
-    if (cheie === L.cheieBareHover) return;
-    L.cheieBareHover = cheie;
-    L.elBareHover?.remove();
-    L.elBareHover = null;
-    if (!cheie) return;
-    const sursa = f.el.querySelector('.bare-luptator');
-    const s = L.scena.getBoundingClientRect();
-    const r = sursa.getBoundingClientRect();
-    const k = s.width / L.scena.offsetWidth || 1;
-    const c = sursa.cloneNode(true);
-    c.classList.add('bare-hover');
-    c.removeAttribute('title');
-    c.querySelector('.semn-steag')?.remove();
-    Object.assign(c.style, { left: `${(r.left - s.left) / k}px`, top: `${(r.top - s.top) / k}px`, width: `${r.width / k}px`, height: `${r.height / k}px` });
-    const [bv, bs] = c.querySelectorAll('.bara-v');
+    // Copia se reface doar când se schimbă luptătorul sau locul lui; viața, armura și bara doar se potrivesc pe ea,
+    // ca să alunece la fel ca barele de dedesubt (cerut de autor: refăcută la fiecare lovitură, sărea dintr-odată,
+    // iar mouse-ul stă tocmai pe ținta lovită)
+    const cheie = f && !f.cazut ? `${f.nume}|${f.el.style.left}|${f.el.style.top}` : '';
+    if (cheie !== L.cheieBareHover) {
+      L.cheieBareHover = cheie;
+      L.elBareHover?.remove();
+      L.elBareHover = null;
+      if (!cheie) return;
+      const sursa = f.el.querySelector('.bare-luptator');
+      const s = L.scena.getBoundingClientRect();
+      const r = sursa.getBoundingClientRect();
+      const k = s.width / L.scena.offsetWidth || 1;
+      const c = sursa.cloneNode(true);
+      c.classList.add('bare-hover');
+      c.removeAttribute('title');
+      c.querySelector('.semn-steag')?.remove();
+      Object.assign(c.style, { left: `${(r.left - s.left) / k}px`, top: `${(r.top - s.top) / k}px`, width: `${r.width / k}px`, height: `${r.height / k}px` });
+      const [bv, bs] = c.querySelectorAll('.bara-v');
+      bv.append(div('numar-bara viata-nr'));
+      bs.append(div('numar-bara stamina-nr'));
+      L.scena.append(c);
+      L.elBareHover = c;
+    }
+    const c = L.elBareHover;
+    if (!c) return;
+    // Umplerile copiei urmează barele luptătorului (cu tranziția din CSS)
+    const [uv, us] = c.querySelectorAll('.umplere-v');
+    const ar = c.querySelector('.armura-v');
+    uv.style.height = f.elViata.style.height;
+    us.style.height = f.elBara.style.height;
+    if (ar) Object.assign(ar.style, { top: f.elArmuraBara.style.top, height: f.elArmuraBara.style.height });
     const viata = Math.max(0, Math.round(f.viata));
-    const nr = div(`numar-bara viata-nr${viata < 10 && !(f.armura > 0) ? ' o-cifra' : ''}`, String(viata));
+    const nr = c.querySelector('.viata-nr');
+    nr.className = `numar-bara viata-nr${viata < 10 && !(f.armura > 0) ? ' o-cifra' : ''}`;
+    nr.textContent = String(viata);
     if (f.armura > 0) nr.append(Object.assign(document.createElement('span'), { className: 'armura-nr', textContent: ` +${f.armura}` }));
-    bv.append(nr);
-    bs.append(div('numar-bara stamina-nr', String(Math.round(Math.min(100, f.bara)))));
-    L.scena.append(c);
-    L.elBareHover = c;
+    c.querySelector('.stamina-nr').textContent = String(Math.round(Math.min(100, f.bara)));
   }
 
   // Lupta se poate închide cât o animație încă rulează: atunci nu mai e nimic de desenat
   function actualizeazaBare() {
     if (!L) return;
-    if (L.subMouse !== undefined) arataBareHover(L.subMouse);
     // Umplerea are loc în 90% din ramă (5% sus și jos); o bară plină ajunge sus abia la 100,
     // nu la 90 (înainte se oprea la 90 și părea plină înainte să vină rândul)
     const inaltime = (p) => `${Math.max(0, Math.min(100, p)) * 0.9}%`;
@@ -363,6 +378,7 @@ export function creeazaLupta(parinte, joc) {
         ? t('{nume}: viață {viata}/{viataMax}, armură {armura}/{armuraMax}', { nume: f.nume, viata, viataMax: f.viataMax, armura: f.armura, armuraMax: f.armuraMax })
         : t('{nume}: viață {viata}/{viataMax}', { nume: f.nume, viata, viataMax: f.viataMax });
     }
+    if (L.subMouse !== undefined) arataBareHover(L.subMouse);
   }
 
   // Ordinea următoare: cine își umple primul bara, presupunând că nimeni nu face nimic special
@@ -1107,15 +1123,19 @@ export function creeazaLupta(parinte, joc) {
   function ascundeMeniul() {
     L.elMeniu.hidden = true;
     L.laClic = null;
-    L.toti.forEach((f) => f.el.classList.remove('tinta-valida', 'la-rand'));
+    L.aDoua = null;
+    L.toti.forEach((f) => f.el.classList.remove('tinta-valida', 'la-rand', 'tinta-a-doua'));
     L.elLocuri.replaceChildren();
   }
 
   // Pe tablă, cât alegi ceva pe câmp: îndemnul și butonul „Înapoi”
   const inapoi = (f) => butonActiune('inapoi', '↩', t('Înapoi'), () => meniu(f));
 
-  function alegeTinta(lista, laAlegere) {
+  // „aDoua”: la atacurile speciale (Bram, Roderick), cine mai e lovit odată cu ținta de sub mouse; se aprinde și el
+  // (cerut de autor: să se vadă dinainte pe cine prinde lovitura)
+  function alegeTinta(lista, laAlegere, aDoua = null) {
     L.toti.forEach((f) => f.el.classList.toggle('tinta-valida', lista.includes(f)));
+    L.aDoua = aDoua;
     L.laClic = (f) => lista.includes(f) && laAlegere(f);
     L.elMeniu.replaceChildren(div('titlu-meniu-lupta', t('Alege ținta')), inapoi(L.activ));
   }
@@ -1256,7 +1276,7 @@ export function creeazaLupta(parinte, joc) {
           const motiv = !specialGata(f) ? t('Gata la tura următoare') : !poateAtaca(f) ? t('Din spate nu poți ataca apropiat') : !tinte.length ? a.faraTinte || t('Nu sunt doi inamici așezați așa') : '';
           // Cât lovește fiecare țintă, apoi ce face (date: „scurt”)
           const scurt = [intervalDaune(f, a.factor ?? 1), a.scurt].filter(Boolean).join('; ');
-          return butonActiune(caFisier(a.id), '✦', `${a.nume} (${scurt})`, () => alegeTinta(tinte, (x) => executa(f, { tip: 'abilitate', abilitate: a, tinta: x })), !!motiv, motiv);
+          return butonActiune(caFisier(a.id), '✦', `${a.nume} (${scurt})`, () => alegeTinta(tinte, (x) => executa(f, { tip: 'abilitate', abilitate: a, tinta: x }), (x) => aDouaTinta(f, a, x)), !!motiv, motiv);
         }
         const blocata = f.abilitatiBlocate.includes(a.id);
         // Pe eticheta de la hover, numele și, în paranteză, pe scurt ce face (cerut de autor); {min}/{max} vin din date
@@ -1350,7 +1370,9 @@ export function creeazaLupta(parinte, joc) {
   }
 
   // Inamicii unei liste (a luptei sau a unui val), numerotați când sunt mai mulți de același fel („Orc 1”, „Orc 2”)
-  function inamiciDin(lista, def) {
+  function inamiciDin(listaDate, def) {
+    // În Groapă, valul primește orci în plus, la întâmplare (completeaza la luptă)
+    const lista = completeazaVal(listaDate, def, joc.date.lupte.inamici);
     const numarari = {};
     return lista.map((x) => {
       const d = joc.date.lupte.inamici[x.id];
@@ -1477,6 +1499,8 @@ export function creeazaLupta(parinte, joc) {
       L.subMouse = f;
       arataBareHover(f);
       L.toti.forEach((x) => x.el.classList.toggle('sub-mouse', x === f));
+      const doi = L.laClic && L.aDoua && f?.el.classList.contains('tinta-valida') ? L.aDoua(f) : null;
+      L.toti.forEach((x) => x.el.classList.toggle('tinta-a-doua', x === doi));
       scenaLupta.classList.toggle('peste-tinta', !!f && !!L?.laClic && (f.el.classList.contains('tinta-valida') || f.tabara === 'aliat'));
     };
     scenaLupta.addEventListener('mousemove', (e) => {

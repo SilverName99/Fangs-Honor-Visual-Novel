@@ -182,7 +182,11 @@ const efecte = {
     (joc.stare.inchirieri ||= {})[v] = pana;
   },
   // Taxa crește de acum înainte (orcii țin minte cine s-a bătut cu ei)
-  taxaCrestere: (v, joc) => (joc.stare.taxa.extra = (joc.stare.taxa.extra || 0) + v),
+  // Taxa nu trece de plafon (cerut de autor: cel mult 80)
+  taxaCrestere: (v, joc) => {
+    const c = joc.date.config.taxa;
+    joc.stare.taxa.extra = Math.min((joc.stare.taxa.extra || 0) + v, (c.maxim ?? Infinity) - c.suma);
+  },
   // Alt eveniment, după ce se închide ce e acum pe ecran (dialogul sau lupta)
   eveniment: (v, joc) => joc.pornesteEvenimentDupa(v),
   // Vale e dus altundeva, după ce se închide dialogul (vânătoarea îl duce la campsite-ul ei)

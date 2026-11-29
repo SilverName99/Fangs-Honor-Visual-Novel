@@ -297,6 +297,24 @@ function arataCastiguri(lista) {
   setTimeout(() => rand.remove(), 3200);
 }
 
+// Reputația în sat, în rândul monedelor (decis de autor: să se vadă, încadrată frumos). Peste prag e aurie, sub prag
+// roșiatică; la hover, ce înseamnă acum (reducerea sau scumpirea la negustor și la Agnes)
+function reputatieHud() {
+  const r = stare.reputatie || 0;
+  const c = cfg.reputatie;
+  const sus = r >= c.sus.prag;
+  const jos = r <= c.jos.prag;
+  const el = div(`reputatie-hud${sus ? ' sus' : jos ? ' jos' : ''}`);
+  const ce = sus
+    ? t('Sătenii te privesc cu respect: {p}% reducere la negustor și la Agnes.', { p: c.sus.reducere })
+    : jos
+      ? t('Sătenii se feresc de tine: prețuri cu {p}% mai mari la negustor și la Agnes.', { p: c.jos.scumpire })
+      : t('Sătenii nu știu încă ce să creadă despre tine.');
+  el.title = `${t('Reputația în sat')}: ${r > 0 ? '+' : ''}${r}\n${ce}`;
+  el.append(iconita('reputatie', '★'), div('nr-reputatie', `${r > 0 ? '+' : ''}${r}`));
+  return el;
+}
+
 function actualizeazaHud() {
   // Pașii misiunilor se bifează singuri după orice schimbare (lemn adunat, acoperiș reparat, dialog)
   const terminate = actualizeazaMisiuni(joc);
@@ -306,7 +324,7 @@ function actualizeazaHud() {
   const ctx = context(stare);
   ceasHud.textContent = t('{zi}, ziua {n} · {ora} · {moment}', { zi: numeZi(ctx.ziSaptamana), n: ziua(stare), ora: formatOra(stare), moment: numeMoment(ctx.moment) });
   const bani = div('rand-monede');
-  bani.append(iconita('monede', '🪙'), Object.assign(div('bani-hud', String(stare.bani)), { title: t('Monede') }), div('despartitor'), div('taxa-hud', textTaxa()));
+  bani.append(iconita('monede', '🪙'), Object.assign(div('bani-hud', String(stare.bani)), { title: t('Monede') }), div('despartitor'), div('taxa-hud', textTaxa()), div('despartitor'), reputatieHud());
   const d = stare.datorieBlanuri;
   // Cu panoul închis, butonul arată totuși când ceva e grav (o nevoie scăzută sau taxa de azi)
   const zileTaxa = stare.taxa.zi - ziua(stare);
@@ -406,7 +424,7 @@ function verificaTaxa() {
       t.ratari++;
       // Ținut minte pentru vorbele de după (decis de autor): mama pomenește vizita, colectorul îl numește „datornic”
       (stare.marcaje ||= {}).taxa_ratata = stare.minute;
-      anuntLaLiber(cfg.taxa.textRatare);
+      anuntLaLiber(urmareTaxaRatata(t.ratari));
     }
     t.zi += cfg.taxa.intervalZile;
     t.platita = false;
@@ -536,9 +554,11 @@ function pedepsePosibile() {
     const d = id && inventar.def(id);
     return d?.slot === 'arma_primara' && !d.doarLaRevolta && (!d.atac?.sageata || sageti > 0);
   });
+  // Taxa nu trece de plafon (cerut de autor: cel mult 80): ajunsă acolo, în locul creșterii vine biciul
+  const laPlafon = cfg.taxa.suma + (tx.extra || 0) + cfg.pedepse.tipuri.taxa.cresteCu > (cfg.taxa.maxim ?? Infinity);
   return Object.entries(cfg.pedepse.tipuri)
     .filter(([id]) => (id !== 'obiect' || obiecteDePredat().length) && (id !== 'blanuri' || (areArma && !stare.datorieBlanuri && (!poartaInchisa || vineAcasa))))
-    .map(([id, t]) => ({ id, ...t }));
+    .map(([id, t]) => (id === 'taxa' && laPlafon ? { id: 'biciuire', ...cfg.pedepse.tipuri.biciuire } : { id, ...t }));
 }
 
 function aplicaPedeapsa(id, obiect) {
@@ -583,7 +603,9 @@ function dialogPedeapsa(cine, tip, nume) {
   }
   let start;
   if (!tip && Math.random() < p.sansaAlegi) {
-    noduri.alege = nod(p.textAlegi, { emotie: 'rade', alegeri: posibile.map((t) => ({ text: t.alegere, spre: t.id })) });
+    // Cu taxa la plafon, biciul poate apărea de două ori în listă: o singură alegere pentru el
+    const unice = posibile.filter((t, i) => posibile.findIndex((x) => x.id === t.id) === i);
+    noduri.alege = nod(p.textAlegi, { emotie: 'rade', alegeri: unice.map((t) => ({ text: t.alegere, spre: t.id })) });
     start = 'alege';
   } else {
     // „tip”: pedeapsa e impusă de eveniment (orcul care scotocește prin casă ia un obiect)
@@ -608,6 +630,55 @@ function pedeapsa(cine) {
     dialogPedeapsa(o.cine === true || !o.cine ? 'paznic_orc_1' : o.cine, o.tip, o.nume);
   };
   setTimeout(incearca, 0);
+}
+
+// Treptele taxei ratate (decis de autor): întâi orcii iau un obiect la întâmplare (se câștigă înapoi la zaruri),
+// apoi biciul și taxa următoare dublă, apoi, de fiecare dată, biciul și cel mai scump obiect. Fără game over.
+// Lucrurile tatălui, cele de poveste și cele păstrate pentru revoltă nu le iau; caută în rucsac, apoi în cufăr
+function deLuatLaTaxa() {
+  const bun = (id) => {
+    const d = inventar.def(id);
+    return d.tip !== 'poveste' && !d.faraConfiscare && !d.doarLaRevolta;
+  };
+  const din = (lista) => [...new Set(lista.map((x) => x.id))].filter(bun);
+  const rucsac = din(stare.inventar);
+  return rucsac.length ? rucsac : din(stare.cufar);
+}
+function iaLaTaxa(id) {
+  if (!id) return '';
+  // Din rucsac dacă e acolo, altfel din cufăr („scoate” întoarce câte n-a găsit)
+  if (inventar.numar(stare.inventar, id) > 0) inventar.scoate(id, 1);
+  else {
+    const i = stare.cufar.findIndex((x) => x.id === id);
+    if (i >= 0 && --stare.cufar[i].n <= 0) stare.cufar.splice(i, 1);
+  }
+  stare.confiscate.push(id);
+  const nume = inventar.def(id).nume;
+  return limbaJoc() === 'ro' ? nume.toLowerCase() : nume;
+}
+function biciuieste() {
+  const b = cfg.pedepse.tipuri.biciuire;
+  stare.nevoi.viata = Math.max(b.viataMinima, stare.nevoi.viata - b.viata);
+}
+function urmareTaxaRatata(ratari) {
+  const tr = cfg.taxa.trepte;
+  const obiecte = deLuatLaTaxa();
+  let text;
+  if (ratari === 1) {
+    const ales = obiecte[Math.floor(Math.random() * obiecte.length)];
+    text = ales ? tr.obiect.replace('{obiect}', iaLaTaxa(ales)) : tr.nimic;
+  } else if (ratari === 2) {
+    biciuieste();
+    stare.taxa.dubla = true;
+    text = tr.biciDubla;
+  } else {
+    biciuieste();
+    const scump = [...obiecte].sort((a, b) => (inventar.def(b).pret || 0) - (inventar.def(a).pret || 0))[0];
+    text = scump ? tr.biciObiect.replace('{obiect}', iaLaTaxa(scump)) : tr.bici;
+  }
+  salveaza();
+  actualizeazaHud();
+  return text;
 }
 
 function lesin() {
@@ -1405,12 +1476,14 @@ function deschideMeniulPrincipal() {
     afiseaza();
     prologul.incepeJocNou(dupaProlog);
   };
+  // După finalul Actului I jocul s-a încheiat (decis de autor): „Continuă” nu mai apare, rămân „Joc nou” și celelalte
+  const terminat = () => stare.stari?.lupta_finala === 'castigata';
   const butoane = () => [
-    ...(aSalvare ? [{ text: t('Continuă'), clic: continua }] : []),
+    ...(aSalvare && !terminat() ? [{ text: t('Continuă'), clic: continua }] : []),
     {
       text: t('Joc nou'),
       clic: () => {
-        if (!aSalvare || stare.prolog === 'deschis') return nou();
+        if (!aSalvare || stare.prolog === 'deschis' || terminat()) return nou();
         intreaba(t('Începi un joc nou? Progresul de acum se pierde (dacă nu l-ai salvat într-un fișier).'), t('Joc nou'), t('Renunț')).then((da) => da && nou());
       },
     },
@@ -1440,7 +1513,7 @@ function deschideMeniulPrincipal() {
 }
 
 // Sfârșitul Actului I (cerut de autor): după filmulețul cu ochiul de dragon, ecranul stă negru câteva secunde, apoi
-// apare titlul, auriu; apoi meniul principal. Vale rămâne acasă, dimineața, în satul eliberat (salvarea merge mai departe)
+// apare titlul, auriu; apoi meniul principal. Jocul s-a încheiat (decis de autor): meniul nu mai are „Continuă”
 function sfarsitActului() {
   dialog.inchide();
   // Sub ecranul negru nu se aude nimic (nici ambianța camerei, care pornea la loc după muzica de final)

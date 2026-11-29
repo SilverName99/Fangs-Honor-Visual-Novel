@@ -117,11 +117,11 @@
     "viataDupa": 30,
     "foameDupa": 50,
     "seteDupa": 50,
-    "pierdereBaniProcent": 0,
-    "text": "Totul se întunecă... Când deschizi ochii, ești în patul tău. Mama stă lângă tine, cu ochii roșii: te-a găsit căzut și te-a adus acasă. A trecut o jumătate de zi.",
-    "text_en": "Everything goes dark... When you open your eyes, you are in your own bed. Mother is sitting beside you, her eyes red: she found you collapsed and brought you home. Half a day has passed.",
+    "pierdereBaniProcent": 10,
+    "text": "Totul se întunecă... Când deschizi ochii, ești în patul tău. Mama stă lângă tine, cu ochii roșii: te-a găsit căzut și te-a adus acasă. A trecut o jumătate de zi, iar din punga ta lipsesc câteva monede: mama le-a dat pe leacuri.",
+    "text_en": "Everything goes dark... When you open your eyes, you are in your own bed. Mother is sitting beside you, her eyes red: she found you collapsed and brought you home. Half a day has passed, and a few coins are missing from your purse: Mother spent them on remedies.",
     "staminaDupa": 50,
-    "_notaNevoi": "Ales de Claude: mama l-a îngrijit cât a dormit, deci foamea, setea și stamina sunt la cel puțin 50 la trezire (cu ritmul nou, 30 aducea avertismentul la câteva ore după trezire). Ce se pierde la leșin rămâne TODO (§19)."
+    "_notaNevoi": "Ales de Claude: mama l-a îngrijit cât a dormit, deci foamea, setea și stamina sunt la cel puțin 50 la trezire. Decis de autor: la leșin Vale pierde 10% din monede (mama le-a dat pe leacuri), fără obiecte."
   },
   "inventar": {
     "_nota": "Sloturi fără rucsac; rucsacul dă capacitatea lui. Cufărul de acasă (TODO cifre).",
@@ -233,7 +233,9 @@
           "gand": "Plugul fermierului e rupt. Fără el, azi nu ară nimeni.",
           "gand_en": "The farmer’s plow is broken. Without it, no one plows today."
         }
-      ]
+      ],
+      "gandSeara": "Se lasă seara. Fermierii au plecat demult acasă, iar pe întuneric nu se mai vede brazda. Mâine.",
+      "gandSeara_en": "Evening is falling. The farmers went home long ago, and in the dark you can’t see the furrow. Tomorrow."
     },
     "munca_porci": {
       "nume": "Ferma de porci",
@@ -294,7 +296,9 @@
           "n": 1,
           "peOra": true
         }
-      ]
+      ],
+      "gandSeara": "Seara, vacile sunt mulse și închise în grajd. Fermierul nu mai are nevoie de mine azi.",
+      "gandSeara_en": "In the evening, the cows are milked and shut in the barn. The farmer doesn’t need me anymore today."
     },
     "munca_moara": {
       "nume": "Moara",
@@ -364,7 +368,8 @@
           "peOra": true
         }
       ]
-    }
+    },
+    "_notaSeara": "Decis de autor (răspunsul 6): la câmp și la vaci se lucrează până seara; de la 18:00 (seara) doar gândul lui Vale („gandSeara”), iar noaptea „gandNoapte”. Moara merge până noaptea, ca înainte."
   },
   "somn": {
     "_nota": "Somnul ține până dimineață. Stamina pe oră; cu foamea sub prag se reface la jumătate. Nevoile scad mai încet cât dormi.",
@@ -382,6 +387,8 @@
   "taxa": {
     "suma": 50,
     "intervalZile": 7,
+    "maxim": 80,
+    "_notaMaxim": "Cerut de autor: taxa nu trece de 80; o pedeapsă „taxa crește” ajunsă la plafon devine biciuire.",
     "oraColector": "10:00",
     "oraColectorPana": "23:00",
     "_notaOraColector": "Decis de autor: acasă, în ziua taxei, colectorul vine de la oraColector până la oraColectorPana (după programul lui, 23–06 doarme în altă parte, deci vizita de acasă nu mai vine noaptea). Mama îl avertizează pe Vale din prima zi.",
@@ -397,9 +404,19 @@
     "textFaraBani_en": "No coin? Hrr. The collector remembers, villager. Next time I won’t leave empty-handed.",
     "textDatornic": "Ia uite, datornicul. Data viitoare plătești dublu sau lași ceva în loc.",
     "textDatornic_en": "Well, look, the debtor. Next time you pay double, or you leave something behind.",
-    "textRatare": "N-ai plătit taxa. Colectorul a plecat mormăind ceva despre „data viitoare”. O să se întoarcă.",
-    "textRatare_en": "You didn’t pay the tax. The collector left, muttering something about “next time.” He’ll be back.",
-    "_notaRatare": "Decis de autor: la o taxă ratată, deocamdată doar replici (ciorne de Claude): colectorul amenință la „Nu am bani acum.” (textFaraBani), mama pomenește vizita a doua zi, iar la poartă, prima dată după ratare, îl numește „datornic” (textDatornic). Treptele ratărilor rămân TODO."
+    "trepte": {
+      "obiect": "Noaptea, orcii au bătut la ușă pentru taxă. N-au plecat cu mâna goală: au luat {obiect}. Poate îl câștig înapoi la zaruri, la poartă.",
+      "obiect_en": "In the night, the orcs came pounding on the door for the tax. They didn’t leave empty-handed: they took my {obiect}. Maybe I can win it back at dice, at the gate.",
+      "nimic": "Noaptea, orcii au bătut la ușă pentru taxă. N-au găsit nimic de luat și au plecat înjurând. Data viitoare nu scap așa ușor.",
+      "nimic_en": "In the night, the orcs came pounding on the door for the tax. They found nothing worth taking and left cursing. Next time I won’t get off so easy.",
+      "biciDubla": "A doua taxă neplătită. M-au legat la stâlp, în fața tuturor, și m-au biciuit. Spatele îmi arde. Iar săptămâna viitoare taxa e dublă.",
+      "biciDubla_en": "A second tax unpaid. They tied me to the post, in front of everyone, and whipped me. My back is on fire. And next week the tax is double.",
+      "biciObiect": "Iar n-am plătit. Biciul, din nou, la stâlp. Și au luat cel mai de preț lucru pe care l-au găsit: {obiect}.",
+      "biciObiect_en": "Unpaid again. The whip again, at the post. And they took the most valuable thing they could find: my {obiect}.",
+      "bici": "Iar n-am plătit. Biciul, din nou, la stâlp. N-au găsit nimic de luat, dar spatele meu ține minte.",
+      "bici_en": "Unpaid again. The whip again, at the post. They found nothing to take, but my back remembers.",
+      "_nota": "Decis de autor: treptele taxei ratate. 1: un obiect la întâmplare din rucsac (sau din cufăr), care se poate câștiga înapoi la zaruri; 2: biciuire (−25 viață, ca la pedepse) și taxa următoare dublă; 3 și după: biciuire și cel mai scump obiect. Fără game over. Lucrurile tatălui, cele de poveste și cele păstrate pentru revoltă nu se iau. Textele: ciorne de Claude, gânduri ale lui Vale."
+    }
   },
   "lupta": {
     "_nota": "viteza: cât de repede se umple bara (staminaMax × viteza pe secundă). Cifre de pornire (TODO).",
@@ -882,6 +899,17 @@
           "Take your coins. You’ve earned them. I’ll have my revenge tomorrow; it’s getting late now."
         ]
       }
+    }
+  },
+  "reputatie": {
+    "_nota": "Decis de autor (răspunsul 4): peste un prag, reducere la negustor și la Agnes și alt salut; sub un prag, prețuri mai mari. Pragurile și procentele, alese de Claude (TODO echilibru). Se vede în panoul lui Vale, lângă monede și taxă.",
+    "sus": {
+      "prag": 8,
+      "reducere": 10
+    },
+    "jos": {
+      "prag": -3,
+      "scumpire": 10
     }
   }
 }

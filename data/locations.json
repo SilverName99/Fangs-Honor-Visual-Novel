@@ -1139,7 +1139,8 @@
               ]
             }
           },
-          "_notaCumpara": "Ales de Claude (obiectele de umplutură): negustorul ia și piesele de piele, rucsacii, frânghia, sfoara și pătura, la jumătate din preț, ca să nu rămână gunoi în cufăr."
+          "_notaCumpara": "Ales de Claude (obiectele de umplutură): negustorul ia și piesele de piele, rucsacii, frânghia, sfoara și pătura, la jumătate din preț, ca să nu rămână gunoi în cufăr.",
+          "reputatie": true
         }
       ],
       "variante": [
@@ -1317,19 +1318,19 @@
             "lupte": [
               {
                 "id": "vanatoare_lupi_2",
-                "sansa": 0.35
+                "sansa": 0.25
               },
               {
                 "id": "vanatoare_lupi_3",
-                "sansa": 0.25
+                "sansa": 0.22
               },
               {
                 "id": "vanatoare_lupi_4",
-                "sansa": 0.15
+                "sansa": 0.13
               },
               {
                 "id": "vanatoare_mistret",
-                "sansa": 0.25
+                "sansa": 0.4
               }
             ],
             "minute": 60,
@@ -1414,7 +1415,8 @@
               "_nota": "Decis de autor: după vânătoarea împreună cu Kaia (de la campsite), dialogul de după, ca eveniment.",
               "victorie": "kaia_dupa_vanatoare",
               "infrangere": "kaia_dupa_vanatoare_infrangere"
-            }
+            },
+            "_notaSanse": "Cerut de autor: mistrețul mai des (40%, înainte 25%); lupii: 25% doi, 22% trei, 13% patru cu lupul cel mare (ales de Claude)."
           }
         },
         {

@@ -99,6 +99,8 @@ export function creeazaActiuni(parinte, joc) {
     if (!m) return joc.mesaj('Munca asta nu e definită în config.');
     // Noaptea nu se lucrează la câmp, la vaci sau la moară (decis de autor): doar gândul lui Vale
     if (m.gandNoapte && momentZi(minuteInZi(joc.stare)) === 'noaptea') return joc.gand(m.gandNoapte);
+    // La câmp și la vaci se lucrează doar până seara (decis de autor): de la 18:00, doar gândul lui Vale
+    if (m.gandSeara && momentZi(minuteInZi(joc.stare)) === 'seara') return joc.gand(m.gandSeara);
     // Prea obosit: doar gândul lui Vale, fără panou (decis de autor)
     if (prea_obosit()) return joc.gand(m.gandObosit || t('Sunt prea obosit pentru muncă grea. Trebuie să mă odihnesc întâi.'));
     // Fără nimic în burtă sau fără apă nu mai poate munci deloc (cerut de autor: consecințe reale, dar moi: mâncarea

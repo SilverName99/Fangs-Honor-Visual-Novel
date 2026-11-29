@@ -313,7 +313,7 @@ export function creeazaDebug(parinte, joc) {
   // și hărțile fără un loc al lor în sat („hartiNoi”: tabăra orcilor vânători)
   function testareLupta() {
     const s = joc.stare;
-    const noi = Object.entries(joc.date.lupte?.hartiNoi || {}).filter(([id]) => !id.startsWith('_'));
+    const noi = Object.entries(joc.date.lupte?.hartiNoi || {}).filter(([id]) => !id.startsWith('_') && !id.endsWith('_en'));
     const harti = [...(joc.date.lupte?.harti || []), ...noi.map(([id]) => id)];
     const titlu = (id) => joc.lume.get(id)?.titlu || noi.find(([x]) => x === id)?.[1] || id;
     if (!harti.includes(test.fundal)) test.fundal = harti[0] || s.scena;

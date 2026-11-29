@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { completeazaVal } from '../src/valuri.js';
 
 const RADACINA = join(dirname(fileURLToPath(import.meta.url)), '..');
 const citeste = (f) => JSON.parse(readFileSync(join(RADACINA, 'data', f), 'utf8'));
@@ -111,7 +112,7 @@ export function simuleaza(sc, samanta = 1) {
     Object.assign(f, { tabara: 'aliat', linie: a.linie, rand: f.lat ? 'fata' : a.rand });
     toti.push(f);
   }
-  const inamiciDin = (lista) => lista.map((x) => ({ ...cuPutere(dinDate(x.id, DATE.lupte.inamici[x.id], x.id, R), def.putere), tabara: 'inamic', linie: x.linie, rand: x.rand }));
+  const inamiciDin = (lista) => completeazaVal(lista, def, DATE.lupte.inamici, R).map((x) => ({ ...cuPutere(dinDate(x.id, DATE.lupte.inamici[x.id], x.id, R), def.putere), tabara: 'inamic', linie: x.linie, rand: x.rand }));
   const valuri = def.valuri || [def.inamici];
   let val = 0;
   let L = { toti: [...toti, ...inamiciDin(valuri[0])], folosite: new Set() };

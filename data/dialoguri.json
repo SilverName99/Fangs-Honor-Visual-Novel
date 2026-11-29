@@ -2053,6 +2053,26 @@
         }
       },
       {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 4): salutul după reputația în sat (config.reputatie).",
+        "nod": "salut_rep_sus",
+        "conditii": {
+          "reputatie": {
+            "min": 8
+          },
+          "sansa": 0.6
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 4): salutul după reputația în sat (config.reputatie).",
+        "nod": "salut_rep_jos",
+        "conditii": {
+          "reputatie": {
+            "max": -3
+          },
+          "sansa": 0.6
+        }
+      },
+      {
         "aleator": [
           "salut1",
           "salut2"
@@ -2926,6 +2946,36 @@
         "emotie": "normal",
         "text": "Seara, Vale, când se umple taverna. Eu chem satul și pun lumânările. Tu doar stai lângă el.",
         "text_en": "In the evening, Vale, when the tavern fills up. I’ll call the village and set out the candles. You just stay beside him."
+      },
+      "salut_rep_sus": {
+        "vorbitor": "hangita",
+        "emotie": "zambet",
+        "text": "Vale! Stai jos, stai jos. Tot satul vorbește de tine... Pentru tine, prețurile sunt mai mici. Și nu comenta.",
+        "text_en": "Vale! Sit down, sit down. The whole village is talking about you... For you, the prices are lower. And don’t argue."
+      },
+      "salut_rep_jos": {
+        "vorbitor": "hangita",
+        "emotie": "suparat",
+        "text": "Lumea vorbește urât de tine, Vale. Zice că taci când orcii ne calcă pragurile. Eu nu judec... dar azi plătești ca un străin.",
+        "text_en": "People speak ill of you, Vale. They say you keep quiet when the orcs trample our doorsteps. I don’t judge... but today you pay like a stranger."
+      },
+      "a_ton1": {
+        "vorbitor": "hangita",
+        "emotie": "trist",
+        "text": "Satul ăsta s-a obișnuit să tacă, Vale. Nimeni nu mai râde la mesele mele. Doar orcii.",
+        "text_en": "This village has got used to keeping quiet, Vale. Nobody laughs at my tables anymore. Only the orcs."
+      },
+      "a_ton2": {
+        "vorbitor": "hangita",
+        "emotie": "normal",
+        "text": "Ceva se schimbă. Oamenii stau mai mult la bere și vorbesc în șoaptă, nu mai fug acasă cum se întunecă. Nu știu ce faci tu, dar nu te opri.",
+        "text_en": "Something is changing. People linger over their ale and talk in whispers; they don’t rush home the moment it gets dark. I don’t know what you’re doing, but don’t stop."
+      },
+      "a_ton3": {
+        "vorbitor": "hangita",
+        "emotie": "zambet",
+        "text": "Aseară cineva a cântat. Aici, în sala mea, cu orcii la poartă. Am plâns în bucătărie ca o proastă. Satul ăsta își aduce aminte cine e, Vale.",
+        "text_en": "Last night someone sang. Here, in my hall, with the orcs at the gate. I cried in the kitchen like a fool. This village is remembering who it is, Vale."
       }
     },
     "_nota": "CIORNĂ. Meniu de discuție (meniu: true): start = prezentarea (prima dată), apoi salutul; vorbeste = replicile din „Ce mai faci?” (cele noi primele); optiuni = opțiunile lui din meniu; misiunile apar singure.",
@@ -3048,6 +3098,34 @@
         "conditii": {
           "misiuneTerminata": {
             "bram_cercuri": 1
+          }
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "a_ton1",
+        "conditii": {
+          "incredereTotala": {
+            "max": 19
+          }
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "a_ton2",
+        "conditii": {
+          "incredereTotala": {
+            "min": 20,
+            "max": 39
+          }
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "a_ton3",
+        "conditii": {
+          "incredereTotala": {
+            "min": 40
           }
         }
       }
@@ -4934,6 +5012,37 @@
         }
       },
       {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "ton3",
+        "conditii": {
+          "incredereTotala": {
+            "min": 40
+          },
+          "sansa": 0.4
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "ton2",
+        "conditii": {
+          "incredereTotala": {
+            "min": 20,
+            "max": 39
+          },
+          "sansa": 0.4
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "ton1",
+        "conditii": {
+          "incredereTotala": {
+            "max": 19
+          },
+          "sansa": 0.3
+        }
+      },
+      {
         "aleator": [
           "g1",
           "g2",
@@ -5051,6 +5160,24 @@
         "text": "Ce te uiți la cer, pui de om? Dragonii voștri nu mai vin. Cel mare a crăpat odată cu regele vostru cel bătrân.",
         "text_en": "What are you looking at the sky for, human whelp? Your dragons aren’t coming anymore. The big one croaked along with your old king.",
         "_nota": "CIORNĂ (Claude): regele și dragonul focului au murit acum 20 de ani (decis de autor)."
+      },
+      "ton1": {
+        "vorbitor": "paznic_orc_1",
+        "emotie": "rade",
+        "text": "Ăștia din sat se uită în pământ când trec pe lângă mine. Așa-mi place. Ia exemplu, pui de om.",
+        "text_en": "The people in this village stare at the ground when they walk past me. That’s how I like it. Take a lesson, whelp."
+      },
+      "ton2": {
+        "vorbitor": "paznic_orc_1",
+        "emotie": "suparat",
+        "text": "Ceva miroase urât prin satul ăsta. Oamenii nu mai pleacă ochii. Dacă vreunul face pe viteazul, primul pe care-l caut ești tu.",
+        "text_en": "Something stinks in this village. People don’t lower their eyes anymore. If one of them plays the hero, you’re the first one I come looking for."
+      },
+      "ton3": {
+        "vorbitor": "paznic_orc_1",
+        "emotie": "suparat",
+        "text": "Colectorul zice că sunteți niște viermi. Dar viermii nu se uită așa la tine... Ce puneți la cale, om?",
+        "text_en": "The collector says you’re worms. But worms don’t look at you like that... What are you lot up to, human?"
       }
     }
   },
@@ -11697,6 +11824,59 @@
     "partener": "negustor",
     "start": [
       {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 4): salutul după reputația în sat (config.reputatie).",
+        "nod": "liber_rep_sus",
+        "conditii": {
+          "stare": {
+            "hot": "eliberat"
+          },
+          "reputatie": {
+            "min": 8
+          },
+          "sansa": 0.5
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 4): salutul după reputația în sat (config.reputatie).",
+        "nod": "liber_rep_jos",
+        "conditii": {
+          "stare": {
+            "hot": "eliberat"
+          },
+          "reputatie": {
+            "max": -3
+          },
+          "sansa": 0.5
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "liber_t3",
+        "conditii": {
+          "stare": {
+            "hot": "eliberat"
+          },
+          "incredereTotala": {
+            "min": 40
+          },
+          "sansa": 0.6
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "liber_t2",
+        "conditii": {
+          "stare": {
+            "hot": "eliberat"
+          },
+          "incredereTotala": {
+            "min": 20,
+            "max": 39
+          },
+          "sansa": 0.6
+        }
+      },
+      {
         "nod": "liber",
         "conditii": {
           "stare": {
@@ -11780,6 +11960,30 @@
         "emotie": "normal",
         "text": "Ai plătit pentru hoțul ăla, treaba ta. Eu unul nu l-am mai văzut pe aici, și bine că nu.",
         "text_en": "You paid for that thief, that’s your business. Me, I haven’t seen him around here since, and good riddance."
+      },
+      "liber_rep_sus": {
+        "vorbitor": "negustor",
+        "emotie": "normal",
+        "text": "Lightfinder! Pentru tine am pus deoparte ce-i mai bun. Și mai ieftin, să nu zici că negustorul n-are inimă.",
+        "text_en": "Lightfinder! I’ve set aside the best for you. And cheaper, so you can’t say a merchant has no heart."
+      },
+      "liber_rep_jos": {
+        "vorbitor": "negustor",
+        "emotie": "normal",
+        "text": "Tu iar. Nu-mi place cum se uită lumea la tine. La mine plătești întreg, și ceva pe deasupra.",
+        "text_en": "You again. I don’t like the way people look at you. With me you pay full price, and a bit on top."
+      },
+      "liber_t2": {
+        "vorbitor": "negustor",
+        "emotie": "normal",
+        "text": "Ciudat lucru: săptămâna asta n-a mai fugit nimeni de la tarabă când au trecut orcii. Stăteau și se uitau la ei. Drept în ochi.",
+        "text_en": "Strange thing: this week nobody ran from the stall when the orcs came by. They stood there and looked at them. Right in the eye."
+      },
+      "liber_t3": {
+        "vorbitor": "negustor",
+        "emotie": "normal",
+        "text": "Am auzit lucruri, băiete. Că satul nu mai doarme cum dormea. Eu sunt negustor, nu mă bag. Dar dacă se întâmplă ceva... am niște funii în căruță. Doar zic.",
+        "text_en": "I’ve heard things, lad. That the village doesn’t sleep the way it used to. I’m a merchant, I don’t get involved. But if something happens... I’ve got some rope in my cart. Just saying."
       }
     }
   },
@@ -27359,6 +27563,37 @@
         }
       },
       {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "t3",
+        "conditii": {
+          "incredereTotala": {
+            "min": 40
+          },
+          "sansa": 0.4
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "t2",
+        "conditii": {
+          "incredereTotala": {
+            "min": 20,
+            "max": 39
+          },
+          "sansa": 0.4
+        }
+      },
+      {
+        "_nota": "CIORNĂ (Claude), decis de autor (răspunsul 8): tonul satului pe 3 trepte, după încrederea totală a celor 6 (0–19, 20–39, 40+).",
+        "nod": "t1",
+        "conditii": {
+          "incredereTotala": {
+            "max": 19
+          },
+          "sansa": 0.3
+        }
+      },
+      {
         "aleator": [
           "v1",
           "v2",
@@ -27585,6 +27820,49 @@
           null,
           "Evening’s drawing in, lad. A good game takes about an hour, and I head home at ten. Come back tomorrow."
         ]
+      },
+      "t1": {
+        "vorbitor": "batran",
+        "emotie": "normal",
+        "text": "Pe vremea mea, un sat ca ăsta ar fi pus mâna pe furci de mult. Acum toată lumea doar se uită în pământ.",
+        "text_en": "In my day, a village like this would have taken up pitchforks long ago. Now everyone just stares at the ground.",
+        "urmator": "t1b"
+      },
+      "t1b": {
+        "vorbitor": "vale",
+        "emotie": "trist",
+        "text": "Poate că s-au săturat să piardă.",
+        "text_en": "Maybe they’re tired of losing.",
+        "urmator": "nivel"
+      },
+      "t2": {
+        "vorbitor": "batran",
+        "emotie": "normal",
+        "text": "Ai auzit? Fierarul a început iar să fluiere la nicovală. Un sat care fluieră e un sat care încă nu s-a predat.",
+        "text_en": "Did you hear? The smith has started whistling at his anvil again. A village that whistles is a village that hasn’t surrendered yet.",
+        "urmator": "t2b"
+      },
+      "t2b": {
+        "vorbitor": "vale",
+        "emotie": "zambet",
+        "text": "Poate n-a fost niciodată predat. Doar obosit.",
+        "text_en": "Maybe it never surrendered. Just got tired.",
+        "urmator": "nivel"
+      },
+      "t3": {
+        "vorbitor": "batran",
+        "emotie": "zambet",
+        "text": "Știi ce-mi place la jocul ăsta, Lightfinder? Atacatorii sunt de două ori mai mulți. Și regele tot ajunge în colț, dacă are oameni buni lângă el.",
+        "text_en": "You know what I like about this game, Lightfinder? The attackers outnumber the defenders two to one. And the king still reaches the corner, if he has good men beside him.",
+        "urmator": "t3b"
+      },
+      "t3b": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Mă întreb cât știe bătrânul. Poate mai mult decât lasă să se vadă.",
+        "text_en": "I wonder how much the old man knows. Maybe more than he lets on.",
+        "urmator": "nivel"
       }
     }
   },

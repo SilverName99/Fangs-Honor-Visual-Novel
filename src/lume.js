@@ -178,16 +178,19 @@ export function construiesteLumea(date) {
   // vânători de la marginea pădurii (misiunea lui Finn „Cuștile vânătorilor”): doar imaginea de luptă, cu cele 12 locuri
   for (const [fundal, nume] of Object.entries(date.lupte?.hartiNoi || {})) {
     if (fundal.startsWith('_')) continue;
+    if (fundal.endsWith('_en')) continue;
     const id = idHartaLupta(fundal);
+    // „rezerveHarti”: până se încarcă imaginea ei, se vede harta de luptă a altui loc (lupta finală: harta porții)
+    const rezerva = date.lupte?.rezerveHarti?.[fundal];
     scene.set(id, {
       id,
       tip: 'lupta',
       titlu: `Luptă: ${nume}`,
-      imagine: `locations/${id}.png`,
+      imagine: rezerva ? `locations/${idHartaLupta(rezerva)}.png` : `locations/${id}.png`,
       harta: `locations/${id}.png`,
       // Fără un loc al ei: până e încărcată, lupta arată doar dreptunghiul cu numele fișierului
-      faraLoc: true,
-      variante: [],
+      faraLoc: !rezerva,
+      variante: rezerva ? [{ imagine: `locations/${id}.png`, nume: 'harta de luptă' }] : [],
       parinte: null,
       tinte: [],
       obiecte: LOCURI_LUPTA.map((l) => ({

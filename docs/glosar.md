@@ -54,6 +54,7 @@ glosarul se corectează la final, dacă e cazul).
 |---|---|---|
 | Vale Lightfinder | Vale Lightfinder | |
 | Miriam Lightfinder, mama | Miriam, Mother | Vale îi spune „Mother” (cald, nu rece: „Thank you, Mother.”) |
+| Fermierul Issem | Farmer Issem | decis de autor |
 | Edwin Lightfinder, tata | Edwin, Father | „tata” în gândurile lui Vale = „Father” sau „my father” |
 | Roderick, unchiul | Roderick, Uncle Roderick | „unchiule” = „Uncle” |
 | Bram Emberforge, fierarul | Bram Emberforge, the blacksmith | „domnule Bram” = „Master Bram” |

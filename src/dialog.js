@@ -415,7 +415,37 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     );
     activ.alegeri = vizibile;
     mai.hidden = vizibile.length > 0;
+    limiteazaAlegeri();
   }
+
+  // Cel mult 3 alegeri la vedere, plus o bucată din a patra, ca să se vadă că lista se derulează (cerut de autor:
+  // altfel, la meniurile lungi, chenarul urca până peste fețe). Înălțimea se măsoară din rândurile adevărate,
+  // pentru că ele urmează imaginea încărcată a alegerii (uiGrafica), nu o cifră fixă.
+  function limiteazaAlegeri(incercare = 0) {
+    if (!incercare) {
+      alegeri.style.maxHeight = '';
+      alegeri.scrollTop = 0;
+    }
+    const r = alegeri.children;
+    const lunga = r.length > 3;
+    alegeri.classList.toggle('derulare-alegeri', lunga);
+    if (!lunga) return;
+    // Ascunsă încă (replicile apar odată cu imaginea): se măsoară când se vede
+    if (!r[3].offsetHeight) return incercare < 300 && requestAnimationFrame(() => r.length > 3 && limiteazaAlegeri(incercare + 1));
+    const st = getComputedStyle(alegeri);
+    const pad = st.boxSizing === 'border-box' ? parseFloat(st.paddingTop) + parseFloat(st.paddingBottom) : 0;
+    alegeri.style.maxHeight = `${r[3].offsetTop - r[0].offsetTop + r[3].offsetHeight * 0.4 + pad}px`;
+    alegeri.classList.add('mai-jos');
+    alegeri.classList.remove('mai-sus');
+  }
+  alegeri.addEventListener('scroll', () => {
+    alegeri.classList.toggle('mai-jos', alegeri.scrollTop + alegeri.clientHeight < alegeri.scrollHeight - 2);
+    alegeri.classList.toggle('mai-sus', alegeri.scrollTop > 2);
+  });
+  // Rotița derulează doar lista (nu trece la replica următoare și nu mișcă altceva)
+  alegeri.addEventListener('wheel', (e) => {
+    if (alegeri.classList.contains('derulare-alegeri')) e.stopPropagation();
+  });
 
   // Opțiunile meniului; nodurile misiunilor (din alte dialoguri) se adaugă la dialogul de acum.
   // Alegerile se marchează „dinMeniu”, ca o ramură nouă să știe că vine din meniu (vezi alege)

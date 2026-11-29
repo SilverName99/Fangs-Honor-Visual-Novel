@@ -71,6 +71,8 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 
 ## Fratele Elian (decis de autor)
 
+- **Când a venit** (decis de autor): în Baum, cam cu **doi ani înainte de bătălia** în care au căzut cei 23.
+
 - E preotul satului și **magul lui** (fiecare sat are cel puțin unul). **Toți, și orcii, îl cred un mag începător**, fără putere.
 - De fapt e **foarte puternic**: a fost trimis aici ca să caute **o nouă trezire**, simțită cu ajutorul cristalului, fără să știe a cui (acela n-a împlinit încă 26 de ani).
 - **Secretul lui:** are la el **un cristal mic**, foarte rar, și misiunea asta. Vale află **doar o parte** în misiunea „Secretul lui Elian” (decis de autor): că Elian e mag al Cercului Luminii, nu începător, și că are cristalul. **De ce l-a trimis Cercul aici** (trezirea) Elian nu spune: „Unele lucruri, odată spuse, nu se mai pot lua înapoi.” (ciornă de Claude).
@@ -168,7 +170,7 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 - **Limba veche a Străjerilor:** „ember” înseamnă **jar** (ochii puiului ardeau în întuneric ca doi tăciuni).
 - **Ember** (decis de autor): Kaia l-a găsit pui, singur, **într-o scorbură** (decis de autor; părinții lui, probabil uciși), l-a dus acasă și l-a crescut; de atunci sunt nedespărțiți. **Colțul de la gâtul Kaiei** e primul colț de lapte al lui Ember (decis de autor). Prima oară când a coborât cu el în satul lui Vale, după sare, toată lumea și-a închis ușile; Edwin, nu (misiunea „Rana lui Ember”, cu două amintiri; în a doua se văd și alți Străjeri, cu tovarășii lor, iar un bătrân o privește din ușă). Ciorne de Claude: Kaia avea nouă ani; a așteptat-o pe mama puiului trei zile.
 - **Șoimii** (decis de autor, misiunea „Șoimul Străjerilor”): Străjerii își trimit vești cu șoimi, cu scrisoarea legată de picior. Ciornă de Claude: „Străjerii nu trimit șoimi pentru vești bune. Pentru vești bune, vin ei.”
-- **Pădurile care au tăcut** (decis de autor): departe, pădurile au tăcut; acolo sunt **animale moarte fără nicio rană, care nu putrezesc**, iar toți Străjerii sunt chemați acasă. Kaia **rămâne** lângă satul lui Vale și îi scrie alor ei că și pădurea de aici are nevoie de ajutor. Ce le-a omorât: TODO (de lămurit; s-ar potrivi cu „teroarea” lui Narco, moartea și morții vii).
+- **Pădurile care au tăcut** (decis de autor): departe, pădurile au tăcut; acolo sunt **animale moarte fără nicio rană, care nu putrezesc**, iar toți Străjerii sunt chemați acasă. Kaia **rămâne** lângă satul lui Vale și îi scrie alor ei că și pădurea de aici are nevoie de ajutor. Ce le-a omorât (decis de autor): **Narco**, necromancerul; în Actul 1 rămâne un mister, nimeni din sat nu știe.
 - **Glaive-ul Kaiei** (după imaginea autorului): un inel octogonal din opt bucăți de fier forjat, cu patru vârfuri de bronz, ca niște piramide, sus, jos și în părți.
 - **În Groapă** (decis de autor): Kaia vine pe jos, deghizată, fără Ember: vânătorii orcilor îi caută urmele de când le desface capcanele (dacă o văd la față, îi ard tabăra), iar pe Ember l-ar vrea în cușcă, ca pe bestiile din convoi (spus așa doar după „Convoiul”; înainte, Kaia spune doar că orcii pun în lanțuri tot ce e mai puternic decât ei). Deghizarea i-o coase Miriam: o capă subțire, din blană de lup, strânsă pe corp, cu glugă adâncă, o fâșie peste față și brațele libere, ca să poată arunca.
 - De dezvoltat: clanul și așezările lor, prin povestea Kaiei, cu amintiri (flashback-uri).
