@@ -39,6 +39,8 @@ pas "2/8 Pachete necesare"
 lipsa=()
 for p in git zip openssl curl sudo; do command -v "$p" >/dev/null || lipsa+=("$p"); done
 command -v certbot >/dev/null || lipsa+=(certbot python3-certbot-nginx)
+# cwebp: la versiunea .exe, imaginile devin WebP (pachetul iese de câteva ori mai mic)
+command -v cwebp >/dev/null || lipsa+=(webp)
 command -v node >/dev/null || lipsa+=(nodejs npm)
 if [ ${#lipsa[@]} -gt 0 ]; then
   apt-get update -qq
@@ -48,7 +50,7 @@ NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
 # Node-ul existent poate fi folosit de alt site, deci nu îl schimbăm; doar cerem minimum 18
 [ "$NODE_MAJOR" -ge 18 ] || opreste "Node e prea vechi (v$NODE_MAJOR). E nevoie de minimum 18. Nu îl actualizez singur, ca să nu stric alt site."
 command -v npm >/dev/null || opreste "npm lipsește."
-gata "Node v$(node -v | tr -d v), git, zip, certbot: ok."
+gata "Node v$(node -v | tr -d v), git, zip, cwebp, certbot: ok."
 
 pas "3/8 Utilizatorul serviciului și folderele"
 id "$UTILIZATOR" >/dev/null 2>&1 || useradd --system --create-home --home-dir "/home/$UTILIZATOR" --shell /bin/bash "$UTILIZATOR"

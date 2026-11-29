@@ -6,3 +6,5 @@ assets/
 *.log
 cos/
 .dist-nou/
+# Versiunea .exe (fă-o din editor); pe VPS stă lângă imagini, în afara repo-ului
+exe/

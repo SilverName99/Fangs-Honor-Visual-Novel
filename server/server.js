@@ -207,9 +207,48 @@ async function actualizeazaJocul() {
   return { jurnal: jurnal.filter(Boolean).join('\n'), reporneste };
 }
 
+// ---------- versiunea .exe ----------
+
+// Pachetul de Windows (Electron) se face aici, pe VPS, unde stau imaginile, într-un proces separat (tools/exe/fa_exe.mjs):
+// durează câteva minute, deci editorul doar îl pornește și apoi întreabă cât a ajuns. Ca proces separat, folosește
+// mereu ultima variantă a scriptului, chiar dacă serverul n-a fost repornit după „Actualizează jocul”
+const EXE = path.join(path.dirname(ASSETS), 'exe');
+const ARHIVA_EXE = path.join(EXE, 'fangs-honor-windows.zip');
+const exe = { stare: 'nimic', pas: '', procent: 0, mesaj: '', info: null };
+try {
+  if (fs.existsSync(ARHIVA_EXE)) Object.assign(exe, { stare: 'gata', info: JSON.parse(fs.readFileSync(path.join(EXE, 'info.json'), 'utf8')) });
+} catch {}
+
+function pornesteExe() {
+  if (exe.stare === 'in_curs') return;
+  Object.assign(exe, { stare: 'in_curs', pas: 'Pornește...', procent: 0, mesaj: '' });
+  const p = spawn(process.execPath, ['tools/exe/fa_exe.mjs', '--assets', ASSETS, '--iesire', EXE], { cwd: APP });
+  let rest = '';
+  let erori = '';
+  p.stdout.on('data', (d) => {
+    rest += d;
+    const randuri = rest.split('\n');
+    rest = randuri.pop();
+    for (const r of randuri) {
+      if (!r.startsWith('@@')) continue;
+      try {
+        const m = JSON.parse(r.slice(2));
+        if (m.gata) Object.assign(exe, { info: m.info });
+        else Object.assign(exe, { pas: m.pas, procent: m.procent });
+      } catch {}
+    }
+  });
+  p.stderr.on('data', (d) => (erori = (erori + d).slice(-4000)));
+  p.on('error', (e) => Object.assign(exe, { stare: 'eroare', mesaj: e.message }));
+  p.on('close', (cod) => {
+    if (cod === 0) Object.assign(exe, { stare: 'gata', pas: 'Gata.', procent: 100 });
+    else Object.assign(exe, { stare: 'eroare', mesaj: erori.trim() || `Scriptul s-a oprit (cod ${cod}).` });
+  });
+}
+
 // ---------- fișiere statice ----------
 
-async function servesteFisier(req, res, absolut, cacheLung = false) {
+async function servesteFisier(req, res, absolut, cacheLung = false, alteAntete = {}) {
   let st;
   try {
     st = await fsp.stat(absolut);
@@ -223,6 +262,7 @@ async function servesteFisier(req, res, absolut, cacheLung = false) {
     'Last-Modified': modificat,
     // Imaginile se pot înlocui oricând din galerie, deci browserul trebuie să verifice de fiecare dată
     'Cache-Control': cacheLung ? 'public, max-age=31536000, immutable' : 'no-cache',
+    ...alteAntete,
   };
   if (!cacheLung && req.headers['if-modified-since'] === modificat) {
     res.writeHead(304, antete);
@@ -316,6 +356,17 @@ async function api(req, res, ruta) {
       trimite(res, 500, { ok: false, eroare: e.message });
     }
     return;
+  }
+
+  if (ruta === 'exe' && metoda === 'GET') return trimite(res, 200, exe);
+  if (ruta === 'exe' && metoda === 'POST') {
+    pornesteExe();
+    return trimite(res, 200, exe);
+  }
+  if (ruta === 'exe/descarca' && metoda === 'GET') {
+    if (exe.stare === 'in_curs') return eroare(res, 409, 'Versiunea .exe încă se face.');
+    const zi = new Date(exe.info?.la || Date.now()).toISOString().slice(0, 10);
+    return servesteFisier(req, res, ARHIVA_EXE, false, { 'Content-Disposition': `attachment; filename="fangs-honor-windows-${zi}.zip"`, 'Cache-Control': 'no-store' });
   }
 
   if (metoda === 'GET' && ruta === 'backup') {

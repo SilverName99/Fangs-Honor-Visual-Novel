@@ -108,6 +108,48 @@ document.getElementById('actualizeaza').onclick = async (e) => {
   }
 };
 
+// ----- versiunea .exe (Windows) -----
+// Se face pe VPS, cu imaginile de acum; durează câteva minute, deci butonul arată cât a ajuns
+const butonExe = document.getElementById('fa-exe');
+const linkExe = document.getElementById('descarca-exe');
+let urmarireExe;
+const mb = (octeti) => `${Math.round(octeti / 1048576)} MB`;
+function arataExe(e, dupaClic = false) {
+  clearTimeout(urmarireExe);
+  const lucreaza = e.stare === 'in_curs';
+  butonExe.disabled = lucreaza;
+  butonExe.textContent = lucreaza ? `Se face .exe: ${e.procent || 0}%` : 'Fă versiunea .exe';
+  butonExe.title = lucreaza ? e.pas : 'Face un .zip cu jocul pentru Windows, cu imaginile și aranjarea de acum';
+  linkExe.hidden = lucreaza || !e.info;
+  if (e.info) {
+    linkExe.textContent = `Descarcă .exe (${mb(e.info.marime)})`;
+    linkExe.title = `Făcută pe ${new Date(e.info.la).toLocaleString('ro-RO')}`;
+  }
+  if (lucreaza) urmarireExe = setTimeout(verificaExe, 2000);
+  else if (dupaClic && e.stare === 'gata') alert(`Versiunea .exe e gata (${mb(e.info.marime)}). Apasă „Descarcă .exe”.`);
+  else if (dupaClic && e.stare === 'eroare') alert(`Versiunea .exe n-a mers:\n\n${e.mesaj}`);
+}
+let exeCerut = false;
+async function verificaExe() {
+  try {
+    const e = await api('exe');
+    arataExe(e, exeCerut);
+    if (e.stare !== 'in_curs') exeCerut = false;
+  } catch {
+    urmarireExe = setTimeout(verificaExe, 5000);
+  }
+}
+butonExe.onclick = async () => {
+  if (!confirm('Fac versiunea .exe cu imaginile și aranjarea de acum? Durează câteva minute (prima dată mai mult). Poți lucra mai departe în editor între timp.')) return;
+  exeCerut = true;
+  try {
+    arataExe(await api('exe', { method: 'POST' }), true);
+  } catch (err) {
+    alert(`Nu pot porni versiunea .exe:\n\n${err.message}`);
+  }
+};
+verificaExe();
+
 addEventListener('beforeunload', (e) => {
   if (aranjare.areModificari()) e.preventDefault();
 });
