@@ -36,17 +36,17 @@
   },
   "imaginiHarti": {
     "combat/fierar_idle.png": {
-      "lupta_campuri": 125,
-      "lupta_fierar": 125,
-      "lupta_padure_interior": 125,
-      "lupta_piata": 125,
-      "lupta_poarta": 125,
-      "lupta_taverna_parter": 125,
-      "lupta_taverna_pivnita": 125,
-      "lupta_poarta_arena": 125,
-      "lupta_cimitir": 125,
-      "lupta_tabara_vanatori": 125,
-      "lupta_poarta_zori": 125
+      "lupta_campuri": 130,
+      "lupta_fierar": 130,
+      "lupta_padure_interior": 130,
+      "lupta_piata": 130,
+      "lupta_poarta": 130,
+      "lupta_taverna_parter": 130,
+      "lupta_taverna_pivnita": 130,
+      "lupta_poarta_arena": 130,
+      "lupta_cimitir": 130,
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/fierar_atac.png": {
       "lupta_campuri": 130,
