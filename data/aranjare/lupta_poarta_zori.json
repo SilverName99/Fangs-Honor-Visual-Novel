@@ -1,0 +1,66 @@
+{
+  "zone": {},
+  "obiecte": {
+    "aliat_2_fata": {
+      "x": 0.3165,
+      "y": 0.9,
+      "scara": 0.25
+    },
+    "aliat_0_fata": {
+      "x": 0.3214,
+      "y": 0.65,
+      "scara": 0.25
+    },
+    "aliat_1_fata": {
+      "x": 0.3366,
+      "y": 0.75,
+      "scara": 0.25
+    },
+    "aliat_0_spate": {
+      "x": 0.211,
+      "y": 0.66,
+      "scara": 0.25
+    },
+    "aliat_1_spate": {
+      "x": 0.1711,
+      "y": 0.745,
+      "scara": 0.25
+    },
+    "aliat_2_spate": {
+      "x": 0.1655,
+      "y": 0.88,
+      "scara": 0.25
+    },
+    "inamic_1_fata": {
+      "x": 0.6432,
+      "y": 0.75,
+      "scara": 0.25
+    },
+    "inamic_0_fata": {
+      "x": 0.6589,
+      "y": 0.65,
+      "scara": 0.25
+    },
+    "inamic_2_fata": {
+      "x": 0.6577,
+      "y": 0.9,
+      "scara": 0.25
+    },
+    "inamic_2_spate": {
+      "x": 0.8064,
+      "y": 0.88,
+      "scara": 0.25
+    },
+    "inamic_1_spate": {
+      "x": 0.8047,
+      "y": 0.745,
+      "scara": 0.25
+    },
+    "inamic_0_spate": {
+      "x": 0.7699,
+      "y": 0.66,
+      "scara": 0.25
+    }
+  },
+  "primPlan": []
+}
