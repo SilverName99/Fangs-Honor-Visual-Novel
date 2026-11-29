@@ -275,15 +275,17 @@ export function creeazaMiniJocuri(parinte, joc) {
     timp.style.fontSize = `${hTimp * 0.8}px`;
     timp.style.lineHeight = `${hTimp}px`;
     const SECUNDE = 6;
-    const PE_CLIC = 0.05;
-    const SCURGERE = 0.04;
+    // Perfectul se câștigă (~6 clicuri pe secundă), nu vine de la sine (bucata „banii și nevoile”, ales de Claude)
+    const PE_CLIC = 0.04;
+    const SCURGERE = 0.06;
     let umplere = 0;
     e.scor.textContent = t('Sacul: {procent}%', { procent: 0 });
     await e.incepe();
     const start = performance.now();
     let inainte = start;
     const laClic = (ev) => {
-      if (ev.type === 'keydown' && ev.key !== ' ') return;
+      // Ținută apăsată, tasta Spațiu se repetă singură de zeci de ori pe secundă și umplea sacul fără efort
+      if (ev.type === 'keydown' && (ev.key !== ' ' || ev.repeat)) return;
       if (ev.type === 'pointerdown' && ev.button !== 0) return;
       ev.preventDefault?.();
       umplere = Math.min(1, umplere + PE_CLIC);

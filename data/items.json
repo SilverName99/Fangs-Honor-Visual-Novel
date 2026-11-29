@@ -101,13 +101,14 @@
       "minute": 1,
       "efecte": {
         "nevoi": {
-          "stamina": 50
+          "stamina": 30
         }
       },
       "sunet": "baut",
       "descriere": "Un ceai amar și verde, care alungă oboseala. Reface stamina (+50).",
       "descriere_en": "A bitter green tea that drives off weariness. Restores stamina (+50).",
-      "_nota": "CIORNĂ (Claude), cerută de autor: una dintre cele 3 poțiuni noi ale Bătrânei Morwen, din flori. Cifrele: TODO echilibru."
+      "_nota": "CIORNĂ (Claude), cerută de autor: una dintre cele 3 poțiuni noi ale Bătrânei Morwen, din flori. Cifrele: TODO echilibru.",
+      "_notaEchilibru": "Bucata „banii și nevoile” (ales de Claude): +30 stamina (înainte 50: din flori culese de două ori pe zi ieșea încă o zi de muncă)."
     },
     "potiune_piatra": {
       "nume": "Pielea de piatră",

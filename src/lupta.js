@@ -133,8 +133,8 @@ export function creeazaLupta(parinte, joc) {
       armura: def?.faraEchipament ? 0 : armuraDin(piese),
       armuraMax: def?.faraEchipament ? 0 : armuraDin(piese),
       abilitati: [],
-      // Vale obosit pornește cu bara goală, odihnit cu ea pe jumătate
-      bara: s.nevoi.stamina < joc.date.config.nevoi.prag ? 0 : 50,
+      // Vale obosit, flămând sau însetat (cerut de autor: consecințe reale) pornește cu bara goală, odihnit cu ea pe jumătate
+      bara: s.nevoi.stamina < joc.date.config.nevoi.prag || s.nevoi.foame < (joc.date.config.nevoi.consecinte?.foame?.prag ?? 0) || s.nevoi.sete < (joc.date.config.nevoi.consecinte?.sete?.prag ?? 0) ? 0 : 50,
     };
   }
 

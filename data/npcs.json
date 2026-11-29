@@ -1900,7 +1900,7 @@
         "schimburi": [
           {
             "da": {
-              "blana_lup": 3
+              "blana_lup": 5
             },
             "primesti": {
               "topor_mare": 1
@@ -1928,7 +1928,8 @@
           "piele",
           "blana_lup",
           "carne"
-        ]
+        ],
+        "_notaEchilibru": "Bucata „banii și nevoile” (ales de Claude): toporul mare pe 5 blăni (înainte 3: o singură vânătoare, față de 45 de monede la Bram)."
       },
       "locuriSprite": [
         "contrabandist/interior"

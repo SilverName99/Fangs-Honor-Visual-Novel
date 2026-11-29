@@ -41,22 +41,87 @@
       "foame": 100,
       "sete": 100
     },
-    "foamePeOra": 1,
-    "setePeOra": 1.5,
+    "foamePeOra": 2,
+    "setePeOra": 2.5,
     "prag": 30,
     "viataPeOraFaraMancare": 2,
     "viataPeOraFaraApa": 3,
-    "durataCandESete": 1.25
+    "durataCandESete": 1.25,
+    "factorMunca": 1.5,
+    "_notaRitm": "Bucata „banii și nevoile” (ales de Claude, TODO echilibru): foamea 2 și setea 2,5 pe oră (înainte 1 și 1,5: mâncarea gratis de acasă le acoperea de două ori, iar foamea nu ajungea niciodată sub 20); la câmp, la vaci și la moară scad de 1,5 ori mai repede (factorMunca); în somn la jumătate.",
+    "consecinte": {
+      "_nota": "Ales de Claude (TODO echilibru), cerut de autor (consecințe reale): sub prag, foamea face munca mai prost plătită, iar setea o face mai obositoare; la 0 nu se mai muncește; obosit (stamina sub prag), nu se vânează. Flămând sau însetat, Vale intră în luptă cu bara goală. Textele: ciorne de Claude.",
+      "foame": {
+        "prag": 20,
+        "plataMunca": 0.75,
+        "infoMunca": "Ți-e foame: muncești mai slab (−25% monede).",
+        "infoMunca_en": "You’re hungry: you work slower (−25% coins).",
+        "gandFaraMunca": "Mi se învârte capul de foame. Întâi mănânc ceva, apoi muncesc.",
+        "gandFaraMunca_en": "My head is spinning with hunger. I need to eat something before I can work."
+      },
+      "sete": {
+        "prag": 20,
+        "staminaMunca": 1.25,
+        "infoMunca": "Ți-e sete: obosești mai repede (+25% stamina).",
+        "infoMunca_en": "You’re thirsty: you tire faster (+25% stamina).",
+        "gandFaraMunca": "Nu pot munci cu gâtul atât de uscat. Întâi beau ceva.",
+        "gandFaraMunca_en": "I can’t work with a throat this dry. I need a drink first."
+      },
+      "stamina": {
+        "gandVanatoare": "Abia mă mai țin pe picioare. Așa obosit, în pădure eu aș fi vânatul. Întâi mă odihnesc.",
+        "gandVanatoare_en": "I can barely stay on my feet. This tired, I’d be the hunted one in that forest. I need to rest first."
+      }
+    },
+    "avertizari": {
+      "_nota": "Cerut de autor: când foamea sau setea scad sub 20 (stamina sub 15, ales de Claude: după o zi obișnuită de muncă rămâi pe la 16–20), Vale spune pe ecran ce simte și ce urmează; încă o dată la 0. O dată pe coborâre: se poate spune din nou abia după ce nevoia a urcat la prag + „revenire”. Prima dată în tot jocul, la coadă, un sfat. Textele: ciorne de Claude.",
+      "revenire": 5,
+      "foame": {
+        "prag": 20,
+        "text": "Mi-e o foame de-mi chiorăie mațele. Dacă nu mănânc ceva, n-o să mai am putere nici de muncă, nici de luptă.",
+        "text_en": "I’m so hungry my stomach’s growling. If I don’t eat something soon, I won’t have the strength to work, or to fight.",
+        "la0": "Mi se învârte capul de foame. Dacă nu mănânc acum, o să cad din picioare.",
+        "la0_en": "My head is spinning with hunger. If I don’t eat now, I’ll collapse.",
+        "sfat": "Mama lasă dimineața o pâine pe masă, iar seara mâncăm împreună.",
+        "sfat_en": "Mother leaves a loaf on the table every morning, and in the evening we eat together."
+      },
+      "sete": {
+        "prag": 20,
+        "text": "Am gâtul uscat ca iasca. Fără apă mă mișc greu și obosesc de la nimic.",
+        "text_en": "My throat’s as dry as tinder. Without water I move slowly, and the smallest thing wears me out.",
+        "la0": "Îmi crapă buzele de sete. Dacă nu beau ceva acum, o să cad lat.",
+        "la0_en": "My lips are cracking with thirst. If I don’t drink something now, I’ll keel over.",
+        "sfat": "Ziua pot scoate apă de la fântâna de acasă.",
+        "sfat_en": "During the day I can draw water from the well at home."
+      },
+      "stamina": {
+        "prag": 15,
+        "text": "Abia îmi mai țin ochii deschiși. Dacă nu mă culc, o să adorm unde mă prinde.",
+        "text_en": "I can barely keep my eyes open. If I don’t get some sleep, I’ll nod off wherever I am.",
+        "sfat": "Patul meu de acasă nu costă nimic.",
+        "sfat_en": "My bed at home doesn’t cost a thing."
+      }
+    },
+    "prabusire": {
+      "_nota": "Ales de Claude, cerut de autor („dacă nu doarme, cade din picioare”): la stamina 0, Vale doarme 3 ore acolo unde a căzut, cu nevoile scăzând ca în somn, și se trezește cu doar +20 stamina. Textele: ciorne de Claude.",
+      "ore": 3,
+      "stamina": 20,
+      "gand": "Picioarele nu mă mai țin... Mă las jos, doar o clipă...",
+      "gand_en": "My legs won’t hold me anymore... I’ll just sit down, only for a moment...",
+      "text": "Ai adormit acolo unde ai căzut. Te trezești după trei ore, înțepenit și tot obosit.",
+      "text_en": "You fell asleep right where you dropped. You wake three hours later, stiff and still tired."
+    }
   },
   "lesin": {
     "scena": "casa.camera_vale",
     "orePierdute": 12,
     "viataDupa": 30,
-    "foameDupa": 30,
-    "seteDupa": 30,
+    "foameDupa": 50,
+    "seteDupa": 50,
     "pierdereBaniProcent": 0,
     "text": "Totul se întunecă... Când deschizi ochii, ești în patul tău. Mama stă lângă tine, cu ochii roșii: te-a găsit căzut și te-a adus acasă. A trecut o jumătate de zi.",
-    "text_en": "Everything goes dark... When you open your eyes, you are in your own bed. Mother is sitting beside you, her eyes red: she found you collapsed and brought you home. Half a day has passed."
+    "text_en": "Everything goes dark... When you open your eyes, you are in your own bed. Mother is sitting beside you, her eyes red: she found you collapsed and brought you home. Half a day has passed.",
+    "staminaDupa": 50,
+    "_notaNevoi": "Ales de Claude: mama l-a îngrijit cât a dormit, deci foamea, setea și stamina sunt la cel puțin 50 la trezire (cu ritmul nou, 30 aducea avertismentul la câteva ore după trezire). Ce se pierde la leșin rămâne TODO (§19)."
   },
   "inventar": {
     "_nota": "Sloturi fără rucsac; rucsacul dă capacitatea lui. Cufărul de acasă (TODO cifre).",
@@ -67,11 +132,11 @@
     "_notaDoarLaRevolta": "Cerut de autor: gândul lui Vale când vrea să scoată din cufăr echipamentul tatălui (obiectele cu „doarLaRevolta”). Ciornă de Claude."
   },
   "munca": {
-    "_nota": "Muncile de la câmpuri și de la moară: monede și stamina pe oră (TODO echilibru). „imagine”: arătată câteva secunde cât muncești (ca la vânătoare); „text”: ce scrie pe ea; „gandNoapte”: gândul lui Vale noaptea, când nu se poate lucra (decis de autor). Textele sunt ciorne. „miniJoc” (decis de autor): arat = semnul oprit în zona verde, muls = clic în ritm, moara = clic repede să umpli sacul; perfect = +50% monede, ratat de tot = jumătate; cu mini-jocurile oprite din Opțiuni, suma de pe oră.",
+    "_nota": "Muncile de la câmpuri și de la moară: monede și stamina pe oră (TODO echilibru). „imagine”: arătată câteva secunde cât muncești (ca la vânătoare); „text”: ce scrie pe ea; „gandNoapte”: gândul lui Vale noaptea, când nu se poate lucra (decis de autor). Textele sunt ciorne. „miniJoc” (decis de autor): arat = semnul oprit în zona verde, muls = clic în ritm, moara = clic repede să umpli sacul; perfect = +50% monede, ratat de tot = jumătate; cu mini-jocurile oprite din Opțiuni, suma de pe oră. Bucata „banii și nevoile” (ales de Claude): aratul 4 monede pe oră (era cea mai slabă alegere: fără nimic în plus); o zi de muncă (o bară de stamina) aduce cam 24–32 de monede.",
     "munca_arat": {
       "nume": "Arat",
       "nume_en": "Plowing",
-      "monedePeOra": 3,
+      "monedePeOra": 4,
       "staminaPeOra": 12,
       "imagine": "locations/munca_arat.png",
       "text": "Ari câmpul...",
@@ -255,14 +320,15 @@
           }
         },
         {
-          "_nota": "Decis de autor: după misiunea berii, moara dă mereu orz (2 pe muncă, ales de Claude, TODO echilibru).",
+          "_nota": "Decis de autor: după misiunea berii, moara dă mereu orz. 1 pe oră muncită, ca făina (ales de Claude: înainte era 2 la fiecare muncă, deci 7 munci de câte o oră dădeau 14 pe zi).",
           "obiect": "orz",
-          "n": 2,
+          "n": 1,
           "conditii": {
             "misiune": {
               "agnes_bere": "terminata"
             }
-          }
+          },
+          "peOra": true
         },
         {
           "_nota": "Decis de autor: cât e misiunea Miriamei „Pâinea văduvelor”, munca la moară dă și făină (2 pe muncă, până la 4: ales de Claude, TODO echilibru).",
@@ -390,7 +456,7 @@
         "nume": "Ușor",
         "nume_en": "Easy",
         "lupta": "groapa_usor",
-        "bani": 10,
+        "bani": 5,
         "reputatie": 1,
         "primaData": {
           "potiune_viata": 1
@@ -401,7 +467,7 @@
         "nume": "Mediu",
         "nume_en": "Medium",
         "lupta": "groapa_mediu",
-        "bani": 25,
+        "bani": 12,
         "reputatie": 2,
         "primaData": {
           "potiune_piatra": 1
@@ -412,7 +478,7 @@
         "nume": "Greu",
         "nume_en": "Hard",
         "lupta": "groapa_greu",
-        "bani": 50,
+        "bani": 25,
         "reputatie": 3,
         "primaData": {
           "potiune_furie": 1,
@@ -511,7 +577,8 @@
         },
         "dialog": "groapa_ciocan_pariu"
       }
-    ]
+    ],
+    "_notaBani": "Bucata „banii și nevoile” (ales de Claude, TODO echilibru): 5 / 12 / 25 de monede pe seară (înainte 10 / 25 / 50: doar nivelul ușor aducea mai mult decât taxa); Groapa rămâne pentru verighetă, dinte, ciocan, reputație și poțiunile primei victorii, nu pentru salariu."
   },
   "jocZaruri": {
     "_nota": "Jocul de zaruri cu paznicii de la poartă (Liar's Dice, fiecare pe cont propriu, câștigă unul). Replicile sunt CIORNĂ (Claude). premii = ce pun orcii pe masă pentru fiecare miză (TODO de ales de autor); un obiect luat de orci la o pedeapsă are întâietate, iar miza lui e jumătate din preț.",
@@ -692,7 +759,7 @@
   "incarcareLaPornire": false,
   "_notaIncarcare": "Decis de autor: încărcarea tuturor imaginilor la pornire (ecranul cu procente) e oprită deocamdată; se pornește (true) la finalul jocului.",
   "jocTafl": {
-    "_nota": "Masa regelui (Fetlar Hnefatafl) cu bătrânul din tavernă (cerut de autor; regulile de pe aagenielsen.dk, cu ce lipsea ales de autor). Replicile sunt CIORNĂ (Claude). Ales de Claude (TODO echilibru): mizele; cât câștigi peste miză după nivel (castig: ușor jumătate, mediu cât ai pus, greu de două ori cât ai pus); cât ține o partidă; după două victorii într-o zi bătrânul nu mai joacă în ziua aceea (decis de autor: de două ori pe zi; maxCastiguriPeZi). Nivelurile minții lui: NIVELURI în src/taflReguli.js.",
+    "_nota": "Masa regelui (Fetlar Hnefatafl) cu bătrânul din tavernă (cerut de autor; regulile de pe aagenielsen.dk, cu ce lipsea ales de autor). Replicile sunt CIORNĂ (Claude). Ales de Claude (TODO echilibru): mizele; cât câștigi peste miză după nivel (castig: ușor o cincime, mediu jumătate, greu cât ai pus; bucata „banii și nevoile”: înainte, pe Ușor, bătrânul greșea des și aducea ~100 de monede pe săptămână fără nicio oboseală); cât ține o partidă; după două victorii într-o zi bătrânul nu mai joacă în ziua aceea (decis de autor: de două ori pe zi; maxCastiguriPeZi). Nivelurile minții lui: NIVELURI în src/taflReguli.js.",
     "mize": [
       5,
       10,
@@ -700,9 +767,9 @@
     ],
     "maxCastiguriPeZi": 2,
     "castig": {
-      "usor": 0.5,
-      "mediu": 1,
-      "greu": 2
+      "usor": 0.2,
+      "mediu": 0.5,
+      "greu": 1
     },
     "minute": 60,
     "gandire": {

@@ -101,29 +101,40 @@ export function creeazaActiuni(parinte, joc) {
     if (m.gandNoapte && momentZi(minuteInZi(joc.stare)) === 'noaptea') return joc.gand(m.gandNoapte);
     // Prea obosit: doar gândul lui Vale, fără panou (decis de autor)
     if (prea_obosit()) return joc.gand(m.gandObosit || t('Sunt prea obosit pentru muncă grea. Trebuie să mă odihnesc întâi.'));
+    // Fără nimic în burtă sau fără apă nu mai poate munci deloc (cerut de autor: consecințe reale, dar moi: mâncarea
+    // și apa de acasă sunt gratis)
+    const c = cfg.nevoi.consecinte || {};
+    if (c.foame && joc.stare.nevoi.foame <= 0) return joc.gand(c.foame.gandFaraMunca);
+    if (c.sete && joc.stare.nevoi.sete <= 0) return joc.gand(c.sete.gandFaraMunca);
     // O muncă poate fi oprită de o întâmplare (plugul fermierului rupt, decis de autor): „blocat” = condițiile și gândul
     const blocaj = (m.blocat || []).find((b) => verifica(b.conditii, context(joc.stare)));
     if (blocaj) return joc.gand(blocaj.gand);
     panou(m.nume, (inchide) => {
       const s = joc.stare;
       const cuJoc = m.miniJoc && miniJocuriPornite();
+      // Flămând, munca e mai prost plătită; însetat, obosește mai tare (cerut de autor: consecințe reale)
+      const flamand = c.foame && s.nevoi.foame < c.foame.prag;
+      const insetat = c.sete && s.nevoi.sete < c.sete.prag;
+      const plataOra = m.monedePeOra * (flamand ? c.foame.plataMunca : 1);
+      const staminaOra = m.staminaPeOra * (insetat ? c.sete.staminaMunca : 1);
       // Cu mini-jocul și fără, câte o propoziție întreagă, ca traducerea să nu fie lipită din bucăți
-      const peOra = { bani: m.monedePeOra, stamina: m.staminaPeOra };
+      const peOra = { bani: Math.round(plataOra * 10) / 10, stamina: Math.round(staminaOra * 10) / 10 };
       const textInfo = cuJoc
         ? t('{bani} monede și −{stamina} stamina pe oră. Cât de bine lucrezi: de la jumătate până la +50%.', peOra)
         : t('{bani} monede și −{stamina} stamina pe oră.', peOra);
-      const info = div('text-anunt', textInfo);
+      const info = div('text-anunt', [textInfo, flamand && c.foame.infoMunca, insetat && c.sete.infoMunca].filter(Boolean).join(' '));
       // O oră / mai multe ore: câte un text întreg pentru fiecare formă, ca în română
       const eticheta = (h) =>
-        h === 1 ? t('Muncește {h} oră (+{bani} monede)', { h, bani: h * m.monedePeOra }) : t('Muncește {h} ore (+{bani} monede)', { h, bani: h * m.monedePeOra });
+        h === 1 ? t('Muncește {h} oră (+{bani} monede)', { h, bani: Math.round(h * plataOra) }) : t('Muncește {h} ore (+{bani} monede)', { h, bani: Math.round(h * plataOra) });
       const ore = [1, 2, 4].map((h) =>
         cuBaraStamina(buton(eticheta(h), async () => {
           inchide();
           // Ora, stamina și banii se iau abia la sfârșitul mini-jocului sau al imaginii: un refresh la mijloc nu ia
           // nimic (salvarea e cea de dinainte de muncă). Leșinul oprește, ca înainte
+          // La muncă, foamea și setea scad mai repede (factorMunca, ales de Claude)
           const munceste = (bani) => {
-            if (joc.avanseaza(h * 60)) return false;
-            schimbaNevoie(s, 'stamina', -h * m.staminaPeOra);
+            if (joc.avanseaza(h * 60, cfg.nevoi.factorMunca ?? 1)) return false;
+            schimbaNevoie(s, 'stamina', -h * staminaOra);
             s.bani += bani;
             return true;
           };
@@ -132,13 +143,14 @@ export function creeazaActiuni(parinte, joc) {
             joc.salveaza();
             setTimeout(() => joc.sunet.efect('munca'), 150);
             const scor = await mini[m.miniJoc]({ imagine: m.imagine, titlu: m.nume });
-            const bani = Math.round(h * m.monedePeOra * (0.5 + scor));
+            const bani = Math.round(h * plataOra * (0.5 + scor));
             if (!munceste(bani)) return;
             return joc.dupaActiune('', [{ tip: 'bani', n: bani }, ...bonusMunca(m, h)]);
           }
           // Întâi imaginea cu Vale la muncă (cu sunetul muncii), apoi ce a câștigat
-          cuImagine(m, () => munceste(h * m.monedePeOra) && joc.dupaActiune('', [{ tip: 'bani', n: h * m.monedePeOra }, ...bonusMunca(m, h)]), 'munca');
-        }, s.nevoi.stamina < h * m.staminaPeOra), () => -h * m.staminaPeOra),
+          const bani = Math.round(h * plataOra);
+          cuImagine(m, () => munceste(bani) && joc.dupaActiune('', [{ tip: 'bani', n: bani }, ...bonusMunca(m, h)]), 'munca');
+        }, s.nevoi.stamina < h * staminaOra), () => -h * staminaOra),
       );
       return [info, ...ore];
     });

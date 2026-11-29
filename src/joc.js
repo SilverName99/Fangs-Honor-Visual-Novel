@@ -7,7 +7,7 @@ import { verifica, registreazaConditie } from './conditii.js';
 import { preincarca, elementImagine, incarcaToate } from './imagini.js';
 import { VITEZE, viteza, seteazaViteza } from './viteza.js';
 import { elementLaPunct } from './lovire.js';
-import { stareNoua, context, avanseaza as avanseazaStare, costTimp, ziua, formatOra } from './stare.js';
+import { stareNoua, context, avanseaza as avanseazaStare, costTimp, ziua, formatOra, schimbaNevoie } from './stare.js';
 import { inMinute } from './timp.js';
 import { aplicaEfecte } from './efecte.js';
 import { alegeEveniment, noteazaEveniment, caDialog, poateReveni } from './evenimente.js';
@@ -167,6 +167,64 @@ function anuntLaLiber(text) {
   setTimeout(incearca, 0);
 }
 
+// ---------- avertismentele nevoilor (cerut de autor) ----------
+// Când foamea sau setea scad sub prag (stamina sub al ei), Vale spune pe ecran ce simte și ce urmează; încă o dată la 0.
+// O dată pe coborâre: se poate spune din nou abia după ce nevoia a urcat la prag + „revenire”. Gândul așteaptă să se
+// închidă tot ce e pe ecran (discuția, imaginile somnului, lupta, ferestrele, mini-jocurile); înainte de el se uită
+// din nou la nevoie, pentru că între timp Vale poate a mâncat, a băut sau a dormit
+const nevoiInAsteptare = new Set();
+const ecranOcupat = () =>
+  dialog.activ() || secventa.activa() || lupta.activa() || zaruri.activ() || tafl.activ() || prologul.deschis() || carte.deschisa() ||
+  ecranInventar.deschis() || ecranMagazin.deschis() || seDescarcaFilmul || visDeAratat || !!ui.querySelector('.acoperitor, .mini-joc, .sfarsit-act');
+// A doua privire, după 100 ms: ce urmează după o discuție (o luptă, un eveniment) pornește primul
+function cuEcranulLiber(fa) {
+  const incearca = () => (ecranOcupat() ? setTimeout(incearca, 300) : setTimeout(() => (ecranOcupat() ? incearca() : fa()), 100));
+  setTimeout(incearca, 0);
+}
+function verificaNevoile() {
+  const a = cfg.nevoi.avertizari;
+  if (!a || parametri.get('scena')) return;
+  const tinut = (stare.avertizari ||= {});
+  for (const k of ['foame', 'sete', 'stamina']) {
+    const c = a[k];
+    if (!c) continue;
+    const v = stare.nevoi[k];
+    if (v >= c.prag + a.revenire) tinut[k] = tinut[`${k}0`] = false;
+    const treapta = v <= 0 ? `${k}0` : v < c.prag ? k : null;
+    if (!treapta || tinut[treapta] || nevoiInAsteptare.has(treapta)) continue;
+    // Stamina n-are gând la 0: atunci vine prăbușirea; foamea și setea au gândul lor de la 0
+    if (treapta !== 'stamina0' && treapta.endsWith('0') && !c.la0) continue;
+    nevoiInAsteptare.add(treapta);
+    cuEcranulLiber(() => {
+      nevoiInAsteptare.delete(treapta);
+      const acum = stare.nevoi[k];
+      if (treapta === k ? acum >= c.prag : acum > 0) return;
+      if (treapta === 'stamina0') return prabusire();
+      tinut[treapta] = tinut[k] = true;
+      // Prima dată în tot jocul, la coadă, un sfat: unde găsește mâncare, apă sau patul
+      const sfat = !tinut[`sfat_${k}`] && c.sfat;
+      tinut[`sfat_${k}`] = true;
+      salveaza();
+      gand([treapta === k ? c.text : c.la0, sfat].filter(Boolean).join(' '), treapta === k ? 'trist' : 'ranit');
+    });
+  }
+}
+// La stamina 0 (cerut de autor: „dacă nu doarme, cade din picioare”): Vale doarme câteva ore acolo unde a căzut, cu
+// nevoile scăzând ca în somn, și se trezește doar cu puțină stamina. La un refresh în timpul gândului, prăbușirea vine
+// din nou, pentru că stamina e tot 0
+function prabusire() {
+  const p = cfg.nevoi.prabusire;
+  if (!p) return;
+  dupaDialog = () => {
+    if (avanseaza(p.ore * 60, cfg.somn.nevoiInSomn)) return;
+    schimbaNevoie(stare, 'stamina', p.stamina);
+    salveaza();
+    afiseaza();
+    anunt(p.text);
+  };
+  gand(p.gand, 'ranit');
+}
+
 // Întrebarea „ești sigur?” în stilul jocului, pe panoul mic, nu fereastra browserului (decis de autor: aceea
 // scoate jocul din ecranul complet și nu se potrivește cu restul). Întoarce o promisiune: da / nu
 function intreaba(text, da = t('Da'), nu = t('Nu')) {
@@ -285,6 +343,7 @@ function actualizeazaHud() {
     // Datoria de blăni (pedeapsa orcilor) are rândul ei, ca să nu se piardă printre celelalte
     ...(d ? [div('datorie-hud', t('Orcii vor {n} {obiecte} până în ziua {zi}', { n: d.cate, obiecte: cfg.pedepse.tipuri.blanuri.numePlural, zi: d.panaLaZiua }))] : []),
   );
+  verificaNevoile();
 }
 
 // Azi nu mai e unde plăti taxa (decis de autor, P85): poarta e încă închisă (fierul lui Bram), iar colectorul a fost
@@ -459,8 +518,11 @@ function pedepsePosibile() {
   const poartaInchisa = stare.misiuni.bram_fier !== 'terminata' && stare.stari.poarta_deschisa !== 'da';
   const preaTarziu = tx.zi === z && context(stare).minuteZi >= inMinute(cfg.taxa.oraColectorPana || '23:00');
   const vineAcasa = tx.zi >= z && tx.zi - z <= cfg.pedepse.tipuri.blanuri.zile && !tx.platita && tx.colectorZi !== tx.zi && !preaTarziu;
+  // Fără nicio armă, lupii nu se pot bate (cu pumnii, Vale cade primul), deci pedeapsa cu blănurile ar fi adus sigur
+  // taxa dublă: nu se alege (ales de Claude, ca la poarta închisă)
+  const areArma = [stare.echipat?.arma_primara, ...stare.inventar.map((x) => x.id), ...stare.cufar.map((x) => x.id)].some((id) => id && inventar.def(id)?.slot === 'arma_primara');
   return Object.entries(cfg.pedepse.tipuri)
-    .filter(([id]) => (id !== 'obiect' || obiecteDePredat().length) && (id !== 'blanuri' || (!stare.datorieBlanuri && (!poartaInchisa || vineAcasa))))
+    .filter(([id]) => (id !== 'obiect' || obiecteDePredat().length) && (id !== 'blanuri' || (areArma && !stare.datorieBlanuri && (!poartaInchisa || vineAcasa))))
     .map(([id, t]) => ({ id, ...t }));
 }
 
@@ -541,6 +603,7 @@ function lesin() {
   stare.nevoi.viata = l.viataDupa;
   stare.nevoi.foame = Math.max(stare.nevoi.foame, l.foameDupa);
   stare.nevoi.sete = Math.max(stare.nevoi.sete, l.seteDupa);
+  stare.nevoi.stamina = Math.max(stare.nevoi.stamina, l.staminaDupa ?? 0);
   stare.bani -= Math.floor((stare.bani * (l.pierdereBaniProcent || 0)) / 100);
   stare.scena = l.scena;
   salveaza();
@@ -827,6 +890,9 @@ function alegeCuSanse(lista) {
 function vaneaza(v, cuCine = null) {
   // Noaptea nu se vânează (decis de autor): doar gândul lui Vale
   if (v.gandNoapte && context(stare).moment === 'noaptea') return gand(v.gandNoapte);
+  // Cine e prea obosit pentru muncă grea e prea obosit și pentru vânătoare (lupta îi mai ia din stamina); vânătoarea cu
+  // Kaia, pornită din discuție, merge oricum
+  if (!cuCine && stare.nevoi.stamina < cfg.nevoi.prag && cfg.nevoi.consecinte?.stamina) return gand(cfg.nevoi.consecinte.stamina.gandVanatoare);
   // „insotitor”: cineva care vânează și el în aceeași perioadă (Kaia, 10–14) te poate găsi și luptă cu tine.
   // Se verifică la ora la care pleci la vânătoare, înainte să treacă timpul
   const i = cuCine ? { personaj: cuCine } : v.insotitor;
@@ -901,8 +967,8 @@ function luptaVanatoare(id) {
 let dupaDialog = null;
 
 // Vale „gândește” (de exemplu la o ușă încuiată): dialog doar cu el, cu textul în italic
-function gand(text) {
-  dialog.porneste({ partener: null, start: 'g', noduri: { g: { vorbitor: 'vale', emotie: 'normal', gand: true, text } } });
+function gand(text, emotie = 'normal') {
+  dialog.porneste({ partener: null, start: 'g', noduri: { g: { vorbitor: 'vale', emotie, gand: true, text } } });
 }
 
 // Cine intră în cartea personajelor după dialogul de acum (cel apăsat, chiar dacă răspunde altcineva în locul lui)
