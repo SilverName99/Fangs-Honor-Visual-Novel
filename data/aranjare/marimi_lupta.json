@@ -17,16 +17,16 @@
   },
   "harti": {
     "lupta_taverna_parter": 115,
-    "lupta_padure_interior": 118,
-    "lupta_poarta": 118,
-    "lupta_fierar": 118,
-    "lupta_piata": 118,
-    "lupta_campuri": 118,
-    "lupta_taverna_pivnita": 118,
-    "lupta_poarta_arena": 118,
-    "lupta_cimitir": 118,
-    "lupta_tabara_vanatori": 118,
-    "lupta_poarta_zori": 118
+    "lupta_padure_interior": 115,
+    "lupta_poarta": 115,
+    "lupta_fierar": 115,
+    "lupta_piata": 115,
+    "lupta_campuri": 115,
+    "lupta_taverna_pivnita": 115,
+    "lupta_poarta_arena": 115,
+    "lupta_cimitir": 115,
+    "lupta_tabara_vanatori": 115,
+    "lupta_poarta_zori": 115
   },
   "personajeHarti": {
     "lupta_taverna_parter": {
