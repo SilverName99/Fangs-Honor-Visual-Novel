@@ -4745,3 +4745,34 @@ svg.zone {
 .acoperitor.ecran-meniu.peste-prolog {
   z-index: 40;
 }
+
+/* Barele celui de sub mouse, deasupra tuturor, cu numerele exacte (cerut de autor: la cei din spate, cei din față le
+   acopereau): viața (cu armura, gri) deasupra barei roșii, bara de acțiune deasupra celei galbene */
+.bare-luptator.bare-hover {
+  position: absolute;
+  right: auto;
+  margin: 0;
+  z-index: 40;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.85));
+}
+.bare-hover .numar-bara {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  white-space: nowrap;
+  font: 700 22px/1 Georgia, serif;
+  color: #fff;
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 2px #000;
+}
+/* Viața spre stânga, bara spre dreapta, ca numerele să nu se suprapună deasupra barelor înguste */
+.bare-hover .numar-bara.viata-nr {
+  right: 0;
+}
+.bare-hover .numar-bara.stamina-nr {
+  left: 0;
+  color: #ffe08a;
+}
+.bare-hover .armura-nr {
+  color: #c9c9c9;
+  font-size: 18px;
+}

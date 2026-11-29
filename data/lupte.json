@@ -726,6 +726,12 @@
         "efecte": {
           "eveniment": "kaia_lup_scapat"
         }
+      },
+      "putere": {
+        "viata": 1.4,
+        "armura": 1.4,
+        "atac": 1.9,
+        "viteza": 1
       }
     },
     "bataie_orc_campuri": {
@@ -863,6 +869,12 @@
       "infrangere": {
         "text": "Te trezești în noroi, dincolo de gardul Groapei. Orcii râd și își împart banii pariurilor.",
         "text_en": "You wake up in the mud, beyond the Pit’s fence. The orcs laugh and split their winnings."
+      },
+      "putere": {
+        "viata": 1.5,
+        "armura": 1.5,
+        "atac": 2.3,
+        "viteza": 1
       }
     },
     "groapa_mediu": {
@@ -905,6 +917,12 @@
       "infrangere": {
         "text": "Te trezești în noroi, dincolo de gardul Groapei. Orcii râd și își împart banii pariurilor.",
         "text_en": "You wake up in the mud, beyond the Pit’s fence. The orcs laugh and split their winnings."
+      },
+      "putere": {
+        "viata": 1.25,
+        "armura": 1.25,
+        "atac": 1.65,
+        "viteza": 1
       }
     },
     "groapa_greu": {
@@ -979,6 +997,12 @@
       "infrangere": {
         "text": "Te trezești în noroi, dincolo de gardul Groapei. Orcii râd și își împart banii pariurilor.",
         "text_en": "You wake up in the mud, beyond the Pit’s fence. The orcs laugh and split their winnings."
+      },
+      "putere": {
+        "viata": 1.3,
+        "armura": 1.3,
+        "atac": 2.35,
+        "viteza": 1
       }
     },
     "cimitir_sobolani": {
@@ -1103,6 +1127,12 @@
           },
           "eveniment": "finn_custi_dupa"
         }
+      },
+      "putere": {
+        "viata": 1.9,
+        "armura": 1.9,
+        "atac": 2.75,
+        "viteza": 1
       }
     },
     "lupta_finala": {
@@ -1323,6 +1353,12 @@
         "efecte": {
           "eveniment": "final_infrangere"
         }
+      },
+      "putere": {
+        "viata": 1,
+        "armura": 1,
+        "atac": 3.6,
+        "viteza": 1
       }
     }
   },
@@ -1331,5 +1367,6 @@
     "_nota": "Hărți de luptă fără un loc al lor în sat (id → nume): imaginea locations/lupta_<id>.png, cu locurile luptătorilor mutate în editor.",
     "tabara_vanatori": "Tabăra vânătorilor",
     "tabara_vanatori_en": "The Hunters’ Camp"
-  }
+  },
+  "_notaPutere": "putere la o luptă (ales de Claude, bucata „echilibrul luptelor”): înmulțește viața, armura, loviturile (min și max) și viteza barei la toți inamicii ei, ca aceiași orci să fie mai tari în Groapă și la poartă fără inamici noi. Cifrele vin din tools/simulator_lupta.mjs (node tools/simulator_lupta.mjs): lupta finală cu toți și cu tot ce se poate aduna ~85% câștigate, fără poțiuni ~60%, fără toiag și fluier ~40%, fără Roderick ~10% (~50% cu multe poțiuni), fără Elian ~2% (~30% cu multe poțiuni), doar Vale și Kaia 0%; Groapa: ușor ~93% singur cu o sabie, mediu ~65% singur în piele (cu aliați sigur), greu ~50–80% cu doi aliați, singur 0%; lupul negru ~95% cu o sabie; cuștile ~70% în piele. TODO echilibru."
 }

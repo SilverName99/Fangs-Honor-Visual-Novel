@@ -66,11 +66,11 @@
               },
               "nevoie": {
                 "stamina": {
-                  "min": 30
+                  "min": 31
                 }
               }
             },
-            "_nota": "Decis de autor: se predă doar dimineața, în bucătărie; obosit (sub 30 stamina), mama îl trimite la odihnă."
+            "_nota": "Decis de autor: se predă doar dimineața, în bucătărie; obosit (sub 30 stamina), mama îl trimite la odihnă. Minimul e 31, nu 30 (ales de Claude): reparația ia 30, iar la 0 Vale s-ar prăbuși imediat după."
           },
           "indiciu": {
             "text": "Despre acoperiș...",

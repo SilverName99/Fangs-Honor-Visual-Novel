@@ -22,7 +22,14 @@ const efecte = {
     joc.stare.bani = Math.max(0, joc.stare.bani + v);
     if (v > 0) joc.inregistreazaCastig?.({ tip: 'bani', n: v });
   },
-  nevoi: (v, joc) => Object.entries(v).forEach(([k, cu]) => schimbaNevoie(joc.stare, k, cu)),
+  // O misiune sau un eveniment nu-l lasă pe Vale fără nicio stamina (ales de Claude): la 0 s-ar prăbuși imediat după
+  // discuție (prabusire din joc.js), fără avertisment; prăbușirea rămâne doar pentru munca și oboseala alese de el
+  nevoi: (v, joc) =>
+    Object.entries(v).forEach(([k, cu]) => {
+      const inainte = joc.stare.nevoi[k];
+      schimbaNevoie(joc.stare, k, cu);
+      if (k === 'stamina' && cu < 0 && inainte > 0) joc.stare.nevoi.stamina = Math.max(1, joc.stare.nevoi.stamina);
+    }),
   reputatie: (v, joc) => (joc.stare.reputatie += v),
   // Încrederea stă între 0 și maxim (10), ca bara din cartea personajelor să nu iasă din scară
   // Și ce se pierde urcă pe ecran, cu roșu (Kaia află de capcanele vândute orcilor, decis de autor): doar cât s-a

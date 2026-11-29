@@ -694,6 +694,14 @@ export function imaginiCerute(date, scene) {
     for (const ab of p.lupta?.abilitati || []) {
       if (ab.poza) adauga(`combat/${p.id}_${ab.poza}.png`, `Luptă: ${p.nume} (${ab.nume})`, true);
       if (ab.imagine) adauga(ab.imagine, `Luptă: ${ab.nume} (efectul puterii lui ${p.nume})`);
+      // Și în variantele cu alte poze (Roderick cu steagul, în lupta finală): poza puterii, cu pozele variantei
+      for (const v of Object.values(p.lupta.variante || {})) {
+        if (!ab.poza || !v.poze || v.poze === p.id) continue;
+        const g = grup;
+        grup = v.grupGalerie || grup;
+        adauga(`combat/${v.poze}_${ab.poza}.png`, `Luptă: ${p.nume}, ${v.nume} (${ab.nume})`, true);
+        grup = g;
+      }
     }
   }
   // Toiagul celor 23 (lupta finală): poza lui Vale când îl ridică; până e încărcată, poza lui de atac

@@ -28453,7 +28453,11 @@
         ],
         "imagine": "events/finala_corn.png",
         "efecte": {
-          "panaLaOra": "06:00"
+          "panaLaOra": "06:00",
+          "nevoiMinim": {
+            "foame": 40,
+            "sete": 40
+          }
         },
         "sunet": "corn"
       },

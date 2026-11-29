@@ -150,10 +150,12 @@ function mesaj(text) {
   temporizatorMesaj = setTimeout(() => el.classList.remove('vizibil'), 2500);
 }
 
-function anunt(text) {
+// dupa = ce urmează la „Continuă” (după prăbușire și leșin, redesenarea locului: o ieșire forțată sau un eveniment
+// de pe loc pornesc abia atunci, la vedere, nu sub anunț)
+function anunt(text, dupa) {
   const fundal = div('acoperitor');
   const panou = div('panou-anunt');
-  panou.append(div('text-anunt', text), buton(t('Continuă'), 'buton-mic-meniu', () => fundal.remove()));
+  panou.append(div('text-anunt', text), buton(t('Continuă'), 'buton-mic-meniu', () => (fundal.remove(), dupa?.())));
   fundal.append(panou);
   ui.append(fundal);
 }
@@ -163,7 +165,8 @@ function anunt(text) {
 // vis și îi opreau clicurile
 let visDeAratat = false;
 function anuntLaLiber(text) {
-  const incearca = () => (dialog.activ() || secventa.activa() || lupta.activa() || seDescarcaFilmul || visDeAratat ? setTimeout(incearca, 300) : anunt(text));
+  // ... și după alt anunț (prăbușirea, leșinul), ca să nu stea unul peste altul
+  const incearca = () => (dialog.activ() || secventa.activa() || lupta.activa() || seDescarcaFilmul || visDeAratat || ui.querySelector('.acoperitor') ? setTimeout(incearca, 300) : anunt(text));
   setTimeout(incearca, 0);
 }
 
@@ -197,15 +200,21 @@ function verificaNevoile() {
     nevoiInAsteptare.add(treapta);
     cuEcranulLiber(() => {
       nevoiInAsteptare.delete(treapta);
+      // Treapta de acum, nu cea de la punerea în așteptare: între timp nevoia poate a coborât la 0 (o discuție cu
+      // ore) sau a urcat (a mâncat). Iar starea poate fi alta (Încarcă joc, Reia, Resetează): contează semnele ei
       const acum = stare.nevoi[k];
-      if (treapta === k ? acum >= c.prag : acum > 0) return;
-      if (treapta === 'stamina0') return prabusire();
-      tinut[treapta] = tinut[k] = true;
+      const semne = (stare.avertizari ||= {});
+      const real = acum <= 0 && (k === 'stamina' || c.la0) ? `${k}0` : acum < c.prag ? k : null;
+      if (!real || semne[real]) return;
+      // Celălalt gând, al treptei de acum, încă așteaptă: rămâne el, ca să nu vină două gânduri la rând
+      if (real !== treapta && nevoiInAsteptare.has(real)) return;
+      if (real === 'stamina0') return prabusire();
+      semne[real] = semne[k] = true;
       // Prima dată în tot jocul, la coadă, un sfat: unde găsește mâncare, apă sau patul
-      const sfat = !tinut[`sfat_${k}`] && c.sfat;
-      tinut[`sfat_${k}`] = true;
+      const sfat = !semne[`sfat_${k}`] && c.sfat;
+      semne[`sfat_${k}`] = true;
       salveaza();
-      gand([treapta === k ? c.text : c.la0, sfat].filter(Boolean).join(' '), treapta === k ? 'trist' : 'ranit');
+      gand([real === k ? c.text : c.la0, sfat].filter(Boolean).join(' '), real === k ? 'trist' : 'ranit');
     });
   }
 }
@@ -219,8 +228,8 @@ function prabusire() {
     if (avanseaza(p.ore * 60, cfg.somn.nevoiInSomn)) return;
     schimbaNevoie(stare, 'stamina', p.stamina);
     salveaza();
-    afiseaza();
-    anunt(p.text);
+    actualizeazaHud();
+    anunt(p.text, () => afiseaza());
   };
   gand(p.gand, 'ranit');
 }
@@ -520,7 +529,13 @@ function pedepsePosibile() {
   const vineAcasa = tx.zi >= z && tx.zi - z <= cfg.pedepse.tipuri.blanuri.zile && !tx.platita && tx.colectorZi !== tx.zi && !preaTarziu;
   // Fără nicio armă, lupii nu se pot bate (cu pumnii, Vale cade primul), deci pedeapsa cu blănurile ar fi adus sigur
   // taxa dublă: nu se alege (ales de Claude, ca la poarta închisă)
-  const areArma = [stare.echipat?.arma_primara, ...stare.inventar.map((x) => x.id), ...stare.cufar.map((x) => x.id)].some((id) => id && inventar.def(id)?.slot === 'arma_primara');
+  // Sabia tatălui stă încuiată în cufăr până la revoltă (doarLaRevolta), iar un arc fără nicio săgeată nu trage:
+  // cu ele nu se vânează
+  const sageti = inventar.numar(stare.inventar, 'sageti') + inventar.numar(stare.cufar, 'sageti');
+  const areArma = [stare.echipat?.arma_primara, ...stare.inventar.map((x) => x.id), ...stare.cufar.map((x) => x.id)].some((id) => {
+    const d = id && inventar.def(id);
+    return d?.slot === 'arma_primara' && !d.doarLaRevolta && (!d.atac?.sageata || sageti > 0);
+  });
   return Object.entries(cfg.pedepse.tipuri)
     .filter(([id]) => (id !== 'obiect' || obiecteDePredat().length) && (id !== 'blanuri' || (areArma && !stare.datorieBlanuri && (!poartaInchisa || vineAcasa))))
     .map(([id, t]) => ({ id, ...t }));
@@ -607,8 +622,8 @@ function lesin() {
   stare.bani -= Math.floor((stare.bani * (l.pierdereBaniProcent || 0)) / 100);
   stare.scena = l.scena;
   salveaza();
-  afiseaza();
-  anunt(l.text);
+  actualizeazaHud();
+  anunt(l.text, () => afiseaza());
 }
 
 // ---------- navigare și evenimente ----------

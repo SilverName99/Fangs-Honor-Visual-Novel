@@ -340,14 +340,14 @@
         "padure/campsite"
       ],
       "lupta": {
-        "viata": 75,
+        "viata": 120,
         "staminaMax": 95,
         "atac": {
-          "min": 9,
-          "max": 12,
+          "min": 10,
+          "max": 13,
           "tip": "apropiat"
         },
-        "armura": 15,
+        "armura": 22,
         "variante": {
           "steag": {
             "_nota": "Decis de autor: după misiunea „Steagul satului”, în lupta finală Roderick luptă cu steagul satului în mână (alte poze, combat/soldat_steag_*.png, aceeași pânză 2:3; fața din medalion rămâne a lui). Ales de Claude: cât stă el în picioare, ceilalți aliați lovesc cu +2 (TODO echilibru). Se vede din F2, lupta de test, bifa „Ca în lupta finală”.",
@@ -367,7 +367,24 @@
             "grupGalerie": "Lupta finală",
             "grupGalerie_en": "The Final Battle"
           }
-        }
+        },
+        "abilitati": [
+          {
+            "id": "strapungere",
+            "tip": "atacDublu",
+            "forma": "spate",
+            "nume": "Străpungerea",
+            "nume_en": "Piercing Thrust",
+            "scurt": "lovește doi inamici, unul în spatele celuilalt",
+            "scurt_en": "hits two enemies, one behind the other",
+            "faraTinte": "Nu sunt doi inamici unul în spatele celuilalt",
+            "faraTinte_en": "There aren’t two enemies one behind the other",
+            "factor": 1,
+            "poza": "special",
+            "_nota": "Cerut de autor: un atac special, pe lângă cel obișnuit, o dată la două ture (după el, tura următoare e fără), cu poza lui de luptă (combat/<id>_special.png; până se încarcă, „atac”) și iconița lui (ui/ui_icon_<id>.png). Cifrele (factor = cât din lovitura obișnuită ia fiecare țintă): TODO echilibru, din simulatorul de lupte (tools/simulator_lupta.mjs)."
+          }
+        ],
+        "_echilibru": "Ales de Claude (bucata „echilibrul luptelor”), cu tools/simulator_lupta.mjs: aliații sunt mai rezistenți decât la început, ca lupta finală să nu se rupă când lipsește unul dintre ei. TODO echilibru, dacă autorul vrea altfel."
       },
       "_despre": "Roderick Lightfinder, fratele lui Edwin (tatăl lui Vale), unchiul. Fost soldat; a luptat lângă Edwin în bătălia cu orcii și a supraviețuit pentru că Edwin i-a poruncit să fugă în sat („Ai grijă de Miriam și de băiat.”, decis de autor). Se poate recruta de la 8/10 încredere (cum anume: TODO).",
       "dialog": "soldat",
@@ -555,15 +572,32 @@
         "padure/campsite"
       ],
       "lupta": {
-        "viata": 110,
+        "viata": 170,
         "staminaMax": 75,
         "atac": {
-          "min": 6,
-          "max": 9,
+          "min": 8,
+          "max": 11,
           "tip": "apropiat",
           "sunet": "lupta_topor"
         },
-        "armura": 30
+        "armura": 40,
+        "abilitati": [
+          {
+            "id": "lovituraCiocan",
+            "tip": "atacDublu",
+            "forma": "vertical",
+            "nume": "Lovitura de ciocan",
+            "nume_en": "Hammer Sweep",
+            "scurt": "lovește doi inamici, unul deasupra celuilalt",
+            "scurt_en": "hits two enemies, one above the other",
+            "faraTinte": "Nu sunt doi inamici unul deasupra celuilalt",
+            "faraTinte_en": "There aren’t two enemies one above the other",
+            "factor": 1,
+            "poza": "special",
+            "_nota": "Cerut de autor: un atac special, pe lângă cel obișnuit, o dată la două ture (după el, tura următoare e fără), cu poza lui de luptă (combat/<id>_special.png; până se încarcă, „atac”) și iconița lui (ui/ui_icon_<id>.png). Cifrele (factor = cât din lovitura obișnuită ia fiecare țintă): TODO echilibru, din simulatorul de lupte (tools/simulator_lupta.mjs)."
+          }
+        ],
+        "_echilibru": "Ales de Claude (bucata „echilibrul luptelor”), cu tools/simulator_lupta.mjs: aliații sunt mai rezistenți decât la început, ca lupta finală să nu se rupă când lipsește unul dintre ei. TODO echilibru, dacă autorul vrea altfel."
       },
       "program": [
         {
@@ -996,7 +1030,7 @@
       ],
       "lupta": {
         "_nota": "TODO echilibru. locuri: 2 = ține toată linia. ricoseu: 3 = lovește până la 3 inamici. proiectil = imaginea armei aruncate, care zboară la ținte și se întoarce.",
-        "viata": 75,
+        "viata": 115,
         "staminaMax": 100,
         "atac": {
           "min": 6,
@@ -1006,7 +1040,7 @@
           "proiectil": "sprites/glaive_padure_campsite.png",
           "sunet": "glaive"
         },
-        "armura": 8,
+        "armura": 14,
         "locuri": 2,
         "variante": {
           "groapa": {
@@ -1016,11 +1050,12 @@
             "poze": "vanatoare_pejos",
             "portret": "vanatoare",
             "locuri": 1,
-            "viata": 60,
+            "viata": 90,
             "grupGalerie": "Groapa (arena)",
             "grupGalerie_en": "The Pit (arena)"
           }
-        }
+        },
+        "_echilibru": "Ales de Claude (bucata „echilibrul luptelor”), cu tools/simulator_lupta.mjs: aliații sunt mai rezistenți decât la început, ca lupta finală să nu se rupă când lipsește unul dintre ei. TODO echilibru, dacă autorul vrea altfel."
       },
       "dialog": "vanatoare",
       "program": [
@@ -1487,7 +1522,7 @@
       "gandDoarme_en": "He’s asleep. I don’t want to wake him now.",
       "lupta": {
         "_nota": "TODO echilibru. faraAtac: preotul nu atacă normal, doar cu puterile lui. scutLumina: aliatul ignoră următoarea lovitură; imaginea scutului se încarcă în galerie, la Luptă. poza: fiecare putere are poza ei de luptă (combat/mag_<poza>.png); până e încărcată, se folosește poza atac.",
-        "viata": 45,
+        "viata": 75,
         "staminaMax": 90,
         "faraAtac": true,
         "armura": 0,
@@ -1499,8 +1534,8 @@
             "scurt": "+{min}–{max} viață unui aliat",
             "scurt_en": "+{min}–{max} health to an ally",
             "tinta": "aliat",
-            "min": 12,
-            "max": 18,
+            "min": 15,
+            "max": 21,
             "cost": 30,
             "poza": "vindecare"
           },
@@ -1542,7 +1577,8 @@
             "motivBlocat": "Nu în fața lor, Vale. Aici sunt doar un preot începător.",
             "motivBlocat_en": "Not in front of them, Vale. Here, I am only a novice priest."
           }
-        }
+        },
+        "_echilibru": "Ales de Claude (bucata „echilibrul luptelor”), cu tools/simulator_lupta.mjs: aliații sunt mai rezistenți decât la început, ca lupta finală să nu se rupă când lipsește unul dintre ei. TODO echilibru, dacă autorul vrea altfel."
       },
       "dialog": "mag",
       "magazin": {

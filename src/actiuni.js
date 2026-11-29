@@ -10,7 +10,7 @@ import { creeazaMiniJocuri } from './miniJocuri.js';
 import { miniJocuriPornite } from './uiGrafica.js';
 // Textele panourilor și gândurile implicite sunt în limba jocului; cele din date (numele muncii, gândurile din
 // config.json) vin deja traduse
-import { t } from './limba.js';
+import { t, limbaJoc } from './limba.js';
 
 // Cât stă imaginea muncii pe ecran (ca ecranul de încărcare de la vânătoare); un clic o sare
 const SECUNDE_IMAGINE = 2.5;
@@ -118,14 +118,21 @@ export function creeazaActiuni(parinte, joc) {
       const plataOra = m.monedePeOra * (flamand ? c.foame.plataMunca : 1);
       const staminaOra = m.staminaPeOra * (insetat ? c.sete.staminaMunca : 1);
       // Cu mini-jocul și fără, câte o propoziție întreagă, ca traducerea să nu fie lipită din bucăți
-      const peOra = { bani: Math.round(plataOra * 10) / 10, stamina: Math.round(staminaOra * 10) / 10 };
+      // Cu virgulă în română (2,3 monede), cu punct în engleză
+      const nr = (x) => (Math.round(x * 10) / 10).toLocaleString(limbaJoc() === 'en' ? 'en-US' : 'ro-RO', { maximumFractionDigits: 1 });
+      const peOra = { bani: nr(plataOra), stamina: nr(staminaOra) };
       const textInfo = cuJoc
         ? t('{bani} monede și −{stamina} stamina pe oră. Cât de bine lucrezi: de la jumătate până la +50%.', peOra)
         : t('{bani} monede și −{stamina} stamina pe oră.', peOra);
       const info = div('text-anunt', [textInfo, flamand && c.foame.infoMunca, insetat && c.sete.infoMunca].filter(Boolean).join(' '));
       // O oră / mai multe ore: câte un text întreg pentru fiecare formă, ca în română
-      const eticheta = (h) =>
-        h === 1 ? t('Muncește {h} oră (+{bani} monede)', { h, bani: Math.round(h * plataOra) }) : t('Muncește {h} ore (+{bani} monede)', { h, bani: Math.round(h * plataOra) });
+      // Munca poate duce stamina până la 0 (cerut de autor: atunci Vale cade din picioare și doarme acolo), dar
+      // butonul o spune dinainte, ca prăbușirea să nu vină pe nepusă masă
+      const eticheta = (h) => {
+        const bani = Math.round(h * plataOra);
+        if (s.nevoi.stamina <= Math.ceil(h * staminaOra)) return t('Muncește {h} ore, până cazi din picioare (+{bani} monede)', { h, bani });
+        return h === 1 ? t('Muncește {h} oră (+{bani} monede)', { h, bani }) : t('Muncește {h} ore (+{bani} monede)', { h, bani });
+      };
       const ore = [1, 2, 4].map((h) =>
         cuBaraStamina(buton(eticheta(h), async () => {
           inchide();
@@ -134,7 +141,7 @@ export function creeazaActiuni(parinte, joc) {
           // La muncă, foamea și setea scad mai repede (factorMunca, ales de Claude)
           const munceste = (bani) => {
             if (joc.avanseaza(h * 60, cfg.nevoi.factorMunca ?? 1)) return false;
-            schimbaNevoie(s, 'stamina', -h * staminaOra);
+            schimbaNevoie(s, 'stamina', -Math.ceil(h * staminaOra));
             s.bani += bani;
             return true;
           };
@@ -150,7 +157,7 @@ export function creeazaActiuni(parinte, joc) {
           // Întâi imaginea cu Vale la muncă (cu sunetul muncii), apoi ce a câștigat
           const bani = Math.round(h * plataOra);
           cuImagine(m, () => munceste(bani) && joc.dupaActiune('', [{ tip: 'bani', n: bani }, ...bonusMunca(m, h)]), 'munca');
-        }, s.nevoi.stamina < h * staminaOra), () => -h * staminaOra),
+        }, s.nevoi.stamina < Math.ceil(h * staminaOra)), () => -Math.ceil(h * staminaOra)),
       );
       return [info, ...ore];
     });
@@ -277,7 +284,7 @@ export function creeazaActiuni(parinte, joc) {
       const are = inv.numar(s.inventar, id);
       if (are < n) return joc.gand(t('Îmi mai trebuie {lipsa} × {obiect}. Am {are} din {n}.', { lipsa: n - are, obiect: inv.def(id).nume, are, n }));
     }
-    if (a.stamina && s.nevoi.stamina < a.stamina) return joc.gand(t('Sunt prea obosit pentru asta. Trebuie să mă odihnesc întâi.'));
+    if (a.stamina && s.nevoi.stamina <= a.stamina) return joc.gand(t('Sunt prea obosit pentru asta. Trebuie să mă odihnesc întâi.'));
     // „maxPeZi” (gătitul de acasă: o dată pe zi, decis de autor)
     if (a.maxPeZi && folosiriAzi(a).n >= a.maxPeZi) return joc.gand(a.mesajMaxPeZi || t('Destul pentru azi. Mâine din nou.'));
     if (a.maxPeZi) folosiriAzi(a).n++;

@@ -105,8 +105,8 @@
         }
       },
       "sunet": "baut",
-      "descriere": "Un ceai amar și verde, care alungă oboseala. Reface stamina (+50).",
-      "descriere_en": "A bitter green tea that drives off weariness. Restores stamina (+50).",
+      "descriere": "Un ceai amar și verde, care alungă oboseala. Reface stamina (+30).",
+      "descriere_en": "A bitter green tea that drives off weariness. Restores stamina (+30).",
       "_nota": "CIORNĂ (Claude), cerută de autor: una dintre cele 3 poțiuni noi ale Bătrânei Morwen, din flori. Cifrele: TODO echilibru.",
       "_notaEchilibru": "Bucata „banii și nevoile” (ales de Claude): +30 stamina (înainte 50: din flori culese de două ori pe zi ieșea încă o zi de muncă)."
     },
@@ -579,14 +579,15 @@
       "nume_en": "Edwin’s Helm",
       "tip": "echipament",
       "slot": "cap",
-      "armura": 8,
+      "armura": 10,
       "pret": 0,
       "faraConfiscare": true,
       "descriere": "Coiful de oțel al tatei, cu apărătoare pentru nas și creasta albastră, decolorată. Mama l-a curățat și l-a uns, ca pe ceva de care nu te desparți.",
       "descriere_en": "Father’s steel helm, with a nose guard and a faded blue crest. Mother cleaned and oiled it, the way you care for something you will never part with.",
       "_nota": "Decis de autor: echipamentul tatălui lui Vale (Edwin), ascuns de Miriam; Vale îl primește la misiunea specială a Miriamei, „Echipamentul tatălui” (de la încredere 8/10). Cifrele: TODO echilibru (alese de Claude, puțin peste piesele de piele și sabia obișnuită).",
       "doarLaRevolta": true,
-      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”)."
+      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”).",
+      "_notaEchilibru": "Echilibrul luptelor (cerut de autor: echipamentul tatălui e cel mai bun la apărare și la atac): sabia 18–22 (peste sabia mare 16–20 și toporul 13–23, care cer două mâini), armura 10 + 18 + 10 = 38 (peste setul de fier cu scut, 32). Verificat în simulatorul de lupte."
     },
     "platosa_tata_crapata": {
       "nume": "Platoșa crăpată a lui Edwin",
@@ -602,28 +603,30 @@
       "nume_en": "Edwin’s Breastplate",
       "tip": "echipament",
       "slot": "armura",
-      "armura": 15,
+      "armura": 18,
       "pret": 0,
       "faraConfiscare": true,
       "descriere": "Platoșa tatei, peste o haină căptușită, albastră. Bram a închis crăpătura atât de bine, că nu se mai vede unde a fost lovită.",
       "descriere_en": "Father’s breastplate, over a padded blue coat. Bram closed the crack so well that you can no longer see where it was struck.",
       "_nota": "Decis de autor: echipamentul tatălui lui Vale (Edwin), ascuns de Miriam; Vale îl primește la misiunea specială a Miriamei, „Echipamentul tatălui” (de la încredere 8/10). Cifrele: TODO echilibru (alese de Claude, puțin peste piesele de piele și sabia obișnuită). Platoșa e întâi crăpată („platosa_tata_crapata”); asta e cea reparată de Bram.",
       "doarLaRevolta": true,
-      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”)."
+      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”).",
+      "_notaEchilibru": "Echilibrul luptelor (cerut de autor: echipamentul tatălui e cel mai bun la apărare și la atac): sabia 18–22 (peste sabia mare 16–20 și toporul 13–23, care cer două mâini), armura 10 + 18 + 10 = 38 (peste setul de fier cu scut, 32). Verificat în simulatorul de lupte."
     },
     "jambiere_tata": {
       "nume": "Jambierele lui Edwin",
       "nume_en": "Edwin’s Leggings",
       "tip": "echipament",
       "slot": "jambiere",
-      "armura": 8,
+      "armura": 10,
       "pret": 0,
       "faraConfiscare": true,
       "descriere": "Jambierele de oțel ale tatei, cu apărători pentru genunchi.",
       "descriere_en": "Father’s steel leggings, with knee guards.",
       "_nota": "Decis de autor: echipamentul tatălui lui Vale (Edwin), ascuns de Miriam; Vale îl primește la misiunea specială a Miriamei, „Echipamentul tatălui” (de la încredere 8/10). Cifrele: TODO echilibru (alese de Claude, puțin peste piesele de piele și sabia obișnuită).",
       "doarLaRevolta": true,
-      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”)."
+      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”).",
+      "_notaEchilibru": "Echilibrul luptelor (cerut de autor: echipamentul tatălui e cel mai bun la apărare și la atac): sabia 18–22 (peste sabia mare 16–20 și toporul 13–23, care cer două mâini), armura 10 + 18 + 10 = 38 (peste setul de fier cu scut, 32). Verificat în simulatorul de lupte."
     },
     "sabia_tata": {
       "nume": "Sabia lui Edwin",
@@ -632,8 +635,8 @@
       "slot": "arma_primara",
       "tipArma": "sabie",
       "atac": {
-        "min": 13,
-        "max": 16,
+        "min": 18,
+        "max": 22,
         "tip": "apropiat"
       },
       "pret": 0,
@@ -642,7 +645,8 @@
       "descriere_en": "Father’s sword. On the pommel, a small golden diamond, like the one on the village banner. Nicked in battle, but freshly polished.",
       "_nota": "Decis de autor: echipamentul tatălui lui Vale (Edwin), ascuns de Miriam; Vale îl primește la misiunea specială a Miriamei, „Echipamentul tatălui” (de la încredere 8/10). Cifrele: TODO echilibru (alese de Claude, puțin peste piesele de piele și sabia obișnuită).",
       "doarLaRevolta": true,
-      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”)."
+      "_notaRevolta": "Cerut de autor: tot echipamentul tatălui stă în cufărul din camera lui Vale până la lupta finală; nu se ia în rucsac și nu se echipează de acolo (Vale se gândește de ce), doar se îmbracă în zorii revoltei (efectul „imbracaTot”).",
+      "_notaEchilibru": "Echilibrul luptelor (cerut de autor: echipamentul tatălui e cel mai bun la apărare și la atac): sabia 18–22 (peste sabia mare 16–20 și toporul 13–23, care cer două mâini), armura 10 + 18 + 10 = 38 (peste setul de fier cu scut, 32). Verificat în simulatorul de lupte."
     },
     "capcane_orci": {
       "nume": "Capcanele orcilor",

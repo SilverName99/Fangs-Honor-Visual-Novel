@@ -224,6 +224,8 @@ export const ELEMENTE_UI = [
     ['vindecare', 'Puterea preotului: Vindecare'],
     ['goleste_bara', 'Puterea preotului: golește bara inamicului (clepsidra)'],
     ['scut_lumina', 'Puterea preotului: Scutul de lumină'],
+    ['lovitura_ciocan', 'Atacul special al lui Bram: Lovitura de ciocan (doi inamici, unul deasupra celuilalt)'],
+    ['strapungere', 'Atacul special al lui Roderick: Străpungerea (doi inamici, unul în spatele celuilalt)'],
   ].map(([id, nume]) => ({ id: `icon_${id}`, grup: 'Luptă: interfața', nume: `Iconiță: ${nume}`, marime: '256 × 256 px, fundal transparent', tip: 'fundal', selector: `.icon-hud.icon-${id}`, extra: `.icon-hud.icon-${id}{color:transparent;text-shadow:none;background-size:contain;background-position:center}` })),
   // Masa regelui din tavernă (cerut de autor): cu imaginile încărcate, lemnul, liniile și cercurile din cod nu se mai văd
   { id: 'tafl_tabla', grup: 'Masa regelui (tavernă)', nume: 'Masa regelui: tabla (11 × 11 pătrate, văzută drept de sus)', marime: '1024 × 1024 px', tip: 'fundal', selector: '.tabla-tafl',
