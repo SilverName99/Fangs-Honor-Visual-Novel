@@ -709,8 +709,8 @@ export function imaginiCerute(date, scene) {
   }
   // Un atac cu poza lui și cu arma aruncată (Finn, în lupta finală: cuțitul): poza și cuțitul care zboară
   for (const p of date.npcs.personaje)
-    for (const v of Object.values(p.lupta?.variante || {})) {
-      if (v.atac?.poza) adauga(`combat/${v.poze || p.id}_${v.atac.poza}.png`, `Luptă: ${p.nume}, ${v.nume || ''} (aruncă; aceeași pânză 2:3 ca celelalte poze)`, true);
+    for (const v of [p.lupta || {}, ...Object.values(p.lupta?.variante || {})]) {
+      if (v.atac?.poza) adauga(`combat/${v.poze || p.id}_${v.atac.poza}.png`, `Luptă: ${p.nume}${v.nume ? `, ${v.nume}` : ''} (aruncă; aceeași pânză 2:3 ca celelalte poze)`, true);
       if (v.atac?.proiectil) adauga(v.atac.proiectil, `Luptă: ${p.nume}, ${v.atac.numeProiectil || 'arma aruncată'} (512 × 512, fundal transparent; rotirea o face jocul)`);
     }
   // Toiagul celor 23 (lupta finală): poza lui Vale când îl ridică; până e încărcată, poza lui de atac

@@ -976,28 +976,17 @@
         "atac": {
           "min": 4,
           "max": 7,
-          "tip": "apropiat"
+          "tip": "distanta",
+          "poza": "arunca",
+          "proiectil": "combat/cutit_aruncat.png",
+          "numeProiectil": "cuțitul aruncat",
+          "numeProiectil_en": "the thrown knife",
+          "seIntoarce": false,
+          "sunet": "lupta_topor",
+          "iconita": "cutit_aruncat"
         },
         "armura": 0,
-        "variante": {
-          "finala": {
-            "_nota": "Cerut de autor: în lupta finală, după fluier, Finn coboară și intră în luptă, pe un loc liber din spate, și aruncă cuțite de la distanță (poza combat/hot_arunca.png, cuțitul combat/cutit_aruncat.png, iconița ui_icon_cutit_aruncat.png). Cifrele, alese de Claude (TODO echilibru).",
-            "nume": "cu cuțitele aruncate",
-            "nume_en": "with thrown knives",
-            "atac": {
-              "min": 4,
-              "max": 7,
-              "tip": "distanta",
-              "poza": "arunca",
-              "proiectil": "combat/cutit_aruncat.png",
-              "numeProiectil": "cuțitul aruncat",
-              "numeProiectil_en": "the thrown knife",
-              "seIntoarce": false,
-              "sunet": "lupta_topor",
-              "iconita": "cutit_aruncat"
-            }
-          }
-        }
+        "_notaAtac": "Cerut de autor: Finn aruncă mereu cuțite, de la distanță, în toate luptele (și din spate): poza combat/hot_arunca.png, cuțitul combat/cutit_aruncat.png, iconița ui_icon_cutit_aruncat.png. Cifrele, alese de Claude (TODO echilibru)."
       },
       "dialoguriPeLoc": {
         "padure/campsite": "foc_hot"
