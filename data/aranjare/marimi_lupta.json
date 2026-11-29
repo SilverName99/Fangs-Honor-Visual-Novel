@@ -1187,7 +1187,8 @@
       "lupta_taverna_pivnita": 140,
       "lupta_poarta_arena": 140,
       "lupta_cimitir": 140,
-      "lupta_tabara_vanatori": 140
+      "lupta_tabara_vanatori": 140,
+      "lupta_poarta_zori": 140
     },
     "combat/orc_zdrobitor_idle.png": {
       "lupta_taverna_parter": 130,
@@ -1199,7 +1200,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_zdrobitor_aparare.png": {
       "lupta_taverna_parter": 130,
@@ -1211,7 +1213,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_zdrobitor_lovit.png": {
       "lupta_taverna_parter": 130,
@@ -1223,7 +1226,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_zdrobitor_cazut.png": {
       "lupta_taverna_parter": 130,
@@ -1235,7 +1239,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_toba_atac.png": {
       "lupta_taverna_parter": 130,
@@ -1247,7 +1252,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_toba_aparare.png": {
       "lupta_taverna_parter": 130,
@@ -1259,7 +1265,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_toba_lovit.png": {
       "lupta_taverna_parter": 130,
@@ -1271,7 +1278,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_toba_cazut.png": {
       "lupta_taverna_parter": 130,
@@ -1283,7 +1291,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_toba_idle.png": {
       "lupta_taverna_parter": 130,
@@ -1295,7 +1304,8 @@
       "lupta_taverna_pivnita": 130,
       "lupta_poarta_arena": 130,
       "lupta_cimitir": 130,
-      "lupta_tabara_vanatori": 130
+      "lupta_tabara_vanatori": 130,
+      "lupta_poarta_zori": 130
     },
     "combat/orc_aruncator_idle.png": {
       "lupta_taverna_parter": 120,
@@ -1307,7 +1317,8 @@
       "lupta_taverna_pivnita": 120,
       "lupta_poarta_arena": 120,
       "lupta_cimitir": 120,
-      "lupta_tabara_vanatori": 120
+      "lupta_tabara_vanatori": 120,
+      "lupta_poarta_zori": 120
     },
     "combat/orc_aruncator_aparare.png": {
       "lupta_taverna_parter": 120,
@@ -1319,7 +1330,8 @@
       "lupta_taverna_pivnita": 120,
       "lupta_poarta_arena": 120,
       "lupta_cimitir": 120,
-      "lupta_tabara_vanatori": 120
+      "lupta_tabara_vanatori": 120,
+      "lupta_poarta_zori": 120
     },
     "combat/orc_aruncator_atac.png": {
       "lupta_taverna_parter": 120,
@@ -1331,7 +1343,8 @@
       "lupta_taverna_pivnita": 120,
       "lupta_poarta_arena": 120,
       "lupta_cimitir": 120,
-      "lupta_tabara_vanatori": 120
+      "lupta_tabara_vanatori": 120,
+      "lupta_poarta_zori": 120
     },
     "combat/orc_aruncator_lovit.png": {
       "lupta_taverna_parter": 120,
@@ -1343,7 +1356,8 @@
       "lupta_taverna_pivnita": 120,
       "lupta_poarta_arena": 120,
       "lupta_cimitir": 120,
-      "lupta_tabara_vanatori": 120
+      "lupta_tabara_vanatori": 120,
+      "lupta_poarta_zori": 120
     },
     "combat/orc_aruncator_cazut.png": {
       "lupta_taverna_parter": 120,
@@ -1355,7 +1369,8 @@
       "lupta_taverna_pivnita": 120,
       "lupta_poarta_arena": 120,
       "lupta_cimitir": 120,
-      "lupta_tabara_vanatori": 120
+      "lupta_tabara_vanatori": 120,
+      "lupta_poarta_zori": 120
     },
     "combat/hot_cazut.png": {
       "lupta_taverna_parter": 155,
@@ -1497,7 +1512,8 @@
       "lupta_taverna_pivnita": 100,
       "lupta_poarta_arena": 100,
       "lupta_cimitir": 100,
-      "lupta_tabara_vanatori": 100
+      "lupta_tabara_vanatori": 100,
+      "lupta_poarta_zori": 100
     },
     "combat/vanatoare_pejos_atac.png": {
       "lupta_taverna_parter": 105,
@@ -1509,7 +1525,8 @@
       "lupta_taverna_pivnita": 105,
       "lupta_poarta_arena": 105,
       "lupta_cimitir": 105,
-      "lupta_tabara_vanatori": 105
+      "lupta_tabara_vanatori": 105,
+      "lupta_poarta_zori": 105
     },
     "combat/vanatoare_pejos_aparare.png": {
       "lupta_taverna_parter": 105,
@@ -1521,7 +1538,8 @@
       "lupta_taverna_pivnita": 105,
       "lupta_poarta_arena": 105,
       "lupta_cimitir": 105,
-      "lupta_tabara_vanatori": 105
+      "lupta_tabara_vanatori": 105,
+      "lupta_poarta_zori": 105
     },
     "combat/vanatoare_pejos_lovit.png": {
       "lupta_taverna_parter": 105,
@@ -1533,7 +1551,8 @@
       "lupta_taverna_pivnita": 105,
       "lupta_poarta_arena": 105,
       "lupta_cimitir": 105,
-      "lupta_tabara_vanatori": 105
+      "lupta_tabara_vanatori": 105,
+      "lupta_poarta_zori": 105
     },
     "combat/vanatoare_pejos_cazut.png": {
       "lupta_taverna_parter": 105,
@@ -1545,7 +1564,8 @@
       "lupta_taverna_pivnita": 105,
       "lupta_poarta_arena": 105,
       "lupta_cimitir": 105,
-      "lupta_tabara_vanatori": 105
+      "lupta_tabara_vanatori": 105,
+      "lupta_poarta_zori": 105
     },
     "combat/soldat_steag_idle.png": {
       "lupta_taverna_parter": 165,
