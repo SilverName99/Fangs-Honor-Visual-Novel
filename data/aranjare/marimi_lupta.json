@@ -89,17 +89,17 @@
       "lupta_poarta_zori": 120
     },
     "combat/vanatoare_atac.png": {
-      "lupta_campuri": 105,
-      "lupta_fierar": 105,
-      "lupta_padure_interior": 105,
-      "lupta_piata": 105,
-      "lupta_poarta": 105,
+      "lupta_campuri": 120,
+      "lupta_fierar": 120,
+      "lupta_padure_interior": 120,
+      "lupta_piata": 120,
+      "lupta_poarta": 120,
       "lupta_taverna_parter": 120,
-      "lupta_taverna_pivnita": 105,
-      "lupta_poarta_arena": 105,
-      "lupta_cimitir": 105,
-      "lupta_tabara_vanatori": 105,
-      "lupta_poarta_zori": 105
+      "lupta_taverna_pivnita": 120,
+      "lupta_poarta_arena": 120,
+      "lupta_cimitir": 120,
+      "lupta_tabara_vanatori": 120,
+      "lupta_poarta_zori": 120
     },
     "combat/vanatoare_aparare.png": {
       "lupta_campuri": 85,
@@ -107,7 +107,7 @@
       "lupta_padure_interior": 85,
       "lupta_piata": 85,
       "lupta_poarta": 85,
-      "lupta_taverna_parter": 120,
+      "lupta_taverna_parter": 85,
       "lupta_taverna_pivnita": 85,
       "lupta_poarta_arena": 85,
       "lupta_cimitir": 85,
