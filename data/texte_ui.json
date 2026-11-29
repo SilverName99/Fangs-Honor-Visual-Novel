@@ -389,6 +389,9 @@
     "Muncește {h} ore, până cazi din picioare (+{bani} monede)": "Work {h} Hours, Until You Drop (+{bani} coins)",
     "Sari peste": "Skip",
     "Actul I": "Act I",
-    "Recuperarea satului": "Reclaiming the Village"
+    "Recuperarea satului": "Reclaiming the Village",
+    "{min}–{max} daune": "{min}–{max} damage",
+    "până la {n} ținte": "up to {n} targets",
+    "blochează {p}% din lovituri": "blocks {p}% of blows"
   }
 }

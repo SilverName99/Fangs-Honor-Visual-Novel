@@ -1060,7 +1060,7 @@ svg.zone {
 /* Iconița și simbolul stau în interiorul ramei (procentele din padding ar fi luate din lățimea ecranului, nu a slotului) */
 .slot > * {
   position: absolute;
-  inset: 22%;
+  inset: 27%;
   width: auto;
   height: auto;
 }
@@ -1796,6 +1796,11 @@ svg.zone {
 }
 .buton-lupta .iconita img {
   object-fit: contain;
+}
+/* Obiectele din luptă (poțiunile, pansamentele) puțin mai mici, pe mijlocul butonului (cerut de autor: poțiunea rotundă
+   ieșea din lemn) */
+.buton-lupta.obiect-lupta .iconita {
+  inset: 25%;
 }
 .numar-obiect {
   position: absolute;
@@ -4860,6 +4865,13 @@ svg.zone {
 /* Viața spre stânga, bara spre dreapta, ca numerele să nu se suprapună deasupra barelor înguste */
 .bare-hover .numar-bara.viata-nr {
   right: 0;
+  color: #ff6b5e;
+}
+/* O singură cifră (cerut de autor: stătea prea în dreapta): chiar deasupra barei de viață */
+.bare-hover .numar-bara.viata-nr.o-cifra {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
 }
 .bare-hover .numar-bara.stamina-nr {
   left: 0;

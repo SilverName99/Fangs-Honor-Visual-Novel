@@ -332,7 +332,8 @@ export function creeazaLupta(parinte, joc) {
     c.querySelector('.semn-steag')?.remove();
     Object.assign(c.style, { left: `${(r.left - s.left) / k}px`, top: `${(r.top - s.top) / k}px`, width: `${r.width / k}px`, height: `${r.height / k}px` });
     const [bv, bs] = c.querySelectorAll('.bara-v');
-    const nr = div('numar-bara viata-nr', String(Math.max(0, Math.round(f.viata))));
+    const viata = Math.max(0, Math.round(f.viata));
+    const nr = div(`numar-bara viata-nr${viata < 10 && !(f.armura > 0) ? ' o-cifra' : ''}`, String(viata));
     if (f.armura > 0) nr.append(Object.assign(document.createElement('span'), { className: 'armura-nr', textContent: ` +${f.armura}` }));
     bv.append(nr);
     bs.append(div('numar-bara stamina-nr', String(Math.round(Math.min(100, f.bara)))));
@@ -1195,6 +1196,20 @@ export function creeazaLupta(parinte, joc) {
     el.classList.toggle('gol', !sagetiVale());
   }
 
+  // Cât poate lovi acum, cu tot ce-l întărește (toba, steagul; furia și antrenamentul sunt deja în arma lui), ca
+  // jucătorul să știe dacă un inamic poate cădea dintr-o lovitură (cerut de autor: să nu țină minte armele)
+  function intervalDaune(f, factor = 1) {
+    const plus = bonusToba(f) + bonusSteag(f);
+    const min = Math.max(1, Math.round((f.atac.min + plus) * factor));
+    const max = Math.max(1, Math.round((f.atac.max + plus) * factor));
+    return t('{min}–{max} daune', { min, max });
+  }
+  function etichetaAtac(f) {
+    const parti = [intervalDaune(f)];
+    if ((f.atac.ricoseu || 1) > 1) parti.push(t('până la {n} ținte', { n: f.atac.ricoseu }));
+    return `${t('Atac')} (${parti.join(', ')})`;
+  }
+
   function meniu(f) {
     L.elMeniu.classList.remove('alege-loc');
     if (f.id === 'vale') arataSageti(f);
@@ -1227,7 +1242,7 @@ export function creeazaLupta(parinte, joc) {
             butonActiune(
               'atac',
               '⚔',
-              t('Atac'),
+              etichetaAtac(f),
               () => alegeTinta(tintePosibile(f, f.atac.tip), (x) => executa(f, { tip: 'atac', tinta: x })),
               !poateAtaca(f) || faraSageti,
               faraSageti ? t('N-ai săgeți') : poateAtaca(f) ? '' : t('Din spate nu poți ataca apropiat'),
@@ -1239,8 +1254,9 @@ export function creeazaLupta(parinte, joc) {
         if (a.tip === 'atacDublu') {
           const tinte = tinteSpecial(f, a);
           const motiv = !specialGata(f) ? t('Gata la tura următoare') : !poateAtaca(f) ? t('Din spate nu poți ataca apropiat') : !tinte.length ? a.faraTinte || t('Nu sunt doi inamici așezați așa') : '';
-          const scurt = a.scurt;
-          return butonActiune(caFisier(a.id), '✦', scurt ? `${a.nume} (${scurt})` : a.nume, () => alegeTinta(tinte, (x) => executa(f, { tip: 'abilitate', abilitate: a, tinta: x })), !!motiv, motiv);
+          // Cât lovește fiecare țintă, apoi ce face (date: „scurt”)
+          const scurt = [intervalDaune(f, a.factor ?? 1), a.scurt].filter(Boolean).join('; ');
+          return butonActiune(caFisier(a.id), '✦', `${a.nume} (${scurt})`, () => alegeTinta(tinte, (x) => executa(f, { tip: 'abilitate', abilitate: a, tinta: x })), !!motiv, motiv);
         }
         const blocata = f.abilitatiBlocate.includes(a.id);
         // Pe eticheta de la hover, numele și, în paranteză, pe scurt ce face (cerut de autor); {min}/{max} vin din date
@@ -1254,7 +1270,7 @@ export function creeazaLupta(parinte, joc) {
           blocata ? f.motivBlocat || t('Nu acum.') : '',
         );
       }),
-      butonActiune('aparare', '🛡', t('Apărare'), () => executa(f, { tip: 'aparare' })),
+      butonActiune('aparare', '🛡', `${t('Apărare')} (${t('blochează {p}% din lovituri', { p: Math.round((f.blocare ?? 0.5) * 100) })})`, () => executa(f, { tip: 'aparare' })),
       butonActiune('obiect', '🧪', t('Obiect'), () => {
         // Obiectele de luptă: câte un buton cu iconița obiectului și câte bucăți ai
         m.replaceChildren(
