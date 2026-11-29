@@ -1170,7 +1170,7 @@ Din F2 → Misiuni, „Pornește” nu ajunge aici (și nici la „Datoria la Ja
 
 ---
 
-## Revolta: recrutarea și lupta finală 📝
+## Revolta: recrutarea și lupta finală ✅
 
 **Făcut** (bucățile 1 și 2, decis de autor; replicile sunt ciorne de Claude, dialogul `revolta`, misiunea `kaia_revolta`):
 - **Oferta:** la locul de campare, după „Baza”, „Kaia... cum îi strângem pe ceilalți?”; Kaia: nu deodată și nu pe oricine; „Tu, eu și încă unul care ține o armă în mână”. Nu se refuză.
@@ -1218,5 +1218,5 @@ Decis de autor (planul; se face după ce fiecare dintre cei 6 are 10 puncte posi
 ## Dragonii
 
 - Doar indicii în Actul 1. Prima apariție: **hârtiile din camera de la tavernă** (misiunea lui Agnes), apoi căutarea solzilor cu Roderick, spre **portalul morții**. Lumea mare: `docs/lore.md`.
-- 📝 **Semne pe parcurs** (decis de autor): după anumite misiuni, data următoare când doarme, Vale visează ceva; uneori simte ceva ciudat. Nu prin tigrul Kaiei (Vale și Kaia se cunosc de mult).
-- 📝 **Finalul Actului 1** (decis de autor): după ce satul e eliberat, Vale împlinește 26 de ani. În noaptea aceea se aude un răget în depărtare sau apare un mag străin. Cliffhanger pentru jocul mare.
+- ✅ **Semne pe parcurs** (decis de autor): cele cinci vise, după anumite misiuni (detaliile la fiecare misiune și în CLAUDE.md). Nu prin tigrul Kaiei (Vale și Kaia se cunosc de mult).
+- ✅ **Finalul Actului 1** (decis de autor): după victorie, recapitularea, apoi patul, perna, filmulețul cu ochiul dragonului și „Sfârșitul Actului I” (detaliile la „Revolta”). Ideea veche, cu Vale la 26 de ani și un răget în depărtare sau un mag străin, ține de Actul 2 (decis de autor).

@@ -11820,7 +11820,7 @@
     ]
   },
   "negustor": {
-    "_nota": "CIORNĂ. Prețul eliberării (40 de monede) e TODO. Decis de autor: întâi vorbești cu Finn (îl crezi), abia apoi poți plăti.",
+    "_nota": "CIORNĂ. Prețul eliberării: 40 de monede (ales de Claude, TODO echilibru). Decis de autor: întâi vorbești cu Finn (îl crezi), abia apoi poți plăti.",
     "partener": "negustor",
     "start": [
       {
@@ -15050,7 +15050,7 @@
     }
   },
   "pivnita_coborare": {
-    "_nota": "CIORNĂ (Claude). Misiunea „Pivnița”: la intrarea în pivniță, peste imagini. Decis de autor: șobolanii vorbesc cu Vale despre o teroare care se apropie, de partea căreia stă clanul lor (sună a bazaconii, dar îi spun să se gândească bine de partea cui stă). Ce e teroarea: TODO. La a doua coborâre (după o înfrângere), doar câteva replici. Decis de autor: șobolanii vorbesc repede și nervos, repetă cuvintele („da-da”, „repede-repede”), leagă cuvintele cu cratimă („om-lucru”, „cei-mulți”) și șuieră („Ssss!”).",
+    "_nota": "CIORNĂ (Claude). Misiunea „Pivnița”: la intrarea în pivniță, peste imagini. Decis de autor: șobolanii vorbesc cu Vale despre o teroare care se apropie, de partea căreia stă clanul lor (sună a bazaconii, dar îi spun să se gândească bine de partea cui stă). Ce e teroarea (decis de autor): necromancerul Narco, moartea și morții vii (docs/lore.md). La a doua coborâre (după o înfrângere), doar câteva replici. Decis de autor: șobolanii vorbesc repede și nervos, repetă cuvintele („da-da”, „repede-repede”), leagă cuvintele cu cratimă („om-lucru”, „cei-mulți”) și șuieră („Ssss!”).",
     "grup": "Misiunea lui Agnes: pivnița",
     "grup_en": "Agnes’s Quest: The Cellar",
     "partener": null,
@@ -33517,7 +33517,7 @@
         "grupGalerie_en": "The Sixth Dream"
       },
       "p4": {
-        "_nota": "Decis de autor: după filmuleț, ecranul negru câteva secunde, apoi „Sfârșitul Actului I”, scris cu auriu, apoi meniul principal (efectul „sfarsitActului”). Vale rămâne acasă, a doua zi dimineață, în satul eliberat. TODO (de discutat): ce se schimbă în satul eliberat (orcii, taxa, poarta).",
+        "_nota": "Decis de autor: după filmuleț, ecranul negru câteva secunde, apoi „Sfârșitul Actului I”, scris cu auriu, apoi meniul principal (efectul „sfarsitActului”). Vale rămâne acasă, a doua zi dimineață, în satul eliberat. Decis de autor: după finalul Actului I jocul s-a terminat (în meniul principal nu mai apare „Continuă”), deci satul eliberat nu se mai joacă.",
         "efecte": {
           "stare": {
             "satul": "eliberat"

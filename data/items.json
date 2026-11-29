@@ -486,7 +486,7 @@
       "pret": 0,
       "descriere": "Niște hârtii vechi, găsite sub patul fostului chiriaș de la tavernă. Apasă pe ele ca să le citești.",
       "descriere_en": "Some old papers, found under the bed of the tavern’s former lodger. Click to read them.",
-      "_nota": "Misiunea lui Agnes „Camera de sus”. Ce scrie pe ele: TODO (decis de autor: de hotărât).",
+      "_nota": "Misiunea lui Agnes „Camera de sus”. Ce scrie pe ele: dialogul hartii_citite (un clic din inventar, decis de autor; ciornă de Claude).",
       "citeste": "hartii_citite"
     },
     "orz": {
