@@ -1975,13 +1975,16 @@ svg.zone {
   color: #d8ccb2;
 }
 
-/* TEMPORAR: butoanele de schimbat ora (config.ceasRapid), deasupra ceasului */
+/* Butoanele de schimbat ora (config.ceasRapid), deasupra ceasului; ascunse până le arăți din Opțiuni */
 .ceas-rapid {
   position: absolute;
   left: 24px;
   bottom: 122px;
-  display: flex;
+  display: none;
   gap: 6px;
+}
+.ceas-rapid-vizibil .ceas-rapid {
+  display: flex;
 }
 .buton.mic {
   font-size: 18px;

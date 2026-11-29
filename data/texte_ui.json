@@ -401,6 +401,9 @@
     "{nume} intră în luptă.": "{nume} joins the fight.",
     "Viața și stamina în luptă": "Health and stamina in combat",
     "Mereu": "Always",
-    "Doar la hover": "Only on hover"
+    "Doar la hover": "Only on hover",
+    "Butoanele de schimbat ora": "Time-skip buttons",
+    "Arată-le": "Show Them",
+    "Ascunde-le": "Hide Them"
   }
 }

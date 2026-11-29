@@ -462,6 +462,23 @@ export function seteazaBareLupta(mereu) {
   document.documentElement.classList.toggle('bare-la-hover', !mereu);
 }
 document.documentElement.classList.toggle('bare-la-hover', !bareLuptaMereu());
+// Butoanele de schimbat ora (decis de autor): rămân în joc, dar ascunse până le arăți din Opțiuni,
+// ca sora autorului să nu dea peste ele; tot o clasă pe document, ca să apară sau să plece pe loc
+const CHEIE_CEAS = 'fh_ceas_rapid';
+export function ceasRapidVizibil() {
+  try {
+    return localStorage.getItem(CHEIE_CEAS) === 'da';
+  } catch {
+    return false;
+  }
+}
+export function seteazaCeasRapid(da) {
+  try {
+    localStorage.setItem(CHEIE_CEAS, da ? 'da' : 'nu');
+  } catch {}
+  document.documentElement.classList.toggle('ceas-rapid-vizibil', da);
+}
+document.documentElement.classList.toggle('ceas-rapid-vizibil', ceasRapidVizibil());
 export function seteazaMarimeCursor(px) {
   try {
     localStorage.setItem(CHEIE_CURSOR, String(px));

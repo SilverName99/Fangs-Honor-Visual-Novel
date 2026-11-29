@@ -33,7 +33,7 @@ import { creeazaActiuni } from './actiuni.js';
 import { creeazaLupta } from './lupta.js';
 import { creeazaGroapa, aliatiGroapa } from './groapa.js';
 import { undeEste, intrareProgram, registreazaConditiiPersonaje } from './rutine.js';
-import { aplicaGraficaUi, aplicaMeniu, MARIME_CURSOR, marimeCursor, seteazaMarimeCursor, seteazaSemneMisiuni, semneMisiuniPornite, miniJocuriPornite, seteazaMiniJocuri, bareLuptaMereu, seteazaBareLupta } from './uiGrafica.js';
+import { aplicaGraficaUi, aplicaMeniu, MARIME_CURSOR, marimeCursor, seteazaMarimeCursor, seteazaSemneMisiuni, semneMisiuniPornite, miniJocuriPornite, seteazaMiniJocuri, bareLuptaMereu, seteazaBareLupta, ceasRapidVizibil, seteazaCeasRapid } from './uiGrafica.js';
 
 const parametri = new URLSearchParams(location.search);
 const CHEIE = salvare.cheieSalvare(parametri.has('test'));
@@ -105,7 +105,7 @@ function butonHud(id, simbol, eticheta, clic, cuText = false) {
   return b;
 }
 
-// TEMPORAR (pentru testare, se scoate la final, config.ceasRapid): butoane sub ceas ca să muți ora repede.
+// Butoanele de schimbat ora (config.ceasRapid; decis de autor: rămân, ascunse până le arăți din Meniu → Opțiuni).
 // Schimbă direct ceasul, fără să consume foame sau sete.
 if (cfg.ceasRapid) {
   const rapid = div('ceas-rapid');
@@ -1793,6 +1793,15 @@ function deschideMeniul({ doar } = {}) {
         }),
       );
     randBare.append(div('nume-optiune', t('Viața și stamina în luptă')), alegeriBare);
+    // Butoanele de schimbat ora (decis de autor): pornesc ascunse; doar dacă jocul le are (config.ceasRapid)
+    const randCeas = div('rand-optiune');
+    randCeas.append(
+      div('nume-optiune', t('Butoanele de schimbat ora')),
+      buton(ceasRapidVizibil() ? t('Ascunde-le') : t('Arată-le'), 'buton-mic-meniu', () => {
+        seteazaCeasRapid(!ceasRapidVizibil());
+        arataOptiunile();
+      }),
+    );
     // Limba (decis de autor): aceeași cu cea aleasă în cartea prologului; se schimbă pe loc, fără să pierzi nimic
     const randLimba = div('rand-optiune');
     const alegeriLimba = div('alegeri-optiune');
@@ -1804,7 +1813,7 @@ function deschideMeniul({ doar } = {}) {
         }),
       );
     randLimba.append(div('nume-optiune', 'Limba / Language'), alegeriLimba);
-    continut.append(randLimba, randViteza, ...randuriSunet, randMut, randCursor, randSemne, randMini, randBare, randEcran);
+    continut.append(randLimba, randViteza, ...randuriSunet, randMut, randCursor, randSemne, randMini, randBare, ...(cfg.ceasRapid ? [randCeas] : []), randEcran);
     panou.replaceChildren(div('titlu-meniu-nou', t('Opțiuni')), continut, butonInapoi());
   }
 
