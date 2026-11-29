@@ -44,7 +44,8 @@
       "lupta_taverna_pivnita": 125,
       "lupta_poarta_arena": 125,
       "lupta_cimitir": 125,
-      "lupta_tabara_vanatori": 125
+      "lupta_tabara_vanatori": 125,
+      "lupta_poarta_zori": 125
     },
     "combat/fierar_atac.png": {
       "lupta_campuri": 130,
@@ -164,7 +165,8 @@
       "lupta_taverna_pivnita": 120,
       "lupta_poarta_arena": 120,
       "lupta_cimitir": 120,
-      "lupta_tabara_vanatori": 120
+      "lupta_tabara_vanatori": 120,
+      "lupta_poarta_zori": 120
     },
     "combat/soldat_aparare.png": {
       "lupta_campuri": 120,
@@ -1328,7 +1330,8 @@
       "lupta_taverna_pivnita": 132,
       "lupta_poarta_arena": 132,
       "lupta_cimitir": 132,
-      "lupta_tabara_vanatori": 132
+      "lupta_tabara_vanatori": 132,
+      "lupta_poarta_zori": 132
     },
     "combat/vale_tata_idle.png": {
       "lupta_taverna_parter": 135,
@@ -1460,7 +1463,8 @@
       "lupta_taverna_pivnita": 165,
       "lupta_poarta_arena": 165,
       "lupta_cimitir": 165,
-      "lupta_tabara_vanatori": 165
+      "lupta_tabara_vanatori": 165,
+      "lupta_poarta_zori": 165
     },
     "combat/soldat_steag_atac.png": {
       "lupta_taverna_parter": 175,
@@ -1472,7 +1476,8 @@
       "lupta_taverna_pivnita": 175,
       "lupta_poarta_arena": 175,
       "lupta_cimitir": 175,
-      "lupta_tabara_vanatori": 175
+      "lupta_tabara_vanatori": 175,
+      "lupta_poarta_zori": 175
     },
     "combat/soldat_steag_aparare.png": {
       "lupta_taverna_parter": 165,
@@ -1484,7 +1489,8 @@
       "lupta_taverna_pivnita": 165,
       "lupta_poarta_arena": 165,
       "lupta_cimitir": 165,
-      "lupta_tabara_vanatori": 165
+      "lupta_tabara_vanatori": 165,
+      "lupta_poarta_zori": 165
     },
     "combat/soldat_steag_lovit.png": {
       "lupta_taverna_parter": 165,
@@ -1496,7 +1502,8 @@
       "lupta_taverna_pivnita": 165,
       "lupta_poarta_arena": 165,
       "lupta_cimitir": 165,
-      "lupta_tabara_vanatori": 165
+      "lupta_tabara_vanatori": 165,
+      "lupta_poarta_zori": 165
     },
     "combat/soldat_steag_cazut.png": {
       "lupta_taverna_parter": 165,
@@ -1508,7 +1515,8 @@
       "lupta_taverna_pivnita": 165,
       "lupta_poarta_arena": 165,
       "lupta_cimitir": 165,
-      "lupta_tabara_vanatori": 165
+      "lupta_tabara_vanatori": 165,
+      "lupta_poarta_zori": 165
     },
     "combat/soldat_special.png": {
       "lupta_taverna_parter": 250,
@@ -1544,7 +1552,8 @@
       "lupta_taverna_pivnita": 290,
       "lupta_poarta_arena": 290,
       "lupta_cimitir": 290,
-      "lupta_tabara_vanatori": 290
+      "lupta_tabara_vanatori": 290,
+      "lupta_poarta_zori": 290
     }
   }
 }
