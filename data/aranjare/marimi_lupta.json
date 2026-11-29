@@ -15,7 +15,19 @@
     "combat/scut_lumina.png": 200,
     "combat/topor_aruncat.png": 90
   },
-  "harti": {},
+  "harti": {
+    "lupta_taverna_parter": 110,
+    "lupta_padure_interior": 110,
+    "lupta_poarta": 110,
+    "lupta_piata": 110,
+    "lupta_fierar": 110,
+    "lupta_campuri": 110,
+    "lupta_poarta_zori": 110,
+    "lupta_tabara_vanatori": 110,
+    "lupta_cimitir": 110,
+    "lupta_poarta_arena": 110,
+    "lupta_taverna_pivnita": 110
+  },
   "personajeHarti": {
     "lupta_taverna_parter": {
       "vale": 98
