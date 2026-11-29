@@ -1647,17 +1647,17 @@
       "lupta_poarta_zori": 250
     },
     "combat/fierar_special.png": {
-      "lupta_taverna_parter": 135,
-      "lupta_padure_interior": 135,
-      "lupta_poarta": 135,
-      "lupta_piata": 135,
-      "lupta_fierar": 135,
-      "lupta_campuri": 135,
-      "lupta_taverna_pivnita": 135,
-      "lupta_poarta_arena": 135,
-      "lupta_cimitir": 135,
-      "lupta_tabara_vanatori": 135,
-      "lupta_poarta_zori": 135
+      "lupta_taverna_parter": 140,
+      "lupta_padure_interior": 140,
+      "lupta_poarta": 140,
+      "lupta_piata": 140,
+      "lupta_fierar": 140,
+      "lupta_campuri": 140,
+      "lupta_taverna_pivnita": 140,
+      "lupta_poarta_arena": 140,
+      "lupta_cimitir": 140,
+      "lupta_tabara_vanatori": 140,
+      "lupta_poarta_zori": 140
     },
     "combat/soldat_steag_special.png": {
       "lupta_taverna_parter": 290,
