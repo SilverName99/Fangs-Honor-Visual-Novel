@@ -6,5 +6,9 @@
   "dialoguri/miriam_dimineata/noduri/m5/text": {
     "baza": "Duminică trece colectorul pe la noi. Cincizeci de monede, Vale. Fermierul caută brațe la câmp până la prânz, iar morarul plătește mai bine, dacă ai spate pentru saci.",
     "en": "On Sunday the collector comes by our house. He always asks for fifty coins, Vale. \nThe farmer’s looking for hands in the fields until noon, but the miller pays better, if you’ve got the back for the heavy sacks."
+  },
+  "dialoguri/hangita/noduri/prezentare_final/text": {
+    "baza": "Cu lingușeli nu primești reducere. Dar zâmbetul ți-l primesc.",
+    "en": "Flattery won’t get you a discount. But I’ll take that smile any day."
   }
 }
