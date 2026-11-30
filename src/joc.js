@@ -377,9 +377,12 @@ function actualizeazaHud() {
 // Azi nu mai e unde plăti taxa (decis de autor, P85): poarta e încă închisă (fierul lui Bram), iar colectorul a fost
 // deja acasă (Vale n-a avut bani) sau a trecut ora până la care vine (23:00). Atunci „e azi!” și pulsul roșu cereau
 // ceva imposibil; cu poarta deschisă, taxa se mai poate plăti la poartă, deci rămân
+// Poarta e închisă până ia Vale înapoi fierul lui Bram (decis de autor)
+const poartaEInchisa = () => stare.misiuni.bram_fier !== 'terminata' && stare.stari.poarta_deschisa !== 'da';
+
 function taxaFaraPlata() {
   const tx = stare.taxa;
-  const poartaInchisa = stare.misiuni.bram_fier !== 'terminata' && stare.stari.poarta_deschisa !== 'da';
+  const poartaInchisa = poartaEInchisa();
   if (tx.platita || !poartaInchisa || tx.zi !== ziua(stare)) return false;
   return tx.colectorZi === tx.zi || context(stare).minuteZi >= inMinute(cfg.taxa.oraColectorPana || '23:00');
 }
@@ -543,7 +546,7 @@ function pedepsePosibile() {
   const tx = stare.taxa;
   // Cât poarta e închisă (fierul lui Bram nerecuperat), blănurile se predau doar acasă, la vizita din ziua taxei:
   // pedeapsa cu blănuri se dă doar dacă vizita aceea mai vine în termen (altfel taxa se dubla sigur)
-  const poartaInchisa = stare.misiuni.bram_fier !== 'terminata' && stare.stari.poarta_deschisa !== 'da';
+  const poartaInchisa = poartaEInchisa();
   const preaTarziu = tx.zi === z && context(stare).minuteZi >= inMinute(cfg.taxa.oraColectorPana || '23:00');
   const vineAcasa = tx.zi >= z && tx.zi - z <= cfg.pedepse.tipuri.blanuri.zile && !tx.platita && tx.colectorZi !== tx.zi && !preaTarziu;
   // Fără nicio armă, lupii nu se pot bate (cu pumnii, Vale cade primul), deci pedeapsa cu blănurile ar fi adus sigur
@@ -1283,7 +1286,15 @@ const joc = {
     salveaza();
     afiseaza();
     if (eveniment) return pornesteEvenimentDupa(eveniment);
+    // Cât poarta e încă închisă (fierul lui Bram, pierdut la zaruri), după replica orcului Vale ajunge înapoi pe
+    // hartă, ca atunci când îl oprește orcul la poartă (cerut de autor: nu rămâne la poartă)
+    if (poartaEInchisa()) dupaDialog = () => mergi('harta', { faraTimp: true });
     joc.replica('paznic_orc_1', aCastigat ? 'suparat' : 'rade', text);
+  },
+  // Masa de zaruri închisă fără o partidă („Nu acum”): cât poarta e închisă, tot înapoi pe hartă
+  dupaZaruriNejucate() {
+    if (poartaEInchisa()) return mergi('harta', { faraTimp: true });
+    joc.dupaActiune();
   },
   // După Masa regelui: trece ora partidei, apoi bătrânul spune ce crede despre ea
   dupaTafl(rezultat, minute, cheieReplica = rezultat) {
@@ -1388,6 +1399,7 @@ const iduriDialog = new Map(Object.entries(dialoguri).map(([id, d]) => [d, id]))
 const dialog = creeazaDialog(ui, {
   // Efectul scurt al unei replici („sunet” la nod: cornul de la poartă)
   laSunet: (id) => sunet.efect(id),
+  laAmbianta: (id) => sunet.ambiantaFortata(id, context(stare)),
   laCapatulRamurii: arataCastigurileAsteptate,
   // Orcii au rama roșie (ca inamicii din luptă), ceilalți pe cea aurie
   tabaraVorbitor: (id) => (/orc|sobolan/.test(id) ? 'inamic' : 'aliat'),

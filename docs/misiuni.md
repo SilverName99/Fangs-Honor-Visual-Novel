@@ -431,7 +431,7 @@ Nu sunt misiuni, dar le folosești peste tot (decis de autor):
   - un paznic îi face semn să plece, iar Vale se gândește că nu pleacă fără fier;
   - colectorul râde și dă **trei căi**:
     - **plătești 60 de monede**;
-    - **câștigi la zaruri** de la paznici (doar 14–18). Fierul e miza orcilor, iar Vale pune 20 de monede; fără ele, paznicul îl trimite înapoi pe hartă;
+    - **câștigi la zaruri** de la paznici (doar 14–18). Fierul e miza orcilor, iar Vale pune 20 de monede; fără ele, paznicul îl trimite înapoi pe hartă; dacă pierde (sau se ridică de la masă fără să joace), după replica paznicului ajunge tot pe hartă (cerut de autor);
     - **te bați cu colectorul**: el trișează (cu bâta, 400 viață), iar Vale are doar pumnii. Nu se poate câștiga, doar iei bătaie. Data următoare, colectorul își bate joc de Vale că s-a întors, apoi îi dă iar de ales.
 - **Când iei fierul înapoi** (oricare cale): o imagine cu fierul primit, iar colectorul îi spune lui Vale că-l mai așteaptă pe la poartă. De acum poarta e deschisă, ziua și noaptea.
 - **Pasul 2:** duci fierul la Bram: „V-am adus fierul înapoi, domnule Bram. ?”.

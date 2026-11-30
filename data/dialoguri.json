@@ -15614,6 +15614,7 @@
         "text": "Finn o ia pe drumul din spatele gardurilor, spre marginea satului. Îl știu de când eram copil. Dar de când au venit orcii, n-am mai avut ce căuta pe aici.",
         "text_en": "Finn takes the path behind the fences, toward the edge of the village. I’ve known this path since I was a child. But since the orcs came, I’ve had no reason to come out here.",
         "imagine": "events/finn_eliberat_2.png",
+        "ambianta": "@harta",
         "urmator": "f"
       },
       "f": {
@@ -20017,6 +20018,7 @@
         "text": "Finn ne așteaptă la capătul potecii din spatele gardurilor, cu o lumânare ascunsă în palmă. Când îl vede pe Elian, se oprește în loc.",
         "text_en": "Finn is waiting for us at the end of the path behind the fences, a candle hidden in his palm. When he sees Elian, he stops dead.",
         "imagine": "events/finn_vindecare_1.png",
+        "ambianta": "sat_noapte",
         "urmator": "a2"
       },
       "a2": {
@@ -23675,6 +23677,7 @@
         "text": "Soarele apune peste pădure. Luminița-nopții își deschide florile galbene, una câte una, în iarba de sub stejari, ca niște lumânări mici.",
         "text_en": "The sun is setting over the forest. The evening primrose opens its yellow flowers, one by one, in the grass beneath the oaks, like little candles.",
         "imagine": "events/lumina_padure_1.png",
+        "ambianta": "padure_noapte",
         "urmator": "l2"
       },
       "l2": {

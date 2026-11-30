@@ -139,6 +139,9 @@ const strat = fir('ambianta');
 const muzica = fir('muzica');
 let muzicaActiva = false; // cât merge muzica (lupta, meniul), ambianța tace
 let ultimaAmbianta = null;
+// Sunetul de fundal cerut de o discuție (cerut de autor: noaptea de pe imaginile unei misiuni, drumul spre Marginea
+// satului), în locul celui al locului, până se termină discuția
+let fortata = null;
 const canta = (a) => {
   ambianta.canta(a.cale, { ...a, volum: a.volum * volumFisier(a.cale) });
   strat.canta(a.strat, { volum: a.stratVolum * volumFisier(a.strat), infundat: a.stratInfundat });
@@ -180,7 +183,17 @@ export function creeazaSunet(date) {
   return {
     scena(idScena, ctx, lant) {
       ultimaAmbianta = ambiantaPentru(idScena, ctx, lant);
-      if (!muzicaActiva) canta(ultimaAmbianta);
+      if (!muzicaActiva) canta(fortata || ultimaAmbianta);
+    },
+    // „id”: un fișier din sunete/ambianta („sat_noapte”), sau „@<scenă>”: ambianța unei scene, cu variantele ei pentru
+    // ora de acum („@harta” = satul ziua, noaptea satului noaptea); null = înapoi la sunetul locului
+    ambiantaFortata(id, ctx) {
+      fortata = !id
+        ? null
+        : id.startsWith('@')
+          ? ambiantaPentru(id.slice(1), ctx, [id.slice(1)])
+          : { cale: caleSunet('ambianta', id), strat: null, volum: 1, infundat: false, stratVolum: 1, stratInfundat: false };
+      if (!muzicaActiva && (fortata || ultimaAmbianta)) canta(fortata || ultimaAmbianta);
     },
     efect(id) {
       const cale = caleSunet('efecte', id);
@@ -202,7 +215,7 @@ export function creeazaSunet(date) {
       muzicaActiva = !!id;
       if (!id) {
         muzica.canta(null);
-        if (ultimaAmbianta) canta(ultimaAmbianta);
+        if (fortata || ultimaAmbianta) canta(fortata || ultimaAmbianta);
         return;
       }
       ambianta.canta(null);

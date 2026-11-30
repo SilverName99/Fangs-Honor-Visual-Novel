@@ -10,7 +10,7 @@ const div = (clasa) => Object.assign(document.createElement('div'), { className:
 // Același ecran arată și evenimentele (un singur nod cu alegeri).
 // Meniul de discuție (decis de autor): un dialog cu „meniu: true” nu se închide la capătul unei ramuri; sub ultima
 // replică apar opțiunile personajului (Vorbește, misiunile cu semnul lor, La revedere), date de „optiuniMeniu”
-export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaConditii, laEfecte, laFinal, optiuniMeniu, laCapatulRamurii, laImagine, laNod, tabaraVorbitor, asteaptaFilmele, laSunet, completeazaText = (x) => x }) {
+export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaConditii, laEfecte, laFinal, optiuniMeniu, laCapatulRamurii, laImagine, laNod, tabaraVorbitor, asteaptaFilmele, laSunet, laAmbianta, completeazaText = (x) => x }) {
   // Textul unei replici: un text simplu sau o listă { conditii, text } (cu un text simplu la urmă), ca sfaturile din carte:
   // primul potrivit stării de acum („Drumul trezirii”: unchiul bea apă sau din ploscă, după cum a fost „Ultima sticlă”)
   // „completeazaText”: ce se socotește din starea jocului, ca ziua exactă a Linei („{zi:...}”, zileText.js)
@@ -368,6 +368,25 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
         activ.dupaImagine = () => (inainte?.(), laSunet?.(nod.sunet));
       } else laSunet?.(nod.sunet);
     }
+    // „ambianta” la replică (cerut de autor): de aici încolo, sunetul de fundal e altul decât al locului (noaptea de
+    // pe imaginile misiunii, drumul spre Marginea satului), până se termină discuția sau îl schimbă altă replică
+    // („false” = înapoi la al locului). Se schimbă odată cu imaginea replicii. După un refresh, se caută în replicile
+    // de dinainte, ca la cine stă în dreapta
+    let ambianta = nod.ambianta;
+    const noduri = activ.dialog.noduri;
+    const duceLa = (k, id) => [].concat(noduri[k].urmator).some((x) => (x?.nod ?? x) === id) || (noduri[k].alegeri || []).some((a) => a.spre === id);
+    for (let id = idNod, i = 0; ambianta === undefined && reluat && id && i < 80; i++) {
+      ambianta = noduri[id]?.ambianta;
+      id = Object.keys(noduri).find((k) => duceLa(k, id));
+    }
+    if (ambianta !== undefined && ambianta !== activ.ambianta) {
+      activ.ambianta = ambianta;
+      const schimba = () => laAmbianta?.(ambianta || null);
+      if (el.classList.contains('asteapta-imaginea')) {
+        const inainte = activ.dupaImagine;
+        activ.dupaImagine = () => (inainte?.(), schimba());
+      } else schimba();
+    }
     // Jocul ține minte unde a rămas discuția, ca la un refresh să continue de aici (nu să se piardă o misiune)
     laNod?.(activ.original, idNod, activ.imagine);
 
@@ -544,8 +563,9 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     fundal.replaceChildren();
     el.classList.remove('cu-imagine', 'asteapta-imaginea', 'vis', 'fara-caseta', 'ascuns-text');
     parinte.classList.remove('in-dialog');
-    const { dialog } = activ;
+    const { dialog, ambianta } = activ;
     activ = null;
+    if (ambianta) laAmbianta?.(null);
     laCapatulRamurii?.();
     laFinal(dialog);
   }
