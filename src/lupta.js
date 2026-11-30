@@ -44,6 +44,13 @@ const cuRezerva = (p) => (p === 'cazut' ? ['cazut', 'lovit'] : POZE_DE_BAZA.incl
 const abilitati = {
   vindecare: (sursa, tinta, a, L) => {
     const v = intre(a.min, a.max);
+    // Un aliat căzut se ridică, cu viața vindecării (cerut de autor: „ridica” la putere)
+    if (tinta.cazut) {
+      L.ridica(tinta, v);
+      L.numar(tinta, `+${v}`, 'vindecare');
+      L.jurnal(t('{sursa} îl ridică pe {tinta} (+{v}).', { sursa: sursa.nume, tinta: tinta.nume, v }));
+      return;
+    }
     tinta.viata = Math.min(tinta.viataMax, tinta.viata + v);
     L.numar(tinta, `+${v}`, 'vindecare');
     L.jurnal(t('{sursa} îl vindecă pe {tinta} (+{v}).', { sursa: sursa.nume, tinta: tinta.nume, v }));
@@ -682,6 +689,20 @@ export function creeazaLupta(parinte, joc) {
     poza(f, 'cazut');
     // Cel căzut nu mai strălucește roșu; iar toboșarul răpus nu mai bate, deci nici ceilalți nu mai lovesc mai tare
     marcheazaToba();
+  }
+
+  // Un aliat căzut, ridicat de vindecarea lui Elian (cerut de autor): stă iar în picioare, cu viața dată, și își
+  // așteaptă rândul de la zero; armura pierdută nu se întoarce
+  function ridica(f, viata) {
+    f.cazut = false;
+    f.viata = Math.min(f.viataMax, viata);
+    f.bara = 0;
+    f.apara = false;
+    f.el.classList.remove('cazut', 'poza-cazut');
+    poza(f, 'idle');
+    // Steagul lui Roderick, ridicat, îi întărește iar pe ceilalți
+    marcheazaToba();
+    actualizeazaBare();
   }
 
   // Cât lovește în plus un orc pentru care a bătut un toboșar care încă stă în picioare (decis de autor: toboșarul
@@ -1337,7 +1358,8 @@ export function creeazaLupta(parinte, joc) {
           caFisier(a.id),
           '✦',
           scurt ? `${a.nume} (${scurt})` : a.nume,
-          () => alegeTinta(a.tinta === 'aliat' ? vii('aliat') : vii('inamic'), (x) => executa(f, { tip: 'abilitate', abilitate: a, tinta: x })),
+          // „ridica” (vindecarea lui Elian, cerut de autor): ținta poate fi și un aliat căzut
+          () => alegeTinta(a.tinta === 'aliat' ? (a.ridica ? L.toti.filter((x) => x.tabara === 'aliat') : vii('aliat')) : vii('inamic'), (x) => executa(f, { tip: 'abilitate', abilitate: a, tinta: x })),
           blocata,
           blocata ? f.motivBlocat || t('Nu acum.') : '',
         );
@@ -1525,6 +1547,7 @@ export function creeazaLupta(parinte, joc) {
       jurnal,
       numar,
       puneScut,
+      ridica,
       // Obiectele de o singură folosire (toiagul) folosite în lupta asta; în lupta de test nu se țin minte în salvare
       folosite: new Set(),
     };
@@ -1540,7 +1563,8 @@ export function creeazaLupta(parinte, joc) {
     // Dintre cei atinși, o țintă valabilă are întâietate, ca un aliat suprapus să nu „fure” clicul pe un inamic
     const subMouse = (e) => {
       const ordine = [...L.toti].sort((a, b) => Number(b.el.style.zIndex) - Number(a.el.style.zIndex));
-      const atinsi = ordine.filter((f) => !f.cazut && atinge(f, e.clientX, e.clientY));
+      // Un căzut se poate apăsa doar când e ținta unei puteri (vindecarea care ridică)
+      const atinsi = ordine.filter((f) => (!f.cazut || f.el.classList.contains('tinta-valida')) && atinge(f, e.clientX, e.clientY));
       if (!atinsi.length) {
         const peBare = ordine.find((f) => {
           const r = f.el.querySelector('.bare-luptator').getBoundingClientRect();

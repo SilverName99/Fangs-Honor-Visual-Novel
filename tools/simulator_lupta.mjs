@@ -230,7 +230,9 @@ export function simuleaza(sc, samanta = 1) {
     else if (act.tip === 'muta') muta(sursa, act.linie, act.rand);
     else if (act.tip === 'abilitate') {
       const a = act.abilitate;
-      if (a.id === 'vindecare') act.tinta.viata = Math.min(act.tinta.viataMax, act.tinta.viata + intre(a.min, a.max));
+      // Vindecarea ridică și un aliat căzut, cu viața ei, de la bara goală (ca în joc)
+      if (a.id === 'vindecare' && act.tinta.cazut) Object.assign(act.tinta, { cazut: false, viata: Math.min(act.tinta.viataMax, intre(a.min, a.max)), bara: 0, apara: false });
+      else if (a.id === 'vindecare') act.tinta.viata = Math.min(act.tinta.viataMax, act.tinta.viata + intre(a.min, a.max));
       if (a.id === 'golesteBara') act.tinta.bara = 0;
       if (a.id === 'scutLumina') act.tinta.scut = true;
       sursa.bara = 0;
@@ -314,9 +316,12 @@ export function simuleaza(sc, samanta = 1) {
       if (sc.toiag && !L.folosite.has('toiag') && (val >= pol.toiagLaVal || echipa.reduce((s, x) => s + x.viata, 0) < echipa.reduce((s, x) => s + x.viataMax, 0) * 0.4)) return executa(f, { tip: 'toiag' });
       if (sc.fluier && !L.folosite.has('fluier') && val >= pol.fluierLaVal && inamici.length >= 4) return executa(f, { tip: 'fluier' });
     }
-    // Elian: vindecă pe cel mai slăbit, altfel scut pe cel din față, altfel golește bara celui mai periculos
+    // Elian: întâi ridică un aliat căzut (cel cu viața cea mai mare: Bram, apoi ceilalți), apoi vindecă pe cel mai
+    // slăbit, altfel scut pe cel din față, altfel golește bara celui mai periculos
     if (f.faraAtac) {
       const ab = (id) => f.abilitati.find((a) => a.id === id && !f.abilitatiBlocate.includes(id));
+      const cazut = L.toti.filter((x) => x.tabara === 'aliat' && x.cazut).sort((a, b) => b.viataMax - a.viataMax)[0];
+      if (cazut && ab('vindecare')?.ridica) return executa(f, { tip: 'abilitate', abilitate: ab('vindecare'), tinta: cazut });
       if (ab('vindecare') && slab.viata / slab.viataMax < pol.pragVindecare) return executa(f, { tip: 'abilitate', abilitate: ab('vindecare'), tinta: slab });
       const fata = echipa.filter((x) => x.rand === 'fata' && !x.scut).sort((a, b) => a.viata / a.viataMax - b.viata / b.viataMax)[0];
       if (ab('scutLumina') && fata) return executa(f, { tip: 'abilitate', abilitate: ab('scutLumina'), tinta: fata });

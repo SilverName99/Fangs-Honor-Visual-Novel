@@ -103,20 +103,20 @@
       "sunet": "mistret"
     },
     "orc_colector": {
-      "_nota": "TODO echilibru. Colectorul de taxe; mai greu decât paznicii, cu bâta. Pozele lui: combat/orc_colector_*.png.",
+      "_nota": "TODO echilibru. Colectorul de taxe, cu bâta; în lupta finală e căpetenia ultimului val, mai puternic decât un Zdrobitor (cerut de autor; cifrele, alese de Claude: între Zdrobitor și Campionul Groapei). Pozele lui: combat/orc_colector_*.png.",
       "nume": "Orcul colector",
       "nume_en": "The Tax Collector",
       "numeScurt": "Orc C.",
       "numeScurt_en": "Collector",
-      "viata": 45,
-      "staminaMax": 80,
+      "viata": 100,
+      "staminaMax": 70,
       "atac": {
-        "min": 5,
-        "max": 8,
+        "min": 12,
+        "max": 16,
         "tip": "apropiat",
         "sunet": "lupta_topor"
       },
-      "armura": 10
+      "armura": 25
     },
     "colector_bata": {
       "_nota": "Colectorul în bătaia pentru fierul lui Bram: trișează, cu bâta, iar Vale are doar pumnii; nu se poate câștiga (decis de autor). Pozele colectorului.",

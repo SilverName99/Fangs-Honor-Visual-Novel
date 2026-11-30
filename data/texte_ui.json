@@ -415,6 +415,7 @@
     "Șterge": "Delete",
     "Ștergi salvarea aceasta? Ajunge în Coșul de gunoi.": "Delete this save? It goes to the Recycle Bin.",
     "{zi} (ziua {n})": "{zi} (day {n})",
-    "Ce vânez?": "What do I hunt?"
+    "Ce vânez?": "What do I hunt?",
+    "{sursa} îl ridică pe {tinta} (+{v}).": "{sursa} raises {tinta} (+{v})."
   }
 }
