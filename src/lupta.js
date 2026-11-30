@@ -389,17 +389,18 @@ export function creeazaLupta(parinte, joc) {
   // Lupta se poate închide cât o animație încă rulează: atunci nu mai e nimic de desenat
   function actualizeazaBare() {
     if (!L) return;
-    // Umplerea are loc în 90% din ramă (5% sus și jos); o bară plină ajunge sus abia la 100,
-    // nu la 90 (înainte se oprea la 90 și părea plină înainte să vină rândul)
-    const inaltime = (p) => `${Math.max(0, Math.min(100, p)) * 0.9}%`;
+    // Umplerea stă doar în golul ramei (--bara-sus / --bara-jos, măsurate din imaginea ei); o bară plină ajunge sus
+    // abia la 100 (înainte se oprea la 90 și părea plină înainte să vină rândul)
+    const inaltime = (p) => `calc((100% - var(--bara-sus) - var(--bara-jos)) * ${(Math.max(0, Math.min(100, p)) / 100).toFixed(4)})`;
     for (const f of L.toti) {
       // Armura (decis de autor): griul acoperă vârful roșului; la lovituri se retrage în sus până dă de viață,
       // apoi scade viața în jos. Bara e doar viața, ca la armura pierdută bara să rămână plină cât viața e plină
       const pViata = (Math.max(0, f.viata) / f.viataMax) * 100;
       const pArmura = Math.min(pViata, (f.armura / f.viataMax) * 100);
       f.elViata.style.height = inaltime(pViata);
-      f.elArmuraBara.style.top = `calc(95% - ${inaltime(pViata)})`;
-      f.elArmuraBara.style.height = inaltime(pArmura);
+      f.elArmuraBara.style.top = `calc(100% - var(--bara-jos) - ${inaltime(pViata)})`;
+      // Câtă armură a mai rămas, oricât de puțină, se vede (cerut de autor: 3 puncte dintr-o viață mare nu se vedeau)
+      f.elArmuraBara.style.height = f.armura > 0 ? `max(2px, ${inaltime(pArmura)})` : '0px';
       f.elBara.style.height = inaltime(f.bara);
       // Cu armură și fără, câte o propoziție întreagă, ca traducerea să nu fie lipită din bucăți
       const viata = Math.max(0, Math.round(f.viata));

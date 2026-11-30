@@ -1543,8 +1543,8 @@
             "scurt": "+{min}–{max} viață unui aliat",
             "scurt_en": "+{min}–{max} health to an ally",
             "tinta": "aliat",
-            "min": 15,
-            "max": 21,
+            "min": 20,
+            "max": 25,
             "cost": 30,
             "poza": "vindecare"
           },

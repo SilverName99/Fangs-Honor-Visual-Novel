@@ -205,7 +205,7 @@ export const ELEMENTE_UI = [
     extra: (url, m, img) => `.medalion.${tabara} .rama-medalion{border:none;border-radius:0}.medalion.${tabara}{--fereastra-rama:${fereastraRama(img)}}`,
   })),
   { id: 'lupta_eticheta', grup: 'Luptă: interfața', nume: 'Eticheta de pânză (numele sub portret și numele butonului la hover), goală', marime: '300 × 70 px, fundal transparent', tip: 'fundal', selector: '.eticheta-medalion, .eticheta-lupta, .nume-luptator', extra: '.eticheta-medalion,.eticheta-lupta,.nume-luptator{border:none;background-color:transparent}' },
-  { id: 'lupta_bara_verticala', grup: 'Luptă: interfața', nume: 'Rama barei verticale de viață / stamina (interiorul transparent)', marime: '48 × 260 px, fundal transparent', tip: 'fundal', selector: '.bara-v .rama-v', extra: '.bara-v .rama-v{border:none;border-radius:0;box-shadow:none}' },
+  { id: 'lupta_bara_verticala', grup: 'Luptă: interfața', nume: 'Rama barei verticale de viață / stamina (interiorul transparent)', marime: '48 × 260 px, fundal transparent', tip: 'fundal', selector: '.bara-v .rama-v', extra: (url, m, img) => '.bara-v .rama-v{border:none;border-radius:0;box-shadow:none}' + deschidereBara(img) },
   { id: 'lupta_buton', grup: 'Luptă: interfața', nume: 'Butonul pătrat de lemn (acțiunile, viteza), gol', marime: '200 × 200 px, fundal transparent', tip: 'fundal', selector: '.buton-lupta, .buton.viteza-joc, .buton.intrebare-tafl',
     extra: '.buton-lupta,.buton-lupta:hover,.buton.viteza-joc,.buton.viteza-joc:hover,.buton.intrebare-tafl,.buton.intrebare-tafl:hover{border:none;border-image:none;border-radius:0;box-shadow:none}.buton.viteza-joc{width:96px;height:96px;padding:0}' },
   // Hover-ul are loc de strălucire în jur, deci întins pe buton ar face lemnul mai mic: iese în afara butonului
@@ -306,6 +306,38 @@ function fereastraRama(img) {
     return `inset(${pr(sus)} ${pr(dreapta)} ${pr(jos)} ${pr(stanga)} round ${(raza * 100).toFixed(1)}%)`;
   } catch {
     return 'inset(7% round 12%)';
+  }
+}
+
+// Golul din rama barei verticale de luptă, de la centru spre fiecare margine, până la primul pixel opac: umplerea
+// (viața, armura, bara de acțiune) stă doar acolo (cerut de autor: roșul și galbenul intrau sub capetele ramei, iar
+// armura mică, de sus, se ascundea cu totul sub capătul de sus). Cu mijlocul pictat (opac), rămân marginile din CSS
+function deschidereBara(img) {
+  try {
+    const n = img.naturalWidth;
+    const h = img.naturalHeight;
+    const c = Object.assign(document.createElement('canvas'), { width: n, height: h });
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const date = ctx.getImageData(0, 0, n, h).data;
+    const opac = (x, y) => date[(y * n + x) * 4 + 3] >= 128;
+    const cx = n >> 1;
+    const cy = h >> 1;
+    if (opac(cx, cy)) return '';
+    const mergi = (dx, dy) => {
+      let x = cx;
+      let y = cy;
+      while (x > 0 && y > 0 && x < n - 1 && y < h - 1 && !opac(x, y)) (x += dx), (y += dy);
+      return [x, y];
+    };
+    const p = (v) => `${(v * 100).toFixed(2)}%`;
+    const stanga = (mergi(-1, 0)[0] + 1) / n;
+    const dreapta = 1 - mergi(1, 0)[0] / n;
+    const sus = (mergi(0, -1)[1] + 1) / h;
+    const jos = 1 - mergi(0, 1)[1] / h;
+    return `.bara-v{--bara-sus:${p(sus)};--bara-jos:${p(jos)};--bara-stanga:${p(stanga)};--bara-dreapta:${p(dreapta)}}`;
+  } catch {
+    return '';
   }
 }
 
