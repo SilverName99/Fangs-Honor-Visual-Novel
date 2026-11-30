@@ -1163,7 +1163,9 @@ export function creeazaLupta(parinte, joc) {
     const tinte = tintePosibile(f, f.atac.tip);
     if (!tinte.length) return executa(f, { tip: 'aparare' });
     const ranit = f.viata < f.viataMax * (ci.pragRanit ?? 0.35);
-    if (Math.random() < (ranit ? ci.sansaAparareRanit ?? 0.35 : ci.sansaAparare ?? 0.1)) return executa(f, { tip: 'aparare' });
+    // Cu viața de tot pe sfârșit (cerut de autor: 4 sau mai puțin), apărarea nu-l mai salvează: doar lovește sau se mută
+    const peSfarsit = f.viata <= (ci.faraAparareLaViata ?? 4);
+    if (!peSfarsit && Math.random() < (ranit ? ci.sansaAparareRanit ?? 0.35 : ci.sansaAparare ?? 0.1)) return executa(f, { tip: 'aparare' });
     executa(f, { tip: 'atac', tinta: tinte[intre(0, tinte.length - 1)] });
   }
 
