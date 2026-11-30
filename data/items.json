@@ -244,7 +244,8 @@
         "max": 13,
         "tip": "apropiat"
       },
-      "pret": 30
+      "pret": 30,
+      "scaraIconita": 1.1
     },
     "sabie_mare": {
       "nume": "Sabie mare",

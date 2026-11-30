@@ -57,7 +57,7 @@ export function iconita(inv, id) {
     if (!img?.complete || !img.naturalWidth) return;
     const c = centrare(img);
     if (c) img.style.translate = `${(c.x * 100).toFixed(1)}% ${(c.y * 100).toFixed(1)}%`;
-    // „scaraIconita” la obiect: o iconiță desenată mai mare decât celelalte se micșorează doar ea (cerut de autor)
+    // „scaraIconita” la obiect: o iconiță desenată mai mare decât celelalte se micșorează doar ea (cerut de autor); una desenată mai mică, mărită (peste 1)
     const scara = inv.def(id).scaraIconita;
     if (scara) img.style.scale = String(scara);
   };
@@ -355,7 +355,7 @@ export function creeazaEcranInventar(parinte, joc) {
       if (o.tip === 'inv-titlu') {
         const text = o.id === 'titlu_echipament' ? (cuCufar ? t('Cufărul') : t('Echipament')) : t('Inventar');
         const titlu = div('titlu-ecran-inv', text);
-        // Textul e cât 80% din înălțimea pusă în editor, minus 10 px (cerut de autor)
+        // Textul e cât 80% din înălțimea pusă în editor, minus 10 px (cerut de autor); una desenată mai mică, mărită (peste 1)
         titlu.style.fontSize = `${pozitie(joc.date.aranjare.echipament, o, i).scara * INALTIME * 0.8 - 10}px`;
         return asaza(titlu, o, i, 1700);
       }
