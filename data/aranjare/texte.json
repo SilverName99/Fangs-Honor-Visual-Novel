@@ -65,12 +65,17 @@
     "en": "What do you want me to tell you, lad? That he died a hero? They all die the same way. In the mud, crying and afraid."
   },
   "dialoguri/hot/noduri/lina_o7/text": {
-    "baza": "Știam eu! Pe {zi:ziua_linei+3}, seara, după șase, te aștept în fața casei. Mama știe. Lina nu. Să nu-i spui nimic!",
-    "en": "I knew it! On {zi:ziua_linei+3}, in the evening, after six, I’ll be waiting for you outside our house. My mother knows about the surprise. Lina doesn’t. Don’t tell her anything!"
+    "baza": "Știam eu! În seara zilei ei, după șase, te aștept în fața casei. Mama știe. Lina nu. Să nu-i spui nimic!",
+    "en": "I knew it! On the evening of her birthday, after six, I’ll be waiting for you outside our house. My mother knows about the surprise. Lina doesn’t. Don’t tell her anything!"
   },
   "dialoguri/soldat/noduri/ho7/text": {
     "baza": "De dragon, zicea el. Noi râdeam de el. Dragonii sunt ai Ordinului Flăcării, Vale, ai călăreților de la Caldrath, din munții de la nord, nu ai unui sat de la marginea regatului. Douăzeci de ierni am stat de strajă și n-am văzut niciunul. Nimeni de pe aici n-a văzut.",
     "ro": "De dragon, zicea el. Noi râdeam de el. Dragonii sunt ai Ordinului Flăcării, Vale, ai călăreților de la Caldrath, din munții de la nord, nu ai unui sat de la marginea regatului. Douăzeci de ierni am stat de veghe și, o singură dată, mi se pare că am văzut ceva.",
     "en": "From a dragon, he said. We used to laugh at him. Dragons belong to the Order of the Flame, Vale, to the riders of Caldrath, in the mountains up north, not to some village at the edge of the kingdom. Twenty winters I stood watch and only one time I think I saw something. Nobody else around here has seen them."
+  },
+  "dialoguri/miriam_paine/noduri/p6/text": {
+    "baza": "Douăzeci și trei de pâini. Douăzeci și două pentru casele lor (unde n-a mai rămas nimeni, o dăm vecinilor)... și una pentru noi, pe masă, lângă locul tatei.",
+    "ro": "Douăzeci și trei de pâini. Douăzeci și două pentru casele lor și unde n-a mai rămas nimeni, o dăm vecinilor... și una pentru noi, pe masă, lângă locul tatei.",
+    "en": "Twenty-three loaves. Twenty-two for their houses and where no one is left, we give it to the neighbors... and one for us, on the table, beside your father’s place."
   }
 }
