@@ -10,5 +10,9 @@
   "dialoguri/hangita/noduri/prezentare_final/text": {
     "baza": "Cu lingușeli nu primești reducere. Dar zâmbetul ți-l primesc.",
     "en": "Flattery won’t get you a discount. But I’ll take that smile any day."
+  },
+  "dialoguri/fierar/noduri/prezentare_final/text": {
+    "baza": "Fierarii nu uită. Nici fierul, nici oamenii.",
+    "en": "A blacksmith never forgets. Not iron, nor the people."
   }
 }
