@@ -85,5 +85,9 @@
   "dialoguri/lumina_padure/noduri/l7b/text": {
     "baza": "Deci așa se termină. În pădure, singur, pentru trei flori.",
     "en": "So this is how it ends. In the forest, alone..."
+  },
+  "dialoguri/ierbareasa/noduri/ember_cerere4/text": {
+    "baza": "Fata cu tigrul... O știu. Trece pe la mine după sare și ață, și nu zice niciodată mai mult de trei vorbe. Ai ei păzesc pădurile de când lumea.",
+    "en": "The girl with the tiger... I know her. She comes by for salt and thread and never says more than three words. Her people have guarded the forests since I can remember."
   }
 }
