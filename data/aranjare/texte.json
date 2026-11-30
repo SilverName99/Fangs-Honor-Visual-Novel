@@ -22,5 +22,9 @@
   "dialoguri/finn_butuc/noduri/i/text": {
     "baza": "Ai fi vrut s-o vezi murind, ca să mă crezi?",
     "en": "Do you need to watch her die before you believe me?!"
+  },
+  "dialoguri/finn_eliberat/noduri/o/text/1": {
+    "baza": "Casa e goală. Niciun miros de pâine, niciun foc adevărat în vatră. Iar tusea femeii nu-mi place deloc.",
+    "en": "The house is empty. No smell of bread... just a small fire in the hearth. And I don’t like the woman’s cough one bit."
   }
 }
