@@ -404,6 +404,15 @@
     "Doar la hover": "Only on hover",
     "Butoanele de schimbat ora": "Time-skip buttons",
     "Arată-le": "Show Them",
-    "Ascunde-le": "Hide Them"
+    "Ascunde-le": "Hide Them",
+    "Ziua {n}": "Day {n}",
+    "Jocul a fost salvat: {nume}": "Game saved: {nume}",
+    "Salvarea n-a mers: {eroare}": "Saving failed: {eroare}",
+    "Deschide folderul": "Open the Folder",
+    "Nu e nicio salvare încă. Salvezi din Meniu → Salvează.": "There are no saves yet. You save from Menu → Save.",
+    "Salvare stricată": "Damaged save",
+    "Salvată pe {data}": "Saved on {data}",
+    "Șterge": "Delete",
+    "Ștergi salvarea aceasta? Ajunge în Coșul de gunoi.": "Delete this save? It goes to the Recycle Bin."
   }
 }

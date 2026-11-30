@@ -759,6 +759,9 @@ export function imaginiCerute(date, scene) {
   adauga(IMAGINI_PROLOG.muzica, 'Prologul: butonul muzicii, cât merge muzica (apeși ca s-o oprești; fundal transparent)', true);
   adauga(IMAGINI_PROLOG.faraMuzica, 'Prologul: butonul muzicii, cu muzica oprită (apeși ca s-o pornești; fundal transparent)', true);
   adauga(IMAGINI_PROLOG.panouMeniu, 'Meniul principal: fundalul panoului din stânga, cu butoanele (opțional; 900 × 1080, marginea din dreapta se stinge singură spre masă)', true);
+  // Iconița jocului (cerut de autor): a .exe-ului, a ferestrei și a filei din browser
+  grup = 'Iconița jocului';
+  adauga('ui/ui_icon_joc.png', 'Iconița jocului: a fișierului .exe, a ferestrei și a filei din browser (pătrată, 1024 × 1024, fundal transparent; se vede și la 16 px, deci o formă simplă)', true);
   grup = 'Obiecte';
   for (const [id, o] of Object.entries(date.items?.obiecte || {})) adauga(`items/${id}.png`, `Iconiță: ${o.nume}`);
   grup = 'Interfață';

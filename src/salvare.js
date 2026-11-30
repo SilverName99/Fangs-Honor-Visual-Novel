@@ -158,6 +158,18 @@ export function scrie(cheie, stare) {
   }
 }
 
+// În .exe (cerut de autor): salvările stau în folderul „Salvări” de lângă joc, iar jocul le scrie și le citește
+// singur (tools/exe/preload.cjs), fără ferestre de ales locul. În browser nu există, deci rămân fișierele
+export const dosarSalvari = () => globalThis.fangsExe?.salvari || null;
+export const salveazaInDosar = (stare, eticheta) => dosarSalvari().scrie(JSON.stringify(stare, null, 2), eticheta);
+export async function citesteDinDosar(nume) {
+  try {
+    return pregateste(JSON.parse(await dosarSalvari().citeste(nume)));
+  } catch (e) {
+    throw e instanceof SyntaxError ? new Error(t('Fișierul nu e o salvare validă.')) : e;
+  }
+}
+
 export function exporta(stare, nume) {
   const blob = new Blob([JSON.stringify(stare, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');

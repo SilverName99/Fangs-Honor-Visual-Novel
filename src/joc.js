@@ -8,7 +8,7 @@ import { preincarca, elementImagine, incarcaToate } from './imagini.js';
 import { VITEZE, viteza, seteazaViteza } from './viteza.js';
 import { elementLaPunct } from './lovire.js';
 import { stareNoua, context, avanseaza as avanseazaStare, costTimp, ziua, formatOra, schimbaNevoie } from './stare.js';
-import { inMinute } from './timp.js';
+import { inMinute, ziSaptamana } from './timp.js';
 import { aplicaEfecte } from './efecte.js';
 import { alegeEveniment, noteazaEveniment, caDialog, poateReveni } from './evenimente.js';
 import * as salvare from './salvare.js';
@@ -1478,6 +1478,16 @@ function deschideMeniulPrincipal() {
   };
   // După finalul Actului I jocul s-a încheiat (decis de autor): „Continuă” nu mai apare, rămân „Joc nou” și celelalte
   const terminat = () => stare.stari?.lupta_finala === 'castigata';
+  const incarcaDinMeniu = (noua) => {
+    stare = noua;
+    joc.uitaInainteDeMisiuni();
+    aseazaMutateV7();
+    salveaza();
+    aSalvare = true;
+    // Ca la „Continuă”: o salvare făcută chiar în carte o redeschide, iar ce n-a încăput în rucsac reapare
+    continua();
+    mesaj(t('Salvarea a fost încărcată.'));
+  };
   const butoane = () => [
     ...(aSalvare && !terminat() ? [{ text: t('Continuă'), clic: continua }] : []),
     {
@@ -1490,15 +1500,10 @@ function deschideMeniulPrincipal() {
     {
       text: t('Încarcă joc'),
       clic: async () => {
+        // În .exe, lista salvărilor din folderul „Salvări” (cerut de autor); în browser, un fișier ales
+        if (salvare.dosarSalvari()) return deschideMeniul({ doar: 'salvari', laIncarcare: incarcaDinMeniu });
         try {
-          stare = await salvare.importa();
-          joc.uitaInainteDeMisiuni();
-          aseazaMutateV7();
-          salveaza();
-          aSalvare = true;
-          // Ca la „Continuă”: o salvare făcută chiar în carte o redeschide, iar ce n-a încăput în rucsac reapare
-          continua();
-          mesaj(t('Salvarea a fost încărcată.'));
+          incarcaDinMeniu(await salvare.importa());
         } catch (e) {
           mesaj(e.message);
         }
@@ -1613,7 +1618,21 @@ function arataDeLuat() {
 // Meniul (decis de autor): o tablă de lemn atârnată, cu 6 butoane de pergament în grilă 2×3, fiecare cu iconița lui.
 // Galeria și Opțiunile se deschid în aceeași fereastră, cu „Înapoi” spre meniu.
 // „doar”: deschis din meniul principal, doar cu Galeria sau Opțiunile; „Înapoi” îl închide, iar muzica rămâne a mesei
-function deschideMeniul({ doar } = {}) {
+// Salvarea din .exe (cerut de autor): un fișier nou în folderul „Salvări”, cu data, ziua din joc și locul în nume
+async function salveazaInDosar() {
+  const acum = new Date();
+  const d = (n) => String(n).padStart(2, '0');
+  const data = `${acum.getFullYear()}-${d(acum.getMonth() + 1)}-${d(acum.getDate())} ${d(acum.getHours())}.${d(acum.getMinutes())}`;
+  const loc = lume.get(stare.scena)?.titlu;
+  try {
+    const nume = await salvare.salveazaInDosar(stare, `${data} - ${t('Ziua {n}', { n: ziua(stare) })}${loc ? ` - ${loc}` : ''}`);
+    mesaj(t('Jocul a fost salvat: {nume}', { nume: nume.replace(/\.json$/, '') }));
+  } catch (e) {
+    mesaj(t('Salvarea n-a mers: {eroare}', { eroare: e.message }));
+  }
+}
+
+function deschideMeniul({ doar, laIncarcare } = {}) {
   // Din meniul principal stă peste masa cu cartea (prologul e deasupra jocului)
   const fundal = div(`acoperitor ecran-meniu${doar ? ' peste-prolog' : ''}`);
   const panou = div('panou-meniu-nou');
@@ -1632,16 +1651,13 @@ function deschideMeniul({ doar } = {}) {
     const grila = div('grila-meniu');
     grila.append(
       optiune('continua', '🚪', t('Continuă'), inchide),
-      optiune('salveaza', '🪶', t('Salvează'), () => salvare.exporta(stare, `fangs-vn-salvare-ziua-${ziua(stare)}.json`)),
+      optiune('salveaza', '🪶', t('Salvează'), () =>
+        salvare.dosarSalvari() ? salveazaInDosar() : salvare.exporta(stare, `fangs-vn-salvare-ziua-${ziua(stare)}.json`),
+      ),
       optiune('incarca', '📜', t('Încarcă'), async () => {
+        if (salvare.dosarSalvari()) return arataSalvarile();
         try {
-          stare = await salvare.importa();
-          joc.uitaInainteDeMisiuni();
-          aseazaMutateV7();
-          salveaza();
-          inchide();
-          afiseaza();
-          mesaj(t('Salvarea a fost încărcată.'));
+          incarcaInJoc(await salvare.importa());
         } catch (e) {
           mesaj(e.message);
         }
@@ -1660,6 +1676,76 @@ function deschideMeniul({ doar } = {}) {
   };
   // Butoanele mici din Galerie și Opțiuni folosesc același pergament ca butoanele mari ale meniului
   const butonInapoi = () => buton(t('← Înapoi'), 'buton-mic-meniu inapoi-meniu', doar ? inchide : arataMeniul);
+  const incarcaInJoc = (noua) => {
+    stare = noua;
+    joc.uitaInainteDeMisiuni();
+    aseazaMutateV7();
+    salveaza();
+    inchide();
+    afiseaza();
+    mesaj(t('Salvarea a fost încărcată.'));
+  };
+
+  // Salvările din folderul „Salvări” (doar în .exe, cerut de autor): cea mai nouă sus, cu ziua, ora și locul din joc
+  // și data la care a fost făcută; „Încarcă” o pornește, „Șterge” o duce în Coșul de gunoi
+  async function arataSalvarile() {
+    const dosar = salvare.dosarSalvari();
+    const continut = div('continut-meniu salvari-meniu');
+    const jos = div('jos-salvari');
+    jos.append(buton(t('Deschide folderul'), 'buton-mic-meniu', () => dosar.deschideDosarul()), butonInapoi());
+    panou.replaceChildren(div('titlu-meniu-nou', t('Încarcă')), continut, jos);
+    let lista;
+    try {
+      lista = await dosar.lista();
+    } catch (e) {
+      continut.replaceChildren(div('gol-meniu', e.message));
+      return;
+    }
+    if (!lista.length) {
+      continut.replaceChildren(div('gol-meniu', t('Nu e nicio salvare încă. Salvezi din Meniu → Salvează.')));
+      return;
+    }
+    const formatData = new Intl.DateTimeFormat(limbaJoc() === 'en' ? 'en-GB' : 'ro-RO', { dateStyle: 'long', timeStyle: 'short' });
+    continut.replaceChildren(
+      ...lista.map((s) => {
+        const rand = div('rand-optiune rand-salvare');
+        const text = div('text-salvare');
+        const titlu = lume.get(s.scena)?.titlu;
+        const desc = s.stricata || typeof s.minute !== 'number'
+          ? t('Salvare stricată')
+          : `${t('Ziua {n}', { n: ziua(s) })}, ${numeZi(ziSaptamana(ziua(s)))}, ${formatOra(s)}${titlu ? ` · ${titlu}` : ''}`;
+        text.append(div('nume-optiune', desc), div('data-salvare', s.la ? t('Salvată pe {data}', { data: formatData.format(s.la) }) : s.nume));
+        const butoane = div('alegeri-optiune');
+        if (!s.stricata)
+          butoane.append(
+            buton(t('Încarcă'), 'buton-mic-meniu', async () => {
+              try {
+                const noua = await salvare.citesteDinDosar(s.nume);
+                if (laIncarcare) {
+                  inchide();
+                  laIncarcare(noua);
+                } else incarcaInJoc(noua);
+              } catch (e) {
+                mesaj(e.message);
+              }
+            }),
+          );
+        butoane.append(
+          buton(t('Șterge'), 'buton-mic-meniu', async () => {
+            if (!(await intreaba(t('Ștergi salvarea aceasta? Ajunge în Coșul de gunoi.'), t('Șterge'), t('Renunț')))) return;
+            try {
+              await dosar.sterge(s.nume);
+            } catch (e) {
+              mesaj(e.message);
+            }
+            arataSalvarile();
+          }),
+        );
+        rand.append(text, butoane);
+        return rand;
+      }),
+    );
+  }
 
   // Galeria: ilustrațiile evenimentelor pe care Vale le-a văzut deja, pe eveniment; un clic le arată mari
   function arataGaleria() {
@@ -1819,6 +1905,7 @@ function deschideMeniul({ doar } = {}) {
 
   if (doar === 'galerie') arataGaleria();
   else if (doar === 'optiuni') arataOptiunile();
+  else if (doar === 'salvari') arataSalvarile();
   else arataMeniul();
   fundal.append(panou);
   fundal.onclick = (e) => e.target === fundal && inchide();

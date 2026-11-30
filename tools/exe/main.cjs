@@ -4,7 +4,7 @@
 // Cu un protocol „standard” și „sigur”, jocul merge exact ca pe site, iar salvarea din localStorage rămâne
 // pe calculator, în %APPDATA%\Fangs&Honor - Recuperarea satului (după productName), de la o pornire la alta
 // (și după o versiune nouă a jocului).
-const { app, BrowserWindow, protocol, Menu } = require('electron');
+const { app, BrowserWindow, protocol, Menu, ipcMain, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { Readable } = require('node:stream');
@@ -72,6 +72,71 @@ function raspunde(cerere) {
   return new Response(Readable.toWeb(fs.createReadStream(absolut, { start, end: sfarsit })), { status: cod, headers: antete });
 }
 
+// Salvările (cerut de autor): în folderul „Salvări” de lângă joc, fără ferestre de ales locul; o salvare nouă
+// nu scrie peste alta, iar ștergerea le duce în Coșul de gunoi, nu le pierde. Dacă lângă joc nu se poate scrie
+// (jocul pus în Program Files, de exemplu), merg în Documente
+function dosarSalvari() {
+  const langaJoc = path.join(path.dirname(process.execPath), 'Salvări');
+  try {
+    fs.mkdirSync(langaJoc, { recursive: true });
+    fs.accessSync(langaJoc, fs.constants.W_OK);
+    return langaJoc;
+  } catch {
+    const rezerva = path.join(app.getPath('documents'), 'Fangs&Honor - Salvări');
+    fs.mkdirSync(rezerva, { recursive: true });
+    return rezerva;
+  }
+}
+// Doar un nume de fișier din folder (fără căi), ca jocul să nu poată atinge altceva de pe disc
+const numeBun = (nume) => typeof nume === 'string' && nume === path.basename(nume) && nume.endsWith('.json') && !nume.startsWith('.');
+const dinJoc = (e) => (e.senderFrame?.url || '').startsWith(`${SCHEMA}://${GAZDA}/`);
+
+function salvari() {
+  ipcMain.handle('salvari:scrie', (e, text, eticheta) => {
+    if (!dinJoc(e) || typeof text !== 'string') throw new Error('Cerere respinsă.');
+    const dosar = dosarSalvari();
+    const curat = String(eticheta || 'Salvare').replace(/[<>:"/\\|?*\u0000-\u001f]/g, '').trim().slice(0, 100) || 'Salvare';
+    let nume = `${curat}.json`;
+    for (let i = 2; fs.existsSync(path.join(dosar, nume)); i++) nume = `${curat} (${i}).json`;
+    const temporar = path.join(dosar, `.${nume}.tmp`);
+    fs.writeFileSync(temporar, text);
+    fs.renameSync(temporar, path.join(dosar, nume));
+    return nume;
+  });
+  ipcMain.handle('salvari:lista', (e) => {
+    if (!dinJoc(e)) throw new Error('Cerere respinsă.');
+    const dosar = dosarSalvari();
+    const lista = [];
+    for (const nume of fs.readdirSync(dosar)) {
+      if (!numeBun(nume)) continue;
+      const cale = path.join(dosar, nume);
+      try {
+        const st = fs.statSync(cale);
+        if (!st.isFile()) continue;
+        // Din salvare, doar ce arată lista: ziua, ora și locul (restul îl citește jocul când o alegi)
+        const s = JSON.parse(fs.readFileSync(cale, 'utf8'));
+        lista.push({ nume, la: st.mtimeMs, minute: s.minute, scena: s.scena, versiune: s.versiuneSalvare });
+      } catch {
+        lista.push({ nume, la: 0, stricata: true });
+      }
+    }
+    return lista.sort((a, b) => b.la - a.la);
+  });
+  ipcMain.handle('salvari:citeste', (e, nume) => {
+    if (!dinJoc(e) || !numeBun(nume)) throw new Error('Cerere respinsă.');
+    return fs.readFileSync(path.join(dosarSalvari(), nume), 'utf8');
+  });
+  ipcMain.handle('salvari:sterge', async (e, nume) => {
+    if (!dinJoc(e) || !numeBun(nume)) throw new Error('Cerere respinsă.');
+    await shell.trashItem(path.join(dosarSalvari(), nume));
+    return true;
+  });
+  ipcMain.handle('salvari:deschide', (e) => {
+    if (!dinJoc(e)) throw new Error('Cerere respinsă.');
+    return shell.openPath(dosarSalvari());
+  });
+}
+
 function deschide() {
   const fereastra = new BrowserWindow({
     width: 1600,
@@ -82,7 +147,10 @@ function deschide() {
     title: 'Fangs&Honor',
     show: false,
     autoHideMenuBar: true,
+    // Iconița jocului (din galerie, la împachetare); fără ea, cea a lui .exe
+    ...(fs.existsSync(path.join(__dirname, 'iconita.png')) ? { icon: path.join(__dirname, 'iconita.png') } : {}),
     webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
       // Muzica meniului pornește singură, fără să aștepte primul clic (pe site, browserul nu o lasă)
       autoplayPolicy: 'no-user-gesture-required',
       spellcheck: false,
@@ -114,6 +182,7 @@ app.whenReady().then(() => {
   // Fără meniul ferestrei: Ctrl+R (reîncărcare) și uneltele de programator nu au ce căuta într-un joc
   Menu.setApplicationMenu(null);
   protocol.handle(SCHEMA, raspunde);
+  salvari();
   deschide();
 });
 

@@ -3026,6 +3026,37 @@ svg.zone {
   font-size: 24px;
 }
 
+/* Salvările din .exe (cerut de autor): ca rândurile din Opțiuni, cu data mai mică sub ziua din joc */
+.salvari-meniu .rand-salvare {
+  padding: 14px 10px 14px 28px;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, transparent, rgba(226, 182, 90, 0.55) 12%, rgba(226, 182, 90, 0.55) 88%, transparent) 1;
+}
+.salvari-meniu .rand-salvare:last-child {
+  border-bottom: none;
+}
+.text-salvare {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.data-salvare {
+  font: italic 20px Georgia, serif;
+  opacity: 0.75;
+}
+.salvari-meniu .buton.buton-mic-meniu {
+  padding: 8px 24px;
+  font-size: 22px;
+}
+.jos-salvari {
+  display: flex;
+  gap: 24px;
+  align-self: center;
+  margin-bottom: 60px;
+}
+.jos-salvari .buton.inapoi-meniu {
+  margin-bottom: 0;
+}
 /* Cursorul desenat de joc (peste 32 px): vârful e colțul stânga-sus al imaginii, deasupra a tot, fără să prindă clicuri */
 .cursor-joc {
   position: fixed;

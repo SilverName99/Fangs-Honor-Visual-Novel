@@ -118,6 +118,71 @@ async function cuCoada(elemente, cateDeodata, fn) {
   );
 }
 
+// Iconița jocului (cerut de autor): PNG-ul din galerie, pătrat, devine un .ico cu mărimile pe care le cere Windows
+// (de la 16 la 256 px), micșorat cu cwebp și întors în PNG cu dwebp (amândouă din pachetul „webp”)
+const ICONITA = 'ui/ui_icon_joc.png';
+const MARIMI_ICO = [256, 128, 64, 48, 32, 24, 16];
+async function faIco(sursa, lucru) {
+  const imagini = [];
+  for (const m of MARIMI_ICO) {
+    const webp = path.join(lucru, `ico_${m}.webp`);
+    const png = path.join(lucru, `ico_${m}.png`);
+    await sigur('cwebp', ['-quiet', '-lossless', '-resize', String(m), String(m), sursa, '-o', webp]);
+    await sigur('dwebp', ['-quiet', webp, '-o', png]);
+    imagini.push([m, await fsp.readFile(png)]);
+  }
+  // Un .ico cu imagini PNG înăuntru: antetul, câte o intrare de 16 octeți pe mărime, apoi imaginile
+  const antet = Buffer.alloc(6 + 16 * imagini.length);
+  antet.writeUInt16LE(0, 0);
+  antet.writeUInt16LE(1, 2);
+  antet.writeUInt16LE(imagini.length, 4);
+  let pozitie = antet.length;
+  imagini.forEach(([m, b], i) => {
+    const o = 6 + 16 * i;
+    antet.writeUInt8(m >= 256 ? 0 : m, o);
+    antet.writeUInt8(m >= 256 ? 0 : m, o + 1);
+    antet.writeUInt16LE(1, o + 4);
+    antet.writeUInt16LE(32, o + 6);
+    antet.writeUInt32LE(b.length, o + 8);
+    antet.writeUInt32LE(pozitie, o + 12);
+    pozitie += b.length;
+  });
+  return { ico: Buffer.concat([antet, ...imagini.map((x) => x[1])]), png256: imagini[0][1] };
+}
+
+// În .exe, în locul celor ale lui Electron: iconița jocului și numele lui (în Task Manager și la „Proprietăți”).
+// Cu „resedit”, în JavaScript, fără unelte de Windows (la fel face și @electron/packager)
+async function pregatesteExe(exe, ico, versiune) {
+  const ResEdit = await import('resedit');
+  const executabil = ResEdit.NtExecutable.from(await fsp.readFile(exe), { ignoreCert: true });
+  const resurse = ResEdit.NtExecutableResource.from(executabil);
+  if (ico) {
+    const imagini = ResEdit.Data.IconFile.from(ico).icons.map((i) => i.data);
+    const grupuri = ResEdit.Resource.IconGroupEntry.fromEntries(resurse.entries);
+    for (const g of grupuri.length ? grupuri : [{ id: 1, lang: 1033 }]) ResEdit.Resource.IconGroupEntry.replaceIconsForResource(resurse.entries, g.id, g.lang, imagini);
+  }
+  const info = ResEdit.Resource.VersionInfo.fromEntries(resurse.entries)[0];
+  if (info) {
+    const [a = 0, b = 0, c = 0] = versiune.split('.').map(Number);
+    for (const limba of info.getAllLanguagesForStringValues())
+      info.setStringValues(limba, {
+        ProductName: NUME,
+        FileDescription: `${NUME}: Recuperarea satului`,
+        CompanyName: NUME,
+        InternalName: NUME,
+        OriginalFilename: `${NUME}.exe`,
+        ProductVersion: versiune,
+        FileVersion: versiune,
+        LegalCopyright: '',
+      });
+    info.setProductVersion(a, b, c, 0);
+    info.setFileVersion(a, b, c, 0);
+    info.outputToResourceEntries(resurse.entries);
+  }
+  resurse.outputResource(executabil);
+  await fsp.writeFile(exe, Buffer.from(executabil.generate()));
+}
+
 export async function faExe({ assets, iesire }) {
   cuNice = await exista('nice');
   const lucru = path.join(iesire, 'lucru');
@@ -142,7 +207,20 @@ export async function faExe({ assets, iesire }) {
   // Editorul nu are ce căuta în .exe (n-are server cu care să vorbească)
   await fsp.rm(path.join(joc, 'editor.html'), { force: true });
   await fsp.copyFile(path.join(APP, 'tools/exe/main.cjs'), path.join(aplicatie, 'main.cjs'));
+  await fsp.copyFile(path.join(APP, 'tools/exe/preload.cjs'), path.join(aplicatie, 'preload.cjs'));
   const versiune = JSON.parse(await fsp.readFile(path.join(APP, 'package.json'), 'utf8')).version || '0.1.0';
+  // Iconița, dacă e în galerie și se poate micșora; fără ea, .exe-ul rămâne cu cea a lui Electron
+  let ico = null;
+  const sursaIco = path.join(assets, ICONITA);
+  if (fs.existsSync(sursaIco)) {
+    if ((await exista('cwebp')) && (await exista('dwebp'))) {
+      pas('Se pune iconița jocului...', 19);
+      const facut = await faIco(sursaIco, lucru);
+      ico = facut.ico;
+      await fsp.writeFile(path.join(aplicatie, 'iconita.png'), facut.png256);
+    } else console.error(`Iconița nu s-a pus: lipsește pachetul „webp” (cwebp, dwebp).`);
+  }
+  await pregatesteExe(path.join(folder, `${NUME}.exe`), ico, versiune);
   await fsp.writeFile(
     path.join(aplicatie, 'package.json'),
     JSON.stringify({ name: 'fangs-honor-recuperarea-satului', productName: FOLDER, version: versiune, main: 'main.cjs', private: true }, null, 2) + '\n',
@@ -199,6 +277,7 @@ export async function faExe({ assets, iesire }) {
     electron: ELECTRON,
     versiune,
     fisiere: lista.length,
+    iconita: !!ico,
     webp: cuWebp,
     convertite,
   };
