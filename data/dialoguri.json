@@ -33072,8 +33072,6 @@
       },
       "s01": {
         "imagine": "events/victorie_poarta.png",
-        "titlu": "Ce ne-a adus până aici",
-        "titlu_en": "What Brought Us Here",
         "durata": 3855,
         "trecere": 800,
         "sari": "p1",
@@ -33085,8 +33083,6 @@
       },
       "s01a": {
         "imagine": "events/victorie_poarta_armura.png",
-        "titlu": "Ce ne-a adus până aici",
-        "titlu_en": "What Brought Us Here",
         "durata": 3855,
         "trecere": 800,
         "sari": "p1",
@@ -33177,6 +33173,8 @@
       },
       "s11": {
         "imagine": "events/micul_dejun.png",
+        "titlu": "Ce ne-a adus până aici",
+        "titlu_en": "What Brought Us Here",
         "durata": 3855,
         "trecere": 800,
         "sari": "p1",
