@@ -30,5 +30,9 @@
   "dialoguri/finn_eliberat/noduri/p/text": {
     "baza": "Vale... dacă ai vreodată nevoie de cineva care să intre unde nu-l cheamă nimeni, mă găsești aici. La Marginea satului.",
     "en": "Vale... if you ever need someone to get in where nobody’s invited, you’ll find me here. At the Edge."
+  },
+  "events/evenimente/#fier_recuperat/text": {
+    "baza": "Ia-ți fierul, omule, și du-l la fierarul tău. Și să nu te pierzi... Te mai așteptăm pe la poartă: taxa, zarurile, ce mai ai tu de dat.",
+    "en": "Take your iron, human, and carry it to your blacksmith. And don’t get shy... We’ll be expecting you at the gate: the tax, the dice, whatever else you’ve got to give."
   }
 }
