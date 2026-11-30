@@ -39,5 +39,9 @@
     "baza": "Eu n-am pe nimeni acasă, băiete. Tu ai o mamă care te așteaptă. Să nu uiți asta data viitoare.",
     "ro": "Băiete, îți mulțumesc pentru ajutor... poate este în sfârșit timpul pentru o schimbare.",
     "en": "Lad, thanks for the help... maybe it’s finally time for a change.\n"
+  },
+  "dialoguri/kaia_dupa_victorie/noduri/a/text": {
+    "baza": "Tot știi să te bați, Vale. Mâna nu ți-a uitat lupta.",
+    "en": "You still know how to fight, Vale. Your hand has not forgotten."
   }
 }
