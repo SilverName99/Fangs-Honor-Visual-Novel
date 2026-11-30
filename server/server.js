@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const APP = path.resolve(process.env.APP_DIR || fileURLToPath(new URL('..', import.meta.url)));
@@ -187,6 +188,24 @@ function programeazaSincronizare() {
   }, 3000);
 }
 
+// Pachetele (node_modules) se potrivesc cu package-lock.json? Amprenta lock-ului cu care s-a făcut ultimul „npm ci”
+// stă într-un fișier din node_modules. Se verifică de fiecare dată, nu doar când „Actualizează jocul” a adus el însuși
+// un package.json nou: și salvările din editor fac „git pull” și pot aduce unul pe nesimțite (așa a lipsit „resedit”)
+const SEMN_PACHETE = path.join(APP, 'node_modules', '.amprenta-lock');
+async function asiguraPachetele(jurnal) {
+  if (!GIT_SYNC) return; // local, pachetele le instalează cine lucrează la cod
+  const amprenta = crypto.createHash('sha256').update(await fsp.readFile(path.join(APP, 'package-lock.json'))).digest('hex');
+  const avem = await fsp.readFile(SEMN_PACHETE, 'utf8').catch(() => '');
+  if (avem.trim() === amprenta) return;
+  await ruleazaSauArunca('npm', ['ci', '--no-audit', '--no-fund'], jurnal);
+  await fsp.writeFile(SEMN_PACHETE, amprenta + '\n');
+}
+
+// Codul serverului cu care a pornit procesul (arborele din git al folderului server/): tot din cauza salvărilor din
+// editor, care pot aduce cod nou, repornirea se hotărăște comparând cu el, nu doar cu ce a adus „Actualizează jocul”
+let serverLaPornire = null;
+if (GIT_SYNC) ruleaza('git', ['rev-parse', 'HEAD:server']).then((r) => (serverLaPornire = r.cod === 0 ? r.iesire.trim() : null));
+
 async function actualizeazaJocul() {
   const jurnal = [];
   let reporneste = false;
@@ -194,13 +213,14 @@ async function actualizeazaJocul() {
     const inainte = (await ruleazaSauArunca('git', ['rev-parse', 'HEAD'], jurnal)).trim();
     await ruleazaSauArunca('git', ['pull', '--rebase', 'origin', 'main'], jurnal);
     const dupa = (await ruleazaSauArunca('git', ['rev-parse', 'HEAD'], jurnal)).trim();
-    if (inainte !== dupa) {
+    if (inainte === dupa) jurnal.push('Nu e cod nou pe GitHub.');
+    await asiguraPachetele(jurnal);
+    const serverAcum = (await ruleaza('git', ['rev-parse', 'HEAD:server'])).iesire.trim();
+    if (serverLaPornire) reporneste = serverAcum !== serverLaPornire;
+    else if (inainte !== dupa) {
       const schimbate = (await ruleazaSauArunca('git', ['diff', '--name-only', inainte, dupa], jurnal)).split('\n');
-      if (schimbate.some((f) => f === 'package.json' || f === 'package-lock.json')) {
-        await ruleazaSauArunca('npm', ['ci', '--no-audit', '--no-fund'], jurnal);
-      }
       reporneste = schimbate.some((f) => f.startsWith('server/'));
-    } else jurnal.push('Nu e cod nou pe GitHub.');
+    }
   }
   await construieste(jurnal);
   jurnal.push(reporneste ? 'Serverul s-a schimbat: repornește singur în câteva secunde.' : 'Gata.');
@@ -219,9 +239,21 @@ try {
   if (fs.existsSync(ARHIVA_EXE)) Object.assign(exe, { stare: 'gata', info: JSON.parse(fs.readFileSync(path.join(EXE, 'info.json'), 'utf8')) });
 } catch {}
 
-function pornesteExe() {
+async function pornesteExe() {
   if (exe.stare === 'in_curs') return;
   Object.assign(exe, { stare: 'in_curs', pas: 'Pornește...', procent: 0, mesaj: '' });
+  // Întâi pachetele de care are nevoie scriptul (resedit, pentru iconiță), dacă lipsesc: în coadă, ca să nu se
+  // calce cu un build
+  const jurnal = [];
+  try {
+    await inCoada(async () => {
+      const lipsesc = GIT_SYNC && (await fsp.readFile(SEMN_PACHETE, 'utf8').catch(() => '')) === '';
+      if (lipsesc) Object.assign(exe, { pas: 'Se instalează pachetele...' });
+      await asiguraPachetele(jurnal);
+    });
+  } catch (e) {
+    return Object.assign(exe, { stare: 'eroare', mesaj: `${e.message}\n\n${jurnal.join('\n')}`.slice(-4000) });
+  }
   const p = spawn(process.execPath, ['tools/exe/fa_exe.mjs', '--assets', ASSETS, '--iesire', EXE], { cwd: APP });
   let rest = '';
   let erori = '';
