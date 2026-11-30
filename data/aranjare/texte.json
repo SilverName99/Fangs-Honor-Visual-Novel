@@ -26,5 +26,9 @@
   "dialoguri/finn_eliberat/noduri/o/text/1": {
     "baza": "Casa e goală. Niciun miros de pâine, niciun foc adevărat în vatră. Iar tusea femeii nu-mi place deloc.",
     "en": "The house is empty. No smell of bread... just a small fire in the hearth. And I don’t like the woman’s cough one bit."
+  },
+  "dialoguri/finn_eliberat/noduri/p/text": {
+    "baza": "Vale... dacă ai vreodată nevoie de cineva care să intre unde nu-l cheamă nimeni, mă găsești aici. La Marginea satului.",
+    "en": "Vale... if you ever need someone to get in where nobody’s invited, you’ll find me here. At the Edge."
   }
 }
