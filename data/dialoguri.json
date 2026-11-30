@@ -33175,6 +33175,7 @@
         "imagine": "events/micul_dejun.png",
         "titlu": "Ce ne-a adus până aici",
         "titlu_en": "What Brought Us Here",
+        "titluImagini": 2,
         "durata": 3855,
         "trecere": 800,
         "sari": "p1",

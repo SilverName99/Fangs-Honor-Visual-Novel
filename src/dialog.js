@@ -343,6 +343,7 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     butonSari.hidden = !nod.sari;
     butonSari.onclick = (e) => {
       e.stopPropagation();
+      el.querySelector('.titlu-peste-imagine')?.remove();
       if (activ?.nod === nod) arataNod(nod.sari);
     };
     if (nod.durata) {
@@ -367,13 +368,16 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
       }
     } else activ.ritmPana = null;
     // „titlu” la replică (cerut de autor: începutul recapitulării de la final, „Ce ne-a adus până aici”): un titlu
-    // auriu, scris frumos, peste imaginea ei; apare încet odată cu imaginea și se stinge înainte de cea următoare
-    // (animația ține cât stă imaginea, ca recapitularea să rămână potrivită pe melodie)
-    el.querySelector('.titlu-peste-imagine')?.remove();
+    // auriu, scris frumos, peste imaginea ei; apare încet odată cu imaginea și se stinge singur. „titluImagini”: peste
+    // câte imagini care trec singure stă (cerut de autor: 2, ca să fie timp de citit; se stinge în a doua). Rămâne
+    // peste imaginile următoare doar cât trec singure (nu după „Sari peste” sau o replică cu text)
+    const vechi = el.querySelector('.titlu-peste-imagine');
+    if (vechi && (nod.titlu || !nod.durata)) vechi.remove();
     if (nod.titlu) {
       const titlu = Object.assign(document.createElement('div'), { className: 'titlu-peste-imagine' });
       titlu.append(Object.assign(document.createElement('span'), { textContent: nod.titlu }));
-      if (nod.durata) titlu.style.animationDuration = `${nod.durata}ms`;
+      if (nod.durata) titlu.style.animationDuration = `${nod.durata * (nod.titluImagini || 1)}ms`;
+      titlu.addEventListener('animationend', () => titlu.remove());
       const arata = () => activ?.nod === nod && el.append(titlu);
       if (el.classList.contains('asteapta-imaginea')) {
         const inainte = activ.dupaImagine;
