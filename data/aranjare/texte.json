@@ -53,5 +53,10 @@
     "baza": "Îmi pare rău pentru tatăl tău. Era un om bun. Într-o zi o să-ți spun de unde știu.",
     "ro": "Îmi pare rău pentru tatăl tău. Era un om bun...",
     "en": "I am sorry about your father. He was a good man..."
+  },
+  "dialoguri/kaia_dupa_victorie/noduri/d2/text": {
+    "baza": "Și mama ta? Mai ține găleata aia lângă ușă?",
+    "ro": "Și mama ta?",
+    "en": "And your mother?"
   }
 }
