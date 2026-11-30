@@ -14,5 +14,9 @@
   "dialoguri/fierar/noduri/prezentare_final/text": {
     "baza": "Fierarii nu uită. Nici fierul, nici oamenii.",
     "en": "A blacksmith never forgets. Not iron, nor the people."
+  },
+  "dialoguri/finn_butuc/noduri/e/text": {
+    "baza": "Asta știe tot satul. Eu te-am întrebat de ce.",
+    "en": "The whole village knows that. I asked you WHY."
   }
 }
