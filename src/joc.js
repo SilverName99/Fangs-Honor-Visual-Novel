@@ -1006,13 +1006,32 @@ function vaneaza(v, cuCine = null) {
   // Cine e prea obosit pentru muncă grea e prea obosit și pentru vânătoare (lupta îi mai ia din stamina); vânătoarea cu
   // Kaia, pornită din discuție, merge oricum
   if (!cuCine && stare.nevoi.stamina < cfg.nevoi.prag && cfg.nevoi.consecinte?.stamina) return gand(cfg.nevoi.consecinte.stamina.gandVanatoare);
+  // Vânătoarea pe urme (cerut de autor: „le urmărești urmele”, nu le dă zarul): întâi alegi ce urmărești, lupii sau
+  // mistrețul; cât de mare e haita rămâne la întâmplare. Pe fiecare buton, dedesubt, mai mic, ce aduce. Când urmează
+  // întâlnirea din poveste (Kaia față în față cu lupii), nu se mai alege: urmele duc oricum la ea
+  const intalnireAcum = !cuCine && v.intalnire && verifica(v.intalnire.conditii, context(stare));
+  if (v.feluri && !v.felAles && !intalnireAcum) {
+    return actiuni.panou(
+      v.intrebare || t('Ce vânez?'),
+      (inchide) =>
+        v.feluri.map((f) => {
+          const b = buton('', 'buton-mic-meniu buton-groapa', () => {
+            inchide();
+            vaneaza({ ...v, lupte: f.lupte, text: f.text || v.text, felAles: f.id }, cuCine);
+          });
+          b.append(div('titlu-buton-groapa', f.nume), ...(f.detalii ? [div('detaliu-groapa', f.detalii)] : []));
+          return b;
+        }),
+      'panou-groapa',
+    );
+  }
   // „insotitor”: cineva care vânează și el în aceeași perioadă (Kaia, 10–14) te poate găsi și luptă cu tine.
   // Se verifică la ora la care pleci la vânătoare, înainte să treacă timpul
   const i = cuCine ? { personaj: cuCine } : v.insotitor;
   const cuInsotitor = !!cuCine || (i && verifica(i.conditii, context(stare)) && Math.random() < (i.sansa ?? 0));
   // „intalnire”: o întâlnire din poveste care ține locul vânătorii obișnuite cât sunt îndeplinite condițiile
   // (Kaia față în față cu lupii, decis de autor)
-  const intalnire = !cuCine && v.intalnire && verifica(v.intalnire.conditii, context(stare));
+  const intalnire = intalnireAcum;
   if (avanseaza(costTimp(stare, v.minute ?? 60, cfg.nevoi))) return;
   if (intalnire) {
     salveaza();

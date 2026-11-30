@@ -455,7 +455,7 @@ Nu sunt misiuni, dar le folosești peste tot (decis de autor):
 
 ### ✅ Foalele stricate
 - **Pornește:** imediat după „Fierul lui Bram”, la Bram, la fierărie (Bram trage de foale, iar foalele șuieră a gol): „De ce e forja rece, domnule Bram? !”. Pielea foalelor a crăpat de tot, iar orcii iau toate blănurile din sat la taxă → „Vă aduc eu pieile, domnule Bram.” („Mistreții nu se lasă prinși ușor...” = Bram îi răspunde, iar meniul revine.)
-- **Pasul 1:** 3 piei de mistreț (de la vânătoare: mistrețul apare în 25% din vânători). Indicația: „Despre foale...”.
+- **Pasul 1:** 3 piei de mistreț (de la vânătoare: la pădure alegi „Urmele mistrețului”, cerut de autor). Indicația: „Despre foale...”.
 - **Pasul 2:** la Bram, la fierărie, „V-am adus pieile de mistreț! ?” (în altă parte, Bram îl trimite la fierărie) → „Hai să le facem.” Peste 2 imagini (decis de autor): Bram și Vale cos pielea pe rama veche, apoi Vale trage de foale, focul se încinge, Bram bate fierul și râde; îi spune lui Vale că tatăl lui stătea exact acolo, la foale. Trec 2 ore.
 - **Recompensa:** încrederea lui Bram +1 (alta, `TODO` dacă vrei).
 - **Imagini:** `events/bram_foale_1.png`, `bram_foale_2.png` (galeria: „Misiunea lui Bram: foalele”).
@@ -650,7 +650,7 @@ Nu sunt misiuni, dar le folosești peste tot (decis de autor):
 **Cum verifici**
 1. F2 → „+1 vânătoare câștigată”. Apasă „Ziua următoare” până ajungi în ziua 4. Timp „Dimineață”.
 2. Pădure → vânătoarea → prima imagine. Alege „Plec”.
-3. Vânează iar: o vânătoare obișnuită (lupi sau mistreț).
+3. Vânează iar: o vânătoare obișnuită (alegi urmele lupilor sau ale mistrețului).
 4. Vânează încă o dată: iar prima imagine. Alege „O ajut!” → a doua imagine → lupta cu Kaia.
 5. După luptă (o câștigi sau o pierzi): replicile Kaiei și „Misiune nouă: Lupul negru”.
 

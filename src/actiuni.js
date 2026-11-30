@@ -32,9 +32,9 @@ export function creeazaActiuni(parinte, joc) {
   const inv = joc.inventar;
   const mini = creeazaMiniJocuri(parinte, joc);
 
-  function panou(titlu, continut) {
+  function panou(titlu, continut, clasa = '') {
     const fundal = div('acoperitor');
-    const p = div('panou-actiune');
+    const p = div(`panou-actiune${clasa ? ` ${clasa}` : ''}`);
     const inchide = () => fundal.remove();
     p.append(div('titlu-meniu', titlu), ...continut(inchide), buton(t('Închide'), inchide));
     fundal.append(p);
@@ -436,6 +436,7 @@ export function creeazaActiuni(parinte, joc) {
   return {
     munca,
     mini,
+    panou,
     executa(a) {
       const f = tipuri[a.tip];
       if (f) f(a);

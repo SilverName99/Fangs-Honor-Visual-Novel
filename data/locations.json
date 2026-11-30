@@ -1315,6 +1315,48 @@
           "imagine": "locations/padure_interior.png",
           "_nota": "Nu e un loc în care stai: imaginea apare câteva secunde (ecran de încărcare), apoi pornește o luptă de vânătoare aleasă la întâmplare.",
           "vanatoare": {
+            "_notaFeluri": "Cerut de autor: vânătoarea pe urme. Întâi alegi ce urmărești (lupii sau mistrețul); cât de mare e haita rămâne la întâmplare, cu șansele de dinainte (25 / 22 / 13). „lupte” de mai jos rămâne doar ca rezervă.",
+            "intrebare": "Ale cui urme urmăresc?",
+            "intrebare_en": "Whose tracks do I follow?",
+            "feluri": [
+              {
+                "id": "lupi",
+                "nume": "Urmele lupilor",
+                "nume_en": "The wolves’ tracks",
+                "detalii": "o haită de 2–4 lupi: carne și blăni de lup",
+                "detalii_en": "a pack of 2–4 wolves: meat and wolf pelts",
+                "text": "Urmărești urmele lupilor...",
+                "text_en": "You follow the wolves’ tracks...",
+                "lupte": [
+                  {
+                    "id": "vanatoare_lupi_2",
+                    "sansa": 25
+                  },
+                  {
+                    "id": "vanatoare_lupi_3",
+                    "sansa": 22
+                  },
+                  {
+                    "id": "vanatoare_lupi_4",
+                    "sansa": 13
+                  }
+                ]
+              },
+              {
+                "id": "mistret",
+                "nume": "Urmele mistrețului",
+                "nume_en": "The boar’s tracks",
+                "detalii": "un mistreț: carne și o piele de mistreț",
+                "detalii_en": "a single boar: meat and a boar hide",
+                "text": "Urmărești urmele mistrețului...",
+                "text_en": "You follow the boar’s tracks...",
+                "lupte": [
+                  {
+                    "id": "vanatoare_mistret"
+                  }
+                ]
+              }
+            ],
             "lupte": [
               {
                 "id": "vanatoare_lupi_2",

@@ -3776,8 +3776,8 @@
             "obiect": "piele",
             "n": 3
           },
-          "sfat": "Mistreții umblă prin pădure (vânătoarea, „Adâncul pădurii”).",
-          "sfat_en": "Boars roam the forest (hunting, in “The Deep Forest”).",
+          "sfat": "La vânătoare („Adâncul pădurii”), urmăresc urmele mistrețului.",
+          "sfat_en": "When hunting (“The Deep Forest”), I follow the boar tracks.",
           "indiciu": {
             "text": "Despre foale...",
             "text_en": "About the bellows...",
