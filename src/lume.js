@@ -691,6 +691,10 @@ export function imaginiCerute(date, scene) {
     adauga(`portraits/${id}_normal.png`, `Luptă: ${x.nume}, fața pentru medalion (portret 4:5, de exemplu 1024 × 1280, fundal transparent)`, true);
     if (x.atac?.proiectil) adauga(x.atac.proiectil, `Luptă: ${x.nume}, ${x.atac.numeProiectil || 'arma aruncată'} (512 × 512, fundal transparent; rotirea o face jocul)`);
   }
+  // Puterile inamicilor (colectorul, lovitura peste tot rândul din față): poza lor; până e încărcată, poza „atac”
+  for (const [id, x] of Object.entries(date.lupte?.inamici || {})) {
+    for (const ab of x.abilitati || []) if (ab.poza) adauga(`combat/${x.poze || id}_${ab.poza}.png`, `Luptă: ${x.nume} (${ab.nume}; aceeași pânză 2:3 ca celelalte poze)`, true);
+  }
   grup = 'Luptă';
   // Puterile: poza personajului când o folosește (altfel „atac”) și, unde e cazul, imaginea efectului (scutul de lumină)
   for (const p of date.npcs.personaje) {

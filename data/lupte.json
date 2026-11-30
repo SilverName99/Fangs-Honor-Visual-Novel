@@ -116,6 +116,19 @@
         "tip": "apropiat",
         "sunet": "lupta_topor"
       },
+      "abilitati": [
+        {
+          "id": "maturatura",
+          "tip": "lovesteRandul",
+          "nume": "Măturătura",
+          "nume_en": "Sweeping Blow",
+          "factor": 0.8,
+          "dinTura": 2,
+          "laFiecare": 3,
+          "poza": "special",
+          "_nota": "Cerut de autor: colectorul lovește tot rândul din față într-o singură lovitură. Ales de Claude (TODO echilibru): din a doua lui tură, apoi o dată la 3 ture, doar cu cel puțin doi aliați în față; fiecare primește 80% dintr-o lovitură obișnuită. Numele e ciornă. Poza: combat/orc_colector_special.png (până se încarcă, „atac”)."
+        }
+      ],
       "armura": 35
     },
     "colector_bata": {

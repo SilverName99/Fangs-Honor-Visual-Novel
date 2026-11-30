@@ -210,6 +210,7 @@ export function simuleaza(sc, samanta = 1) {
     return cand.sort((x, y) => x.viata + x.armura - (y.viata + y.armura))[0] || null;
   }
 
+  const randulDinFata = (sursa) => vii(alt(sursa.tabara)).filter((x) => x.rand === 'fata' || x.lat);
   function executa(sursa, act) {
     sursa.apara = false;
     sursa.incetinire = 1;
@@ -226,6 +227,10 @@ export function simuleaza(sc, samanta = 1) {
       loveste(sursa, act.tinta, a.factor ?? 1);
       if (act.a2) loveste(sursa, act.a2, a.factor ?? 1);
       sursa.specialLa = sursa.ture + 1;
+    } else if (act.tip === 'rand') {
+      // Lovitura colectorului peste tot rândul din față (ca în joc)
+      for (const x of randulDinFata(sursa)) loveste(sursa, x, act.abilitate.factor ?? 1);
+      sursa.specialLa = sursa.ture + (act.abilitate.laFiecare ?? 2) - 1;
     } else if (act.tip === 'aparare') sursa.apara = true;
     else if (act.tip === 'muta') muta(sursa, act.linie, act.rand);
     else if (act.tip === 'abilitate') {
@@ -288,6 +293,8 @@ export function simuleaza(sc, samanta = 1) {
     if (spate) return executa(f, { tip: 'muta', ...spate });
     const tinte = tintePosibile(f, f.atac.tip);
     if (!tinte.length) return executa(f, { tip: 'aparare' });
+    const rand = (f.abilitati || []).find((a) => a.tip === 'lovesteRandul');
+    if (rand && (f.ture || 0) >= (f.specialLa ?? (rand.dinTura ?? 2) - 1) && randulDinFata(f).length >= 2) return executa(f, { tip: 'rand', abilitate: rand });
     const ranit = f.viata < f.viataMax * (ci.pragRanit ?? 0.35);
     // Cu viața de tot pe sfârșit (cerut de autor: 4 sau mai puțin), apărarea nu-l mai salvează: doar lovește sau se mută
     const peSfarsit = f.viata <= (ci.faraAparareLaViata ?? 4);

@@ -493,22 +493,29 @@ export function creeazaLupta(parinte, joc) {
   const tinteSpecial = (f, a) => (poateAtaca(f) ? tintePosibile(f, 'apropiat').filter((x) => aDouaTinta(f, a, x)) : []);
   // O dată la două ture (cerut de autor): după atacul special, tura următoare a lui e fără el
   const specialGata = (f) => (f.ture || 0) >= (f.specialLa || 0);
-  async function lovesteDublu(sursa, a, tinta, a2) {
+  // O singură lovitură care atinge mai mulți deodată: atacul special al lui Bram și Roderick (doi) și lovitura
+  // colectorului peste tot rândul din față (cerut de autor); fiecare ține lovitura întreagă, înmulțită cu „factor”
+  async function lovesteMai(sursa, a, tinte) {
     poza(sursa, a.poza || 'atac');
     joc.sunet.efect(a.sunet || sursa.sunetAtac);
     sursa.corp.classList.add(sursa.tabara === 'aliat' ? 'ataca-dreapta' : 'ataca-stanga');
     await asteapta(250);
-    const d1 = aplicaLovitura(sursa, tinta, a.factor ?? 1);
-    const d2 = a2 ? aplicaLovitura(sursa, a2, a.factor ?? 1) : null;
+    const daune = tinte.map((x) => aplicaLovitura(sursa, x, a.factor ?? 1));
     await asteapta(500);
     sursa.corp.classList.remove('ataca-dreapta', 'ataca-stanga');
     poza(sursa, 'idle');
-    for (const x of [tinta, a2].filter(Boolean)) {
+    for (const x of tinte) {
       x.corp.classList.remove('lovit');
       if (!x.cazut && !x.apara) poza(x, 'idle');
     }
+    return daune;
+  }
+  async function lovesteDublu(sursa, a, tinta, a2) {
+    const [d1, d2 = null] = await lovesteMai(sursa, a, [tinta, a2].filter(Boolean));
     return [d1, d2];
   }
+  // Rândul din față al celor pe care îi lovește (lovitura colectorului): cei în picioare, din față
+  const randulDinFata = (sursa) => vii(sursa.tabara === 'aliat' ? 'inamic' : 'aliat').filter((x) => x.rand === 'fata' || x.lat);
 
   // Centrul unui luptător, în pixeli, față de scena luptei (pentru proiectil)
   // Scena e micșorată ca să încapă în fereastră: pixelii de pe ecran se împart la scară,
@@ -1059,6 +1066,16 @@ export function creeazaLupta(parinte, joc) {
       );
       sursa.specialLa = sursa.ture + 1;
       sursa.bara = 0;
+    } else if (actiune.tip === 'abilitate' && actiune.abilitate.tip === 'lovesteRandul') {
+      const a = actiune.abilitate;
+      const tinte = randulDinFata(sursa);
+      const daune = await lovesteMai(sursa, a, tinte);
+      if (!L) return;
+      const loviti = tinte.map((x, i) => `${x.nume} (${daune[i] || t('oprit de scut')})`).join(', ');
+      jurnal(t('{sursa}: {putere}! Lovește tot rândul din față: {loviti}.', { sursa: sursa.nume, putere: a.nume, loviti }));
+      // „laFiecare”: o dată la câte ture o poate folosi (3 = două ture obișnuite între ele)
+      sursa.specialLa = sursa.ture + (a.laFiecare ?? 2) - 1;
+      sursa.bara = 0;
     } else if (actiune.tip === 'abilitate') {
       const a = actiune.abilitate;
       poza(sursa, a.poza || 'atac');
@@ -1184,6 +1201,10 @@ export function creeazaLupta(parinte, joc) {
     if (spate) return executa(f, { tip: 'muta', ...spate });
     const tinte = tintePosibile(f, f.atac.tip);
     if (!tinte.length) return executa(f, { tip: 'aparare' });
+    // Lovitura peste tot rândul din față (colectorul, cerut de autor): din tura „dinTura”, apoi o dată la „laFiecare”,
+    // doar cu cel puțin doi în față (altfel e o lovitură obișnuită)
+    const rand = (f.abilitati || []).find((a) => a.tip === 'lovesteRandul');
+    if (rand && (f.ture || 0) >= (f.specialLa ?? (rand.dinTura ?? 2) - 1) && randulDinFata(f).length >= 2) return executa(f, { tip: 'abilitate', abilitate: rand });
     const ranit = f.viata < f.viataMax * (ci.pragRanit ?? 0.35);
     // Cu viața de tot pe sfârșit (cerut de autor: 4 sau mai puțin), apărarea nu-l mai salvează: doar lovește sau se mută
     const peSfarsit = f.viata <= (ci.faraAparareLaViata ?? 4);
