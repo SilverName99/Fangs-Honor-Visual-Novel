@@ -43,5 +43,15 @@
   "dialoguri/kaia_dupa_victorie/noduri/a/text": {
     "baza": "Tot știi să te bați, Vale. Mâna nu ți-a uitat lupta.",
     "en": "You still know how to fight, Vale. Your hand has not forgotten."
+  },
+  "dialoguri/kaia_dupa_infrangere/noduri/d/text": {
+    "baza": "Îmi pare rău pentru tatăl tău. Era un om bun. Într-o zi o să-ți spun de unde știu.",
+    "ro": "Îmi pare rău pentru tatăl tău. Era un om bun...",
+    "en": "I am sorry about your father. He was a good man..."
+  },
+  "dialoguri/kaia_dupa_victorie/noduri/d/text": {
+    "baza": "Îmi pare rău pentru tatăl tău. Era un om bun. Într-o zi o să-ți spun de unde știu.",
+    "ro": "Îmi pare rău pentru tatăl tău. Era un om bun...",
+    "en": "I am sorry about your father. He was a good man..."
   }
 }
