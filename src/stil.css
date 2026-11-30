@@ -3026,6 +3026,18 @@ svg.zone {
   font-size: 24px;
 }
 
+/* Întunericul dinaintea primului vis (cerut de autor): peste tot jocul, sub ecranul „Se pregătește visul” */
+.intuneric-vis {
+  position: absolute;
+  inset: 0;
+  z-index: 8000;
+  background: #000;
+  transition: opacity 0.7s;
+}
+.intuneric-vis.se-stinge {
+  opacity: 0;
+  pointer-events: none;
+}
 /* Salvările din .exe (cerut de autor): ca rândurile din Opțiuni, cu data mai mică sub ziua din joc */
 .salvari-meniu .rand-salvare {
   padding: 14px 10px 14px 28px;

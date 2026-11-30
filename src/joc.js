@@ -746,7 +746,7 @@ function visulDupaSomn(minuteNoapte) {
 // „fortat” (din panoul debug): pornește și un eveniment care s-a întâmplat deja
 function pornesteEveniment(id, fortat = false) {
   const ev = evenimente.find((e) => e.id === id);
-  if (!ev || dialog.activ() || secventa.activa() || seDescarcaFilmul) return;
+  if (!ev || dialog.activ() || secventa.activa() || seDescarcaFilmul || inIntuneric) return;
   // Și un eveniment pornit dintr-un efect respectă „repetare” (întâlnirea cu vânătoarea e o singură dată)
   if (!fortat && !poateReveni(ev, stare.evenimente[ev.id], ziua(stare))) return;
   noteazaEveniment(stare, ev, ziua(stare));
@@ -757,7 +757,7 @@ function pornesteEveniment(id, fortat = false) {
   if (ev.imagini?.length || subReplici) sunet.efect('eveniment');
   // Întâi imaginile (dacă are), apoi textul cu alegeri sau un dialog întreg;
   // un eveniment fără text (de exemplu după înfrângere) doar își aplică efectele
-  secventa.arata(ev.imagini, () => {
+  const incepe = () => secventa.arata(ev.imagini, () => {
     if (ev.dialog) {
       aplicaEfecte(ev.efecte, joc);
       actualizeazaHud();
@@ -778,7 +778,33 @@ function pornesteEveniment(id, fortat = false) {
     salveaza();
     afiseaza();
   });
+  // „intuneric” (cerut de autor, la primul vis): după somn, câteva secunde de întuneric, pe care nu le sare nici un clic,
+  // nici o tastă, apoi visul
+  if (ev.intuneric) intuneric(ev.intuneric, incepe);
+  else incepe();
   return true;
+}
+
+// Ecranul negru dinaintea unui vis: stă peste tot (și peste camera din spate) până se vede visul, ca între somn și
+// filmuleț să nu apară o clipă camera; se stinge încet. Clicurile și tastele se opresc în el
+let inIntuneric = false;
+function intuneric(ms, apoi) {
+  inIntuneric = true;
+  const ecran = div('intuneric-vis');
+  ecran.addEventListener('click', (e) => e.stopPropagation());
+  ui.append(ecran);
+  setTimeout(() => {
+    inIntuneric = false;
+    apoi();
+    const pornit = Date.now();
+    const stinge = () => {
+      const seVede = (dialog.activ() && !ui.querySelector('.dialog.asteapta-imaginea')) || ui.querySelector('.ecran-incarcare');
+      if (!seVede && Date.now() - pornit < 15000) return setTimeout(stinge, 100);
+      ecran.classList.add('se-stinge');
+      setTimeout(() => ecran.remove(), 700);
+    };
+    stinge();
+  }, ms);
 }
 
 // Visele cu filmuleț (decis de autor): filmulețul se descarcă întreg înainte să pornească visul, ca să nu se oprească
@@ -2228,7 +2254,7 @@ addEventListener('keydown', (e) => {
     return comutaEcranComplet();
   }
   // Nici pe ecranul de sfârșit tastele nu mută și nu deschid nimic (sub meniul principal le oprește cartea)
-  if (lupta.activa() || zaruri.activ() || tafl.activ() || ui.querySelector('.sfarsit-act')) return;
+  if (lupta.activa() || zaruri.activ() || tafl.activ() || ui.querySelector('.sfarsit-act, .intuneric-vis')) return;
   // Literele scrise într-un câmp (panoul debug) nu deschid inventarul sau cartea
   if (e.target.closest?.('input, textarea, select')) return;
   if ((e.key === 'v' || e.key === 'V') && !dialog.activ()) return comutaPanoul();

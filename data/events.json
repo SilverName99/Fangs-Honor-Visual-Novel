@@ -1025,6 +1025,7 @@
     {
       "id": "vis_1",
       "laTrezire": true,
+      "intuneric": 2500,
       "repetare": "o_data",
       "nume": "Primul vis",
       "nume_en": "The First Dream",

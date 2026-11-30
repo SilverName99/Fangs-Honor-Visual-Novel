@@ -814,8 +814,9 @@ Nu sunt misiuni, dar le folosești peste tot (decis de autor):
 
 ### ✅ Primul vis (nu e misiune)
 - **Prima noapte dormită** după discuția despre hârtii (oriunde; decis de autor: visele vin doar după un somn peste noapte, care prinde cel puțin 4 ore din 23–05, nu după câteva ore): Vale visează că e purtat de ceva uriaș care zboară, simte o căldură în piept „ca un al doilea foc”, apoi se trezește speriat.
+- **Întunericul** (cerut de autor): după imaginea somnului, 2,5 secunde de ecran negru, pe care nu le sare nici un clic, nici o tastă (`intuneric` la eveniment), apoi visul.
 - **Imagine:** `events/vis_1.png`. Ca toate visele, cu ceață pe marginile ecranului (`vis: true` la dialog).
-- **Filmulețul** (decis de autor): `events/vis_1.mp4`, 15 secunde: ochii lui Vale de aproape, care se deschid încet, ca la trezire; apoi camera se dă înapoi până la încadrarea din `vis_1.png` (Vale pe spatele dragonului, deasupra norilor) și, la sfârșit, dragonul plonjează. Galeria: „Primul vis”.
+- **Filmulețul** (decis de autor): `events/vis_1.mp4`, 15 secunde: ochii lui Vale de aproape, care se deschid încet, ca la trezire; apoi camera se dă înapoi până la încadrarea din `vis_1.png` (Vale pe spatele dragonului, deasupra norilor) și, la sfârșit, dragonul plonjează. Nu se sare cu un clic (cerut de autor, la fel toate filmulețele). Galeria: „Primul vis”.
 
 **Cum verifici:** după „Hârtiile soldatului”, acasă, seara sau noaptea → „Dormi până dimineața” (sau „Dormi 6 ore” de la 22:00) → după imaginea somnului, visul. „Dormi 2 ore” nu aduce visul.
 

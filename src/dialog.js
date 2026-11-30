@@ -61,9 +61,7 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     el.classList.toggle('ascuns-text');
   };
   el.addEventListener('click', () => ascuns() && el.classList.remove('ascuns-text'));
-  // Un clic oriunde sare bucata de filmuleț care merge (decis de autor: nimeni nu e obligat să-l vadă din nou);
-  // nu și clicul care tocmai a pornit-o (cel de pe chenar, care a trecut la replica ei)
-  el.addEventListener('click', (e) => film?.bucata && e.timeStamp > film.bucata.start && film.bucata.sari());
+  // Filmulețele nu se sar (cerut de autor: ca să nu treacă peste ele din greșeală): nici clicul, nici Spațiu sau Enter
   // Harta (cerut de autor, „Drumul trezirii”): un dialog cu „harta” are lângă ochi un buton care arată pe tot ecranul
   // harta soldatului, ca jucătorul să vadă oricând pe unde sunt; un clic oriunde o închide, fără să treacă mai departe
   const butonHarta = Object.assign(document.createElement('button'), { className: 'buton-harta', hidden: true });
@@ -187,7 +185,7 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
       // ultimul ei cadru mai stă puțin pe ecran („tine”, ms)
       if (!nod.text && activ?.nod === nod) setTimeout(() => activ?.nod === nod && arataNod(urmatorul(nod)), nod.tine || 0);
     };
-    // Clicul (sau Spațiu, Enter): o bucată cu „pana” sare la capătul ei; una până la sfârșit, peste tot ce a rămas
+    // Doar pentru paza de mai jos: o bucată cu „pana” trece la capătul ei; una până la sfârșit, peste tot ce a rămas
     bucata.sari = () => {
       if (f.bucata !== bucata) return;
       if (nod.pana != null) return ajuns();
@@ -212,6 +210,21 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
       // „de” = „pana”: doar cadrul acela, oprit (începutul visului, cu prima replică peste el)
       if (nod.pana != null && v.currentTime >= nod.pana - 0.05) return ajuns();
       v.onended = () => f.bucata === bucata && ajuns();
+      // Fiindcă filmulețul nu se mai sare cu clicul (cerut de autor), unul care se împotmolește (6 secunde fără să
+      // înainteze) trece singur mai departe, ca visul să nu rămână blocat
+      clearInterval(f.paza);
+      let ultimul = -1;
+      let pePloc = 0;
+      f.paza = setInterval(() => {
+        if (f.bucata !== bucata) return clearInterval(f.paza);
+        if (v.currentTime !== ultimul) {
+          ultimul = v.currentTime;
+          pePloc = 0;
+        } else if (++pePloc >= 6) {
+          clearInterval(f.paza);
+          bucata.sari();
+        }
+      }, 1000);
       // Fără un clic în pagină, browserul nu lasă sunetul: atunci merge fără sunet, nu deloc
       v.play()?.catch(() => {
         v.muted = true;
@@ -488,8 +501,8 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     if (hartaDeschisa) return inchideHarta();
     // Cu dialogul ascuns (ochiul), prima apăsare doar îl arată înapoi, nu sare peste replică
     if (ascuns()) return el.classList.remove('ascuns-text');
-    // Cât merge o bucată de filmuleț, Spațiu și Enter o sar, ca și clicul
-    if (film?.bucata) return film.bucata.sari();
+    // Cât merge o bucată de filmuleț, nimic n-o sare (cerut de autor)
+    if (film?.bucata) return;
     if (el.classList.contains('asteapta-imaginea')) return;
     // Cât se descarcă filmulețul visului (un refresh chiar la începutul visului: nicio replică arătată încă), nimic
     if (activ?.asteaptaFilmul || !activ?.nod) return;
