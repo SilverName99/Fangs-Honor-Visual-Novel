@@ -2,7 +2,8 @@
 // Jocul nu se deschide prin file://, ci printr-un protocol al lui („joc://”): sub file://, Chromium blochează
 // modulele JS, citirea fișierelor (filmulețele, verificarea sunetelor) și filtrul sunetului „înfundat”.
 // Cu un protocol „standard” și „sigur”, jocul merge exact ca pe site, iar salvarea din localStorage rămâne
-// pe calculator, în %APPDATA%\Fangs&Honor, de la o pornire la alta (și după o versiune nouă a jocului).
+// pe calculator, în %APPDATA%\Fangs&Honor - Recuperarea satului (după productName), de la o pornire la alta
+// (și după o versiune nouă a jocului).
 const { app, BrowserWindow, protocol, Menu } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');

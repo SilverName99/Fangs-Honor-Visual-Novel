@@ -1,7 +1,7 @@
 // Face versiunea .exe pentru Windows (Electron), pe VPS, acolo unde stau imaginile.
 // Pornit de server (butonul „Fă versiunea .exe” din editor) sau de mână:
 //   node tools/exe/fa_exe.mjs --assets /cale/assets --iesire /cale/exe
-// Iese un .zip cu folderul „Fangs&Honor”: în el, „Fangs&Honor.exe” pornește jocul, fără internet.
+// Iese un .zip cu folderul „Fangs&Honor - Recuperarea satului”: în el, „Fangs&Honor.exe” pornește jocul, fără internet.
 // Fără dependențe npm: Electron se descarcă o singură dată (curl), cu suma lui de control verificată,
 // imaginile PNG devin WebP (cwebp, dacă e instalat) ca pachetul să fie de câteva ori mai mic, iar arhiva o face „zip”.
 // Ce se scrie pe ecran cu „@@” în față e starea, citită de server.
@@ -15,6 +15,9 @@ import { fileURLToPath } from 'node:url';
 
 export const ELECTRON = '38.2.2';
 const NUME = 'Fangs&Honor';
+// Folderul din arhivă are un nume care nu se poate confunda (cerut de autor, după ce „Fangs&Honor” pus pe desktop s-a
+// amestecat cu alt folder al lui, cu același nume)
+const FOLDER = 'Fangs&Honor - Recuperarea satului';
 const ARHIVA = 'fangs-honor-windows.zip';
 const APP = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const ZIP_ELECTRON = `electron-v${ELECTRON}-win32-x64.zip`;
@@ -119,7 +122,7 @@ export async function faExe({ assets, iesire }) {
   cuNice = await exista('nice');
   const lucru = path.join(iesire, 'lucru');
   const cache = path.join(iesire, 'cache');
-  const folder = path.join(lucru, NUME);
+  const folder = path.join(lucru, FOLDER);
   const aplicatie = path.join(folder, 'resources', 'app');
   const joc = path.join(aplicatie, 'joc');
   await fsp.rm(lucru, { recursive: true, force: true });
@@ -142,7 +145,7 @@ export async function faExe({ assets, iesire }) {
   const versiune = JSON.parse(await fsp.readFile(path.join(APP, 'package.json'), 'utf8')).version || '0.1.0';
   await fsp.writeFile(
     path.join(aplicatie, 'package.json'),
-    JSON.stringify({ name: 'fangs-honor', productName: NUME, version: versiune, main: 'main.cjs', private: true }, null, 2) + '\n',
+    JSON.stringify({ name: 'fangs-honor-recuperarea-satului', productName: FOLDER, version: versiune, main: 'main.cjs', private: true }, null, 2) + '\n',
   );
 
   // Imaginile: PNG → WebP (cu cache, deci a doua oară se convertesc doar cele schimbate); sunetele și filmulețele, ca atare
@@ -186,7 +189,7 @@ export async function faExe({ assets, iesire }) {
   const final = path.join(iesire, ARHIVA);
   await fsp.rm(`${final}.part`, { force: true });
   // Imaginile, sunetele și filmulețele sunt deja comprimate: intră în arhivă fără să mai fie strânse (mult mai repede)
-  await greu('zip', ['-r', '-q', '-n', '.png:.webp:.mp3:.mp4:.woff2', `${final}.part`, NUME], { cwd: lucru });
+  await greu('zip', ['-r', '-q', '-n', '.png:.webp:.mp3:.mp4:.woff2', `${final}.part`, FOLDER], { cwd: lucru });
   await fsp.rename(`${final}.part`, final);
   await fsp.rm(lucru, { recursive: true, force: true });
 
