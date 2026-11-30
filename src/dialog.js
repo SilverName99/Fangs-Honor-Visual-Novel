@@ -10,10 +10,11 @@ const div = (clasa) => Object.assign(document.createElement('div'), { className:
 // Același ecran arată și evenimentele (un singur nod cu alegeri).
 // Meniul de discuție (decis de autor): un dialog cu „meniu: true” nu se închide la capătul unei ramuri; sub ultima
 // replică apar opțiunile personajului (Vorbește, misiunile cu semnul lor, La revedere), date de „optiuniMeniu”
-export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaConditii, laEfecte, laFinal, optiuniMeniu, laCapatulRamurii, laImagine, laNod, tabaraVorbitor, asteaptaFilmele, laSunet }) {
+export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaConditii, laEfecte, laFinal, optiuniMeniu, laCapatulRamurii, laImagine, laNod, tabaraVorbitor, asteaptaFilmele, laSunet, completeazaText = (x) => x }) {
   // Textul unei replici: un text simplu sau o listă { conditii, text } (cu un text simplu la urmă), ca sfaturile din carte:
   // primul potrivit stării de acum („Drumul trezirii”: unchiul bea apă sau din ploscă, după cum a fost „Ultima sticlă”)
-  const textPotrivit = (t) => (Array.isArray(t) ? t.map((x) => (typeof x === 'string' ? { text: x } : x)).find((x) => verificaConditii(x.conditii))?.text ?? '' : t);
+  // „completeazaText”: ce se socotește din starea jocului, ca ziua exactă a Linei („{zi:...}”, zileText.js)
+  const textPotrivit = (t) => completeazaText(Array.isArray(t) ? t.map((x) => (typeof x === 'string' ? { text: x } : x)).find((x) => verificaConditii(x.conditii))?.text ?? '' : t);
   // Replica următoare: un id sau, ca „start”, o listă de { conditii, nod } cu un id simplu la urmă: prima potrivită
   // stării de acum (la mormântul tatei, Vale pomenește o singură dată fiecare întâmplare mare, apoi vorbele de mereu)
   const urmatorul = (nod) => {
@@ -403,7 +404,7 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
       ...vizibile.map((a, i) => {
         const b = document.createElement('button');
         b.className = 'alegere';
-        b.textContent = `${i + 1}. ${a.text}`;
+        b.textContent = `${i + 1}. ${completeazaText(a.text)}`;
         // Semnul misiunii, lângă text: ! nouă, ? gri în lucru, ? auriu gata de predat
         if (a.semn) b.append(Object.assign(document.createElement('span'), { className: `semn-misiune ${a.semn}`, textContent: a.semn === 'nou' ? '!' : '?' }));
         b.onclick = (e) => {

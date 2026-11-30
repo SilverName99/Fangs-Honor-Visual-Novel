@@ -1,4 +1,5 @@
 import { verifica } from './conditii.js';
+import { puneZilele } from './zileText.js';
 import { context } from './stare.js';
 import { aplicaEfecte } from './efecte.js';
 // Anunțul de pe ecran (misiune terminată) e în limba jocului; titlul misiunii vine deja tradus din date
@@ -36,9 +37,9 @@ export const listaMisiuni = (date) => date.misiuni?.misiuni || [];
 // acum. Așa sfatul din carte se schimbă după ce a ales Vale (Kaia îl așteaptă la noapte sau s-a dus singură), iar
 // îndemnul de la cules după misiunea de acum
 export function textPotrivit(text, stare) {
-  if (!Array.isArray(text)) return text;
+  if (!Array.isArray(text)) return puneZilele(text, stare);
   const x = text.find((y) => typeof y === 'string' || verifica(y.conditii, context(stare)));
-  return typeof x === 'string' ? x : x?.text;
+  return puneZilele(typeof x === 'string' ? x : x?.text, stare);
 }
 export const pasul = (stare, id) => stare.pasiMisiuni?.[id] ?? 0;
 

@@ -16494,8 +16494,8 @@
       "lina_o2": {
         "vorbitor": "hot",
         "emotie": "normal",
-        "text": "Peste trei zile e ziua Linei. Face opt ani.",
-        "text_en": "Lina’s birthday is in three days. She’ll be eight.",
+        "text": "Peste trei zile, {zi:ziua_linei+3}, e ziua Linei. Face opt ani.",
+        "text_en": "Lina’s birthday is in three days, on {zi:ziua_linei+3}. She’ll be eight.",
         "urmator": "lina_o3"
       },
       "lina_o3": {
@@ -16558,16 +16558,16 @@
       "lina_o7": {
         "vorbitor": "hot",
         "emotie": "zambet",
-        "text": "Știam eu! În seara zilei ei, după șase, te aștept în fața casei. Mama știe. Lina nu. Să nu-i spui nimic!",
-        "text_en": "I knew it! On the evening of her birthday, after six, I’ll be waiting for you outside our house. My mother knows. Lina doesn’t. Don’t tell her anything!",
+        "text": "Știam eu! Pe {zi:ziua_linei+3}, seara, după șase, te aștept în fața casei. Mama știe. Lina nu. Să nu-i spui nimic!",
+        "text_en": "I knew it! On {zi:ziua_linei+3}, in the evening, after six, I’ll be waiting for you outside our house. My mother knows about the surprise. Lina doesn’t. Don’t tell her anything!",
         "urmator": "lina_o8"
       },
       "lina_o8": {
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "O panglică de la negustor și un tort de la doamna Agnes. Peste trei zile.",
-        "text_en": "A ribbon from the merchant and a cake from Mistress Agnes. In three days."
+        "text": "O panglică de la negustor și un tort de la doamna Agnes. Până pe {zi:ziua_linei+3}, seara.",
+        "text_en": "A ribbon from the merchant and a cake from Mistress Agnes. By {zi:ziua_linei+3}, in the evening."
       },
       "lina_o_nu": {
         "vorbitor": "hot",
@@ -16578,8 +16578,8 @@
       "lina_f_ind": {
         "vorbitor": "hot",
         "emotie": "normal",
-        "text": "Panglica de la negustor, tortul de la doamna Agnes. Și în seara zilei ei, după șase, în fața casei.",
-        "text_en": "The ribbon from the merchant, the cake from Mistress Agnes. And on the evening of her birthday, after six, outside our house."
+        "text": "Panglica de la negustor, tortul de la doamna Agnes. Și pe {zi:ziua_linei+3}, seara, după șase, în fața casei.",
+        "text_en": "The ribbon from the merchant, the cake from Mistress Agnes. And on {zi:ziua_linei+3}, in the evening, after six, outside our house."
       },
       "lina_f_azi": {
         "vorbitor": "hot",

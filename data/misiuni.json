@@ -5332,14 +5332,14 @@
           "text": "CIORNĂ: Finn m-a rugat să-l ajut cu ziua Linei: o panglică și un tort. Tortul n-a mai fost gata. Am venit totuși, iar Marta a făcut o turtă din ce aveau.",
           "text_en": "Finn asked me to help with Lina’s birthday: a ribbon and a cake. The cake never got made. I came anyway, and Marta baked a flatbread from what they had."
         },
-        "CIORNĂ: Peste trei zile e ziua Linei. Finn vrea să-i dea panglica albastră de la negustor și un tort de la doamna Agnes, dar n-are bani și a promis că nu mai fură. În seara zilei ei, mă așteaptă în fața casei."
+        "CIORNĂ: Ziua Linei e {zi:ziua_linei+3}. Finn vrea să-i dea panglica albastră de la negustor și un tort de la doamna Agnes, dar n-are bani și a promis că nu mai fură. În seara aceea, după șase, mă așteaptă în fața casei."
       ],
       "descriere_en": [
         null,
         null,
         null,
         null,
-        "Lina’s birthday is in three days. Finn wants to give her the blue ribbon from the merchant and a cake from Mistress Agnes, but he has no money, and he promised he wouldn’t steal anymore. On the evening of her birthday, he’ll be waiting for me in front of the house."
+        "Lina’s birthday is on {zi:ziua_linei+3}. Finn wants to give her the blue ribbon from the merchant and a cake from Mistress Agnes, but he has no money, and he promised he wouldn’t steal anymore. That evening, after six, he’ll be waiting for me in front of the house."
       ],
       "oferta": {
         "_nota": "Ales de Claude: la o zi după „Mama lui Finn” (cu mama vindecată, de la care știe toată casa). Și după „Mâncarea”: Lina vorbește de masă la petrecere (ales de Claude).",
@@ -5394,15 +5394,15 @@
               "conditii": {
                 "areObiect": "panglica_lina"
               },
-              "text": "Doamna Agnes e la tavernă. Panglica o am deja.",
-              "text_en": "Mistress Agnes is at the tavern. I already have the ribbon."
+              "text": "Doamna Agnes e la tavernă. Panglica o am deja. Ziua Linei: {zi:ziua_linei+3}, seara.",
+              "text_en": "Mistress Agnes is at the tavern. I already have the ribbon. Lina’s birthday: {zi:ziua_linei+3}, in the evening."
             },
-            "Doamna Agnes e la tavernă. Iar panglica o are negustorul: mă oprește el când intru în piață."
+            "Doamna Agnes e la tavernă. Iar panglica o are negustorul: mă oprește el când intru în piață. Ziua Linei: {zi:ziua_linei+3}, seara."
           ],
           "sfat_en": [
             null,
             null,
-            "Mistress Agnes is at the tavern. And the merchant has the ribbon: he’ll stop me himself when I walk into the market."
+            "Mistress Agnes is at the tavern. And the merchant has the ribbon: he’ll stop me himself when I walk into the market. Lina’s birthday: {zi:ziua_linei+3}, in the evening."
           ],
           "predare": {
             "text": "Doamna Agnes, ați putea face un tort?",
@@ -5519,11 +5519,11 @@
               "text": "Ziua Linei a trecut. Trebuie să vorbesc cu Finn.",
               "text_en": "Lina’s birthday has passed. I have to talk to Finn."
             },
-            "Făina de la moară și laptele de la vaci (cât e misiunea, munca îmi dă și din ele), mierea de la fermier (5 monede)."
+            "Făina de la moară și laptele de la vaci (cât e misiunea, munca îmi dă și din ele), mierea de la fermier (5 monede). Tortul trebuie să fie gata până pe {zi:ziua_linei+3}, seara."
           ],
           "sfat_en": [
             null,
-            "Flour from the mill and milk from the cows (while the quest lasts, working there gets me some of each), honey from the farmer (5 coins)."
+            "Flour from the mill and milk from the cows (while the quest lasts, working there gets me some of each), honey from the farmer (5 coins). The cake has to be ready by {zi:ziua_linei+3}, in the evening."
           ],
           "predare": {
             "text": "Am adus tot pentru tort.",
@@ -5624,8 +5624,8 @@
           }
         },
         {
-          "text": "În seara zilei ei, cu panglica și cu tortul, la Finn, în fața casei",
-          "text_en": "On the evening of her birthday, I bring the ribbon and the cake to Finn, in front of his house",
+          "text": "Pe {zi:ziua_linei+3}, seara, cu panglica și cu tortul, la Finn, în fața casei",
+          "text_en": "On {zi:ziua_linei+3}, in the evening, I bring the ribbon and the cake to Finn, in front of his house",
           "la": "hot",
           "gata": {
             "stare": {
@@ -5675,16 +5675,16 @@
               "conditii": {
                 "areObiect": "panglica_lina"
               },
-              "text": "În seara zilei ei (a treia zi de când mi-a spus), după șase, Finn mă așteaptă în fața casei. Panglica o am.",
-              "text_en": "On the evening of her birthday (the third day since he told me), after six, Finn waits for me in front of the house. I have the ribbon."
+              "text": "Pe {zi:ziua_linei+3}, seara, după șase, Finn mă așteaptă în fața casei. Panglica o am.",
+              "text_en": "On {zi:ziua_linei+3}, in the evening, after six, Finn waits for me in front of the house. I have the ribbon."
             },
-            "În seara zilei ei (a treia zi de când mi-a spus), după șase, Finn mă așteaptă în fața casei. Panglica o are negustorul: mă oprește când intru în piață."
+            "Pe {zi:ziua_linei+3}, seara, după șase, Finn mă așteaptă în fața casei. Panglica o are negustorul: mă oprește când intru în piață."
           ],
           "sfat_en": [
             null,
             null,
             null,
-            "On the evening of her birthday (the third day since he told me), after six, Finn waits for me in front of the house. The merchant has the ribbon: he’ll stop me when I walk into the market."
+            "On {zi:ziua_linei+3}, in the evening, after six, Finn waits for me in front of the house. The merchant has the ribbon: he’ll stop me when I walk into the market."
           ],
           "predare": {
             "text": "Am tot, Finn. Panglica și tortul.",

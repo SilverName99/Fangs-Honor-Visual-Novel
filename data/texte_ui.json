@@ -413,6 +413,7 @@
     "Salvare stricată": "Damaged save",
     "Salvată pe {data}": "Saved on {data}",
     "Șterge": "Delete",
-    "Ștergi salvarea aceasta? Ajunge în Coșul de gunoi.": "Delete this save? It goes to the Recycle Bin."
+    "Ștergi salvarea aceasta? Ajunge în Coșul de gunoi.": "Delete this save? It goes to the Recycle Bin.",
+    "{zi} (ziua {n})": "{zi} (day {n})"
   }
 }

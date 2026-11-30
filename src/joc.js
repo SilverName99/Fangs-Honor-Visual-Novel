@@ -9,6 +9,7 @@ import { VITEZE, viteza, seteazaViteza } from './viteza.js';
 import { elementLaPunct } from './lovire.js';
 import { stareNoua, context, avanseaza as avanseazaStare, costTimp, ziua, formatOra, schimbaNevoie } from './stare.js';
 import { inMinute, ziSaptamana } from './timp.js';
+import { puneZilele } from './zileText.js';
 import { aplicaEfecte } from './efecte.js';
 import { alegeEveniment, noteazaEveniment, caDialog, poateReveni } from './evenimente.js';
 import * as salvare from './salvare.js';
@@ -1372,6 +1373,7 @@ const dialog = creeazaDialog(ui, {
   numeVorbitor: (id, d) => (id === 'vale' ? 'Vale' : id === d.partener && d.numePartener ? d.numePartener : personaje.get(id)?.nume || id.replaceAll('_', ' ')),
   emotieVale: () => (stare.nevoi.viata < cfg.nevoi.prag ? 'ranit' : 'normal'),
   verificaConditii: (c) => verifica(c, context(stare)),
+  completeazaText: (x) => puneZilele(x, stare),
   laEfecte: (e) => {
     aplicaEfecte(e, joc);
     actualizeazaHud();

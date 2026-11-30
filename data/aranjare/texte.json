@@ -65,8 +65,8 @@
     "en": "What do you want me to tell you, lad? That he died a hero? They all die the same way. In the mud, crying and afraid."
   },
   "dialoguri/hot/noduri/lina_o7/text": {
-    "baza": "Știam eu! În seara zilei ei, după șase, te aștept în fața casei. Mama știe. Lina nu. Să nu-i spui nimic!",
-    "en": "I knew it! On the evening of her birthday, after six, I’ll be waiting for you outside our house. My mother knows about the surprise. Lina doesn’t. Don’t tell her anything!"
+    "baza": "Știam eu! Pe {zi:ziua_linei+3}, seara, după șase, te aștept în fața casei. Mama știe. Lina nu. Să nu-i spui nimic!",
+    "en": "I knew it! On {zi:ziua_linei+3}, in the evening, after six, I’ll be waiting for you outside our house. My mother knows about the surprise. Lina doesn’t. Don’t tell her anything!"
   },
   "dialoguri/soldat/noduri/ho7/text": {
     "baza": "De dragon, zicea el. Noi râdeam de el. Dragonii sunt ai Ordinului Flăcării, Vale, ai călăreților de la Caldrath, din munții de la nord, nu ai unui sat de la marginea regatului. Douăzeci de ierni am stat de strajă și n-am văzut niciunul. Nimeni de pe aici n-a văzut.",
