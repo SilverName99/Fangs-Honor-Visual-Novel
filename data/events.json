@@ -1090,6 +1090,7 @@
     {
       "id": "vis_2",
       "laTrezire": true,
+      "intuneric": 2500,
       "repetare": "o_data",
       "nume": "Al doilea vis",
       "nume_en": "The Second Dream",
@@ -1106,6 +1107,7 @@
     {
       "id": "vis_3",
       "laTrezire": true,
+      "intuneric": 2500,
       "repetare": "o_data",
       "nume": "Al treilea vis",
       "nume_en": "The Third Dream",
@@ -2104,6 +2106,7 @@
     {
       "id": "vis_4",
       "laTrezire": true,
+      "intuneric": 2500,
       "repetare": "o_data",
       "nume": "Al patrulea vis",
       "nume_en": "The Fourth Dream",

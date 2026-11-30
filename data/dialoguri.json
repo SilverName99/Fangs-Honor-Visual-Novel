@@ -30113,6 +30113,7 @@
         "text": "Cineva îmi spune numele. Nu tare. Ca și cum ar fi aici, lângă mine, de foarte mult timp.",
         "text_en": "Someone says my name. Not loudly. As if they’ve been here, beside me, for a very long time.",
         "imagine": "events/vis_5_1.png",
+        "intuneric": 2500,
         "grupGalerie": "Al cincilea vis",
         "grupGalerie_en": "The Fifth Dream",
         "urmator": "v2",

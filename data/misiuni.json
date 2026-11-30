@@ -3707,6 +3707,25 @@
           },
           "sfat": "Noaptea, după unsprezece (23–03), Finn mă așteaptă în fața casei lui, cu sacul. Unde e lumină, nu calc.",
           "sfat_en": "At night, after eleven (23–03), Finn waits for me in front of his house, with the sack. I don’t step where the light falls.",
+          "predare": {
+            "_nota": "Ales de Claude: noaptea, cât îl așteaptă Finn în fața casei, ? auriu (discuția pornește oricum din salutul lui, „lada_noapte”).",
+            "text": "Am venit, Finn.",
+            "text_en": "I’m here, Finn.",
+            "nod": "lada_noapte",
+            "conditii": {
+              "loc": "casa_finn",
+              "moment": [
+                "noaptea"
+              ],
+              "nu": {
+                "trecut": {
+                  "finn_lada_esec": {
+                    "subZile": 0.75
+                  }
+                }
+              }
+            }
+          },
           "indiciu": {
             "text": "Despre ladă...",
             "text_en": "About the strongbox...",
@@ -6643,6 +6662,21 @@
             null,
             "After eleven (23–03), Finn waits for me in front of his house."
           ],
+          "predare": {
+            "_nota": "Ales de Claude: noaptea, cât îl așteaptă Finn în fața casei (după „Ai promis”), ? auriu (discuția pornește oricum din salutul lui, „jarek_noapte”).",
+            "text": "Am venit, Finn.",
+            "text_en": "I’m here, Finn.",
+            "nod": "jarek_noapte",
+            "conditii": {
+              "loc": "casa_finn",
+              "moment": [
+                "noaptea"
+              ],
+              "stare": {
+                "finn_jarek": "promis"
+              }
+            }
+          },
           "indiciu": {
             "text": "Despre Jarek...",
             "text_en": "About Jarek...",

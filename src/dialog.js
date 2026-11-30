@@ -251,6 +251,31 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     if (activ?.asteaptaFilmul) return;
     const nod = idNod ? activ.dialog.noduri[idNod] : null;
     if (!nod) return inchide();
+    // „intuneric” la replică (cerut de autor: al cincilea vis, adormit lângă foc, ca visele de după somn): câteva
+    // secunde de ecran negru, pe care nu le sare nici un clic, nici o tastă, apoi replica; negrul se stinge abia când
+    // se vede imaginea ei. După un refresh chiar în vis, fără. Cât e negru, discuția stă pe loc, ca la așteptarea
+    // filmulețului
+    if (nod.intuneric && !reluat && activ.intunericLa !== idNod) {
+      const a = activ;
+      a.intunericLa = idNod;
+      a.asteaptaFilmul = true;
+      const negru = div('intuneric-vis');
+      negru.addEventListener('click', (e) => e.stopPropagation());
+      parinte.append(negru);
+      setTimeout(() => {
+        if (activ !== a) return negru.remove();
+        a.asteaptaFilmul = false;
+        arataNod(idNod, reluat, faraFilm);
+        const pornit = Date.now();
+        const stinge = () => {
+          if (el.classList.contains('asteapta-imaginea') && Date.now() - pornit < 15000) return setTimeout(stinge, 100);
+          negru.classList.add('se-stinge');
+          setTimeout(() => negru.remove(), 700);
+        };
+        stinge();
+      }, nod.intuneric);
+      return;
+    }
     // „filmLa” (un dialog lung, cu visul spre capăt: „Drumul trezirii”): filmulețul s-a descărcat pe fundal cât au mers
     // replicile de dinainte; la începutul visului (și la filmuleț, după un refresh în vis) discuția așteaptă, dacă mai
     // trebuie, să fie gata, ca visul să nu se oprească la jumătate

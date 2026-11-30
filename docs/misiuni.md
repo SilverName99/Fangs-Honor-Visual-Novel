@@ -814,7 +814,7 @@ Nu sunt misiuni, dar le folosești peste tot (decis de autor):
 
 ### ✅ Primul vis (nu e misiune)
 - **Prima noapte dormită** după discuția despre hârtii (oriunde; decis de autor: visele vin doar după un somn peste noapte, care prinde cel puțin 4 ore din 23–05, nu după câteva ore): Vale visează că e purtat de ceva uriaș care zboară, simte o căldură în piept „ca un al doilea foc”, apoi se trezește speriat.
-- **Întunericul** (cerut de autor): după imaginea somnului, 2,5 secunde de ecran negru, pe care nu le sare nici un clic, nici o tastă (`intuneric` la eveniment), apoi visul.
+- **Întunericul** (cerut de autor, la toate visele): după imaginea somnului, 2,5 secunde de ecran negru, pe care nu le sare nici un clic, nici o tastă (`intuneric` la eveniment; la al cincilea vis, la replica `v1`), apoi visul.
 - **Imagine:** `events/vis_1.png`. Ca toate visele, cu ceață pe marginile ecranului (`vis: true` la dialog).
 - **Filmulețul** (decis de autor): `events/vis_1.mp4`, 15 secunde: ochii lui Vale de aproape, care se deschid încet, ca la trezire; apoi camera se dă înapoi până la încadrarea din `vis_1.png` (Vale pe spatele dragonului, deasupra norilor) și, la sfârșit, dragonul plonjează. Nu se sare cu un clic (cerut de autor, la fel toate filmulețele). Galeria: „Primul vis”.
 
@@ -1050,7 +1050,7 @@ Nu sunt misiuni, dar le folosești peste tot (decis de autor):
 
 ### ✅ Lada colectorului
 - **Pornește** (decis de autor): după „Mâncarea” și „Mama lui Finn”, la Finn: „Ce te frământă, Finn?” → „Sunt cu tine.” Colectorul ține banii taxei într-o ladă, la poartă; noaptea pleacă, paznicul doarme, doar patrula mai trece din când în când, cu o torță.
-- **Pasul:** după unsprezece (23–03, ales de Claude), **Finn te așteaptă în fața casei lui, cu sacul** (decis de autor: sprite-ul `sprites/hot_casa_finn.png`, pe imaginea casei de afară); apeși pe el → „Să mergem.” În noaptea de după o încercare ratată îți spune „Mâine noapte”.
+- **Pasul:** după unsprezece (23–03, ales de Claude), **Finn te așteaptă în fața casei lui, cu sacul** (decis de autor: sprite-ul `sprites/hot_casa_finn.png`, pe imaginea casei de afară), cu **? auriu** deasupra (cerut de autor: era gri; la fel la „Ultima treabă pentru Jarek”, noaptea, în fața casei); apeși pe el → „Să mergem.” În noaptea de după o încercare ratată îți spune „Mâine noapte”.
 - **Imaginile** (decis de autor): (1) vă apropiați de poartă; (2), (3), (4) **furișatul**, din ascunzătoare în ascunzătoare, toate văzute încă din prima imagine (decis de autor): lemnele de lângă casă / căruța stricată, apoi butoaiele de lângă palisadă / căruța, apoi, din spatele butoaielor (orcul cu torța s-a dus la cel de la foc), pe după taraba cu lada, prin umbră / drept prin noroi, pe lângă căruță; pe fiecare imagine sunt două locuri, unul sigur, celălalt îl alertează pe orc (le desenezi tu în editor, la Aranjare → Ecrane → „Furișatul: Lada colectorului (1/2/3)”, zonele „Pe aici e sigur” și „Pe aici te vede orcul”; arată la fel, deci jucătorul alege după ce vede în imagine, de exemplu lumina torței); (5) Finn deschide lada și puneți totul în sac; (6) plecați cu sacul.
 - **Greșit** la oricare pas: imaginea fugii (`finn_lada_esec.png`), orcul se uită din depărtare; încerci din nou abia noaptea următoare.
 - **Recompensa:** încrederea lui Finn +1, 30 de monede (`TODO` echilibru) și **tot ce au luat orcii la pedepse** (afară de fierul lui Bram, care are drumul lui). Jumătate din bani îi împarte Finn oamenilor de la margine.
