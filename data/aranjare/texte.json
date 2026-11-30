@@ -34,5 +34,10 @@
   "events/evenimente/#fier_recuperat/text": {
     "baza": "Ia-ți fierul, omule, și du-l la fierarul tău. Și să nu te pierzi... Te mai așteptăm pe la poartă: taxa, zarurile, ce mai ai tu de dat.",
     "en": "Take your iron, human, and carry it to your blacksmith. And don’t get shy... We’ll be expecting you at the gate: the tax, the dice, whatever else you’ve got to give."
+  },
+  "dialoguri/taverna_scandal_victorie/noduri/d/text": {
+    "baza": "Eu n-am pe nimeni acasă, băiete. Tu ai o mamă care te așteaptă. Să nu uiți asta data viitoare.",
+    "ro": "Băiete, îți mulțumesc pentru ajutor... poate este în sfârșit timpul pentru o schimbare.",
+    "en": "Lad, thanks for the help... maybe it’s finally time for a change.\n"
   }
 }
