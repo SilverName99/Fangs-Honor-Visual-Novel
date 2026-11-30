@@ -18,5 +18,9 @@
   "dialoguri/finn_butuc/noduri/e/text": {
     "baza": "Asta știe tot satul. Eu te-am întrebat de ce.",
     "en": "The whole village knows that. I asked you WHY."
+  },
+  "dialoguri/finn_butuc/noduri/i/text": {
+    "baza": "Ai fi vrut s-o vezi murind, ca să mă crezi?",
+    "en": "Do you need to watch her die before you believe me?!"
   }
 }
