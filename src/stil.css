@@ -4974,6 +4974,35 @@ svg.zone {
   cursor: pointer;
 }
 
+/* Titlul peste o imagine din discuție (cerut de autor: începutul recapitulării de la final), auriu, ca „Sfârșitul
+   Actului I”; apare încet, stă și se stinge cât ține imaginea (durata vine din replică) */
+.titlu-peste-imagine {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  animation: titlu-peste-imagine 4s ease forwards;
+}
+.titlu-peste-imagine span {
+  padding: 0.3em 1.2em 0.4em;
+  font: 700 96px/1.15 'Dancing Script', cursive;
+  color: #ecc96a;
+  text-align: center;
+  text-shadow: 0 3px 0 #4f3409, 0 0 40px rgba(255, 205, 110, 0.45), 0 0 18px rgba(0, 0, 0, 0.85);
+  /* O umbră moale în spatele scrisului, ca să se citească pe orice imagine */
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 45%, transparent 72%);
+}
+@keyframes titlu-peste-imagine {
+  0% { opacity: 0; transform: scale(0.96); }
+  25% { opacity: 1; transform: scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 /* Galeria și Opțiunile din meniul principal stau peste masa cu cartea */
 .acoperitor.ecran-meniu.peste-prolog {
   z-index: 40;

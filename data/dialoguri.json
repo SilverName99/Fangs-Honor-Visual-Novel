@@ -33072,18 +33072,22 @@
       },
       "s01": {
         "imagine": "events/victorie_poarta.png",
-        "durata": 4000,
+        "titlu": "Ce ne-a adus până aici",
+        "titlu_en": "What Brought Us Here",
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s02",
         "efecte": {
           "muzica": "final"
         },
-        "_nota": "Decis de autor: recapitularea, cu melodia de final (sunete/muzica/final.mp3, 3:42) pe fundal: 10 imagini ale victoriei, apoi 45 din tot jocul, câte 4 secunde (55 × 4 = 3:40). „Sari peste” duce la pat."
+        "_nota": "Decis de autor: recapitularea, cu melodia de final (sunete/muzica/final.mp3, 3:42) pe fundal: 10 imagini ale victoriei, apoi 45 din tot jocul, câte 3,855 secunde, ca melodia să se termine fix când începe filmulețul (cerut de autor): 55 × 3,855 + patul și perna (2 × 5) = 222 de secunde. Imaginile țin ritmul unui ceas comun (dialog.js), deci încărcarea lor nu le întârzie. „Sari peste” duce la pat."
       },
       "s01a": {
         "imagine": "events/victorie_poarta_armura.png",
-        "durata": 4000,
+        "titlu": "Ce ne-a adus până aici",
+        "titlu_en": "What Brought Us Here",
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s02",
@@ -33093,7 +33097,7 @@
       },
       "s02": {
         "imagine": "events/victorie_sateni.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": [
@@ -33110,378 +33114,378 @@
       },
       "s03": {
         "imagine": "events/victorie_miriam.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s04"
       },
       "s03a": {
         "imagine": "events/victorie_miriam_armura.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s04"
       },
       "s04": {
         "imagine": "events/victorie_steag.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s05"
       },
       "s05": {
         "imagine": "events/victorie_clopot.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s06"
       },
       "s06": {
         "imagine": "events/victorie_bram.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s07"
       },
       "s07": {
         "imagine": "events/victorie_marginea.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s08"
       },
       "s08": {
         "imagine": "events/victorie_kaia.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s09"
       },
       "s09": {
         "imagine": "events/victorie_cimitir.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s10"
       },
       "s10": {
         "imagine": "events/victorie_fereastra.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s11"
       },
       "s11": {
         "imagine": "events/micul_dejun.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s12"
       },
       "s12": {
         "imagine": "events/acoperis_reparat.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s13"
       },
       "s13": {
         "imagine": "events/bram_fier_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s14"
       },
       "s14": {
         "imagine": "events/poarta_fier_recuperat.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s15"
       },
       "s15": {
         "imagine": "events/kaia_intalnire_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s16"
       },
       "s16": {
         "imagine": "events/kaia_tabara.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s17"
       },
       "s17": {
         "imagine": "events/taverna_scandal_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s18"
       },
       "s18": {
         "imagine": "events/finn_butuc.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s19"
       },
       "s19": {
         "imagine": "events/finn_eliberat_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s20"
       },
       "s20": {
         "imagine": "events/agnes_camera_3.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s21"
       },
       "s21": {
         "imagine": "events/vis_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s22"
       },
       "s22": {
         "imagine": "events/pivnita_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s23"
       },
       "s23": {
         "imagine": "events/finn_vindecare_3.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s24"
       },
       "s24": {
         "imagine": "events/kaia_capcane_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s25"
       },
       "s25": {
         "imagine": "events/kaia_ember_alifie.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s26"
       },
       "s26": {
         "imagine": "events/kaia_amintire_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s27"
       },
       "s27": {
         "imagine": "events/inel_primit.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s28"
       },
       "s28": {
         "imagine": "events/roderick_lumanari_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s29"
       },
       "s29": {
         "imagine": "events/roderick_locul_4.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s30"
       },
       "s30": {
         "imagine": "events/vis_2_5.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s31"
       },
       "s31": {
         "imagine": "events/miriam_cina_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s32"
       },
       "s32": {
         "imagine": "events/antrenament_lovitura.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s33"
       },
       "s33": {
         "imagine": "events/bram_forja_3.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s34"
       },
       "s34": {
         "imagine": "events/lumina_padure_3.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s35"
       },
       "s35": {
         "imagine": "events/bram_cufar.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s36"
       },
       "s36": {
         "imagine": "events/elian_secret_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s37"
       },
       "s37": {
         "imagine": "events/toiag_cristal_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s38"
       },
       "s38": {
         "imagine": "events/kaia_soim_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s39"
       },
       "s39": {
         "imagine": "events/kaia_baza_2.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s40"
       },
       "s40": {
         "imagine": "events/paine_vaduve_4.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s41"
       },
       "s41": {
         "imagine": "events/steag_roderick.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s42"
       },
       "s42": {
         "imagine": "events/finn_lada_4.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s43"
       },
       "s43": {
         "imagine": "events/finn_cimitir_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s44"
       },
       "s44": {
         "imagine": "events/vis_4_4.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s45"
       },
       "s45": {
         "imagine": "events/finn_custi_3.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s46"
       },
       "s46": {
         "imagine": "events/elian_cimitir_3.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s47"
       },
       "s47": {
         "imagine": "events/drum_plecare.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s48"
       },
       "s48": {
         "imagine": "events/drum_foc_1.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s49"
       },
       "s49": {
         "imagine": "events/drum_pod.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s50"
       },
       "s50": {
         "imagine": "events/drum_rapa.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s51"
       },
       "s51": {
         "imagine": "events/drum_mana.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s52"
       },
       "s52": {
         "imagine": "events/drum_acasa.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s53"
       },
       "s53": {
         "imagine": "events/revolta_foc.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s54"
       },
       "s54": {
         "imagine": "events/revolta_cuvant.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "s55"
       },
       "s55": {
         "imagine": "events/finala_corn.png",
-        "durata": 4000,
+        "durata": 3855,
         "trecere": 800,
         "sari": "p1",
         "urmator": "p1"

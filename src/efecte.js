@@ -81,7 +81,8 @@ const efecte = {
   reia: (v, joc) => setTimeout(() => joc.reiaInstantaneu(v), 0),
   jocNou: (v, joc) => setTimeout(() => joc.jocNou(), 0),
   // Sfârșitul Actului I: ecranul negru cu titlul auriu, apoi meniul principal
-  sfarsitActului: (v, joc) => setTimeout(() => joc.sfarsitActului(), 0),
+  // Pe loc (nu după replică): ecranul negru acoperă imediat tot, fără să mai clipească chenarul gol al replicii
+  sfarsitActului: (v, joc) => joc.sfarsitActului(),
   // Lucrurile tatei stau în cufărul de acasă până la lupta finală (cerut de autor): platoșa, după ce i-o pune Bram pe
   // umeri și îl vede mama, trece și ea acolo, de pe Vale sau din rucsac (și peste limita cufărului, ca să nu se piardă)
   inCufar: (v, joc) =>

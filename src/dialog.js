@@ -1,4 +1,4 @@
-import { elementImagine, schimbaImagine } from './imagini.js';
+import { elementImagine, schimbaImagine, preincarca } from './imagini.js';
 import { volumEfecte } from './sunet.js';
 import { urlFilm, filmLipsa } from './filme.js';
 // Numele ochiului (pentru cititoarele de ecran) e în limba jocului; replicile vin deja traduse din date
@@ -346,9 +346,39 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
       if (activ?.nod === nod) arataNod(nod.sari);
     };
     if (nod.durata) {
-      const porneste = () => setTimeout(() => activ?.nod === nod && arataNod(urmatorul(nod)), nod.durata);
+      // Imaginile care trec singure una după alta (recapitularea de la final, pe melodie) țin ritmul unui ceas comun:
+      // fiecare se termină la sfârșitul plănuit al celei dinainte plus durata ei, nu după ce s-a încărcat. Altfel
+      // încărcarea fiecărei imagini se aduna, iar cele 55 de imagini de câte 4 secunde treceau de 3:42, cât ține
+      // melodia (cerut de autor). Una întârziată stă totuși măcar o secundă și jumătate
+      const dinLant = activ.ritmPana != null;
+      const porneste = () => {
+        if (activ?.nod !== nod) return;
+        const acum = performance.now();
+        activ.ritmPana = (dinLant ? activ.ritmPana : acum) + nod.durata;
+        setTimeout(() => activ?.nod === nod && arataNod(urmatorul(nod)), Math.max(activ.ritmPana - acum, dinLant ? 1500 : 0));
+      };
       if (el.classList.contains('asteapta-imaginea')) activ.dupaImagine = porneste;
       else porneste();
+      // Următoarele două imagini se descarcă de acum, ca să fie gata la timp
+      for (let id = urmatorul(nod), i = 0; id && i < 2; i++) {
+        const n = activ.dialog.noduri[id];
+        if (n?.imagine) preincarca(n.imagine);
+        id = urmatorul(n);
+      }
+    } else activ.ritmPana = null;
+    // „titlu” la replică (cerut de autor: începutul recapitulării de la final, „Ce ne-a adus până aici”): un titlu
+    // auriu, scris frumos, peste imaginea ei; apare încet odată cu imaginea și se stinge înainte de cea următoare
+    // (animația ține cât stă imaginea, ca recapitularea să rămână potrivită pe melodie)
+    el.querySelector('.titlu-peste-imagine')?.remove();
+    if (nod.titlu) {
+      const titlu = Object.assign(document.createElement('div'), { className: 'titlu-peste-imagine' });
+      titlu.append(Object.assign(document.createElement('span'), { textContent: nod.titlu }));
+      if (nod.durata) titlu.style.animationDuration = `${nod.durata}ms`;
+      const arata = () => activ?.nod === nod && el.append(titlu);
+      if (el.classList.contains('asteapta-imaginea')) {
+        const inainte = activ.dupaImagine;
+        activ.dupaImagine = () => (inainte?.(), arata());
+      } else arata();
     }
     if (!reluat && !faraFilm) laEfecte(nod.efecte);
     if (!activ) return; // un efect (de exemplu leșinul) poate închide dialogul
@@ -560,6 +590,7 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     inchideHarta();
     lasaFilmul();
     el.hidden = true;
+    el.querySelector('.titlu-peste-imagine')?.remove();
     fundal.replaceChildren();
     el.classList.remove('cu-imagine', 'asteapta-imaginea', 'vis', 'fara-caseta', 'ascuns-text');
     parinte.classList.remove('in-dialog');

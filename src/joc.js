@@ -1579,17 +1579,23 @@ function deschideMeniulPrincipal() {
 // Sfârșitul Actului I (cerut de autor): după filmulețul cu ochiul de dragon, ecranul stă negru câteva secunde, apoi
 // apare titlul, auriu; apoi meniul principal. Jocul s-a încheiat (decis de autor): meniul nu mai are „Continuă”
 function sfarsitActului() {
-  dialog.inchide();
+  // Ecranul negru apare pe loc, chiar din efectul replicii (cerut de autor: între filmuleț și el clipea chenarul gol al
+  // ultimei replici); discuția se închide abia după ce s-a terminat replica, ca efectele ei să nu se calce
+  const ecran = div('sfarsit-act');
+  ui.append(ecran);
   // Sub ecranul negru nu se aude nimic (nici ambianța camerei, care pornea la loc după muzica de final)
+  sunet.liniste();
+  setTimeout(() => restulSfarsitului(ecran), 0);
+}
+function restulSfarsitului(ecran) {
+  dialog.inchide();
   sunet.liniste();
   stare.reluare = null;
   stare.scena = 'casa.camera_vale';
   salveaza();
   aSalvare = true;
-  const ecran = div('sfarsit-act');
   const titlu = div('titlu-sfarsit-act', t('Sfârșitul Actului I'));
   ecran.append(titlu);
-  ui.append(ecran);
   let gata = false;
   // Meniul principal se deschide întâi sub ecranul negru, apoi negrul se stinge peste el (fără să se vadă satul între ele)
   const spreMeniu = () => {
