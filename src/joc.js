@@ -1499,16 +1499,16 @@ const ecranMagazin = creeazaEcranMagazin(ui, joc);
 // Un clic pe orice buton sau alegere are sunetul lui (mic, discret)
 // Săgețile cărții au doar sunetul paginii (decis de autor), fără clic peste el
 addEventListener('click', (e) => e.target.closest?.('.buton, .alegere') && !e.target.closest('.inapoi-carte, .inainte-carte') && sunet.efect('clic'), { capture: true });
-// Pe tabletă (cerut de autor): butoanele doar cu iconiță (sus, în HUD, și pe tabla din luptă) își arată numele la hover,
-// care cu degetul nu există. Acolo, prima atingere arată numele și ce face („Atac (11–13 daune)”), iar a doua îl
-// apasă; o atingere în altă parte ascunde numele. Cu mouse-ul, totul rămâne ca înainte
+// Pe tabletă (cerut de autor): butoanele din luptă își arată numele și ce fac („Atac (11–13 daune)”) la hover, care cu
+// degetul nu există. Acolo, prima atingere arată eticheta, iar a doua îl apasă; o atingere în altă parte o ascunde.
+// Cu mouse-ul, totul rămâne ca înainte. Butoanele din HUD merg dintr-o atingere (cerut de autor: nu au nevoie de explicații)
 let ultimulPointer = 'mouse';
 let cuEticheta = null;
 addEventListener('pointerdown', (e) => (ultimulPointer = e.pointerType), { capture: true });
 addEventListener(
   'click',
   (e) => {
-    const b = e.target.closest?.('.buton-lupta, .buton-hud');
+    const b = e.target.closest?.('.buton-lupta');
     if (cuEticheta && cuEticheta !== b) cuEticheta.classList.remove('eticheta-aratata');
     if (cuEticheta !== b) cuEticheta = null;
     if (!b || ultimulPointer === 'mouse' || b.disabled) return;

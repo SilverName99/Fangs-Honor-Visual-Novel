@@ -1927,26 +1927,6 @@ svg.zone {
 .buton-lupta.eticheta-aratata .eticheta-lupta {
   display: flex;
 }
-/* Pe tabletă, prima atingere pe un buton din HUD îi arată numele (din „title”, care cu degetul nu apare), sub el */
-.buton.buton-hud.eticheta-aratata {
-  position: relative;
-  border-color: #e0bd7a;
-}
-.buton.buton-hud.eticheta-aratata::after {
-  content: attr(title);
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  padding: 6px 14px;
-  font: 600 22px Georgia, serif;
-  color: #f3e6c8;
-  white-space: nowrap;
-  pointer-events: none;
-  background: #1e2a4a;
-  border: 2px solid #6b5a3a;
-}
 /* Pe tabletă, ținând degetul pe un obiect nu apare meniul browserului (copiază, salvează imaginea) */
 .ecran-inventar .celula,
 .ecran-inventar .slot {
