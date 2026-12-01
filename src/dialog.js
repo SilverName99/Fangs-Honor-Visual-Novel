@@ -117,6 +117,7 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
   function lasaFilmul() {
     opresteFilmul();
     film = null;
+    el.classList.remove('film-pornit');
   }
 
   function filmNou(src, deLa) {
@@ -199,6 +200,10 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
         // Cele de dinainte (imaginea de sub replica veche) dispar abia când se vede filmulețul
         for (const x of [...fundal.children]) if (x !== f.strat) x.remove();
         f.strat.classList.add('vizibil');
+        // „asteapta-imaginea” rămâne până la capătul filmulețului (ce vine după el îl așteaptă), dar filmulețul se vede de
+        // acum: după asta se ia negrul de dinaintea visului, nu după tot filmulețul (cerut de autor: la primul vis,
+        // filmulețul mergea în spatele ecranului negru)
+        el.classList.add('film-pornit');
       }
       // Imaginea-cheie a replicii intră în galeria din meniu și rămâne fundalul ei după un refresh
       if (nod.imagine && activ) {
@@ -268,7 +273,8 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
         arataNod(idNod, reluat, faraFilm);
         const pornit = Date.now();
         const stinge = () => {
-          if (el.classList.contains('asteapta-imaginea') && Date.now() - pornit < 15000) return setTimeout(stinge, 100);
+          const asteapta = el.classList.contains('asteapta-imaginea') && !el.classList.contains('film-pornit');
+          if (asteapta && Date.now() - pornit < 15000) return setTimeout(stinge, 100);
           negru.classList.add('se-stinge');
           setTimeout(() => negru.remove(), 700);
         };
@@ -596,7 +602,7 @@ export function creeazaDialog(parinte, { numeVorbitor, emotieVale, verificaCondi
     el.hidden = true;
     el.querySelector('.titlu-peste-imagine')?.remove();
     fundal.replaceChildren();
-    el.classList.remove('cu-imagine', 'asteapta-imaginea', 'vis', 'fara-caseta', 'ascuns-text');
+    el.classList.remove('cu-imagine', 'asteapta-imaginea', 'vis', 'fara-caseta', 'ascuns-text', 'film-pornit');
     parinte.classList.remove('in-dialog');
     const { dialog, ambianta } = activ;
     activ = null;

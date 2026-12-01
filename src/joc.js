@@ -801,7 +801,8 @@ function intuneric(ms, apoi) {
     apoi();
     const pornit = Date.now();
     const stinge = () => {
-      const seVede = (dialog.activ() && !ui.querySelector('.dialog.asteapta-imaginea')) || ui.querySelector('.ecran-incarcare');
+      // Se vede ceva: imaginea replicii sau filmulețul pornit (care ține „asteapta-imaginea” până la capătul lui)
+      const seVede = (dialog.activ() && (!ui.querySelector('.dialog.asteapta-imaginea') || ui.querySelector('.dialog.film-pornit'))) || ui.querySelector('.ecran-incarcare');
       if (!seVede && Date.now() - pornit < 15000) return setTimeout(stinge, 100);
       ecran.classList.add('se-stinge');
       setTimeout(() => ecran.remove(), 700);
