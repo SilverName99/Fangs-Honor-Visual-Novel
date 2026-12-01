@@ -22,7 +22,8 @@ Imaginile **nu** sunt în GitHub: stau pe VPS, în `/srv/fangs-vn/assets`.
 curl -fsSL https://raw.githubusercontent.com/SilverName99/Fangs-Honor-Visual-Novel/main/tools/vps/instalare.sh -o /root/instalare-vn.sh && bash /root/instalare-vn.sh
 ```
 
-Scriptul cere pe parcurs: adăugarea unei chei în GitHub și o parolă pentru site.
+Scriptul cere pe parcurs: adăugarea unei chei în GitHub și o parolă pentru editor (jocul se deschide fără parolă).
+Pe un VPS instalat înainte, parola se mută doar pe editor cu: `bash /srv/fangs-vn/app/tools/vps/parola_doar_editor.sh`.
 La final: editorul e la `https://visual-novel.fangs-and-honor.com/editor.html`.
 
 ## Local (pentru dezvoltare)

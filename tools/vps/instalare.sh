@@ -121,9 +121,9 @@ sleep 2
 curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" || opreste "Serverul nu pornește. Vezi: journalctl -u $SERVICIU -n 50"
 gata "Serverul merge (doar local, pe portul $PORT; din afară se intră prin nginx)."
 
-pas "7/8 Parola site-ului"
+pas "7/8 Parola editorului"
 if [ ! -s "$PAROLE" ] || [ "${PAROLA_NOUA:-0}" = 1 ]; then
-  read -r -p "Nume de utilizator pentru site: " U
+  read -r -p "Nume de utilizator pentru editor: " U
   while true; do
     read -r -s -p "Parola: " P1; echo
     read -r -s -p "Parola din nou: " P2; echo
@@ -155,9 +155,30 @@ server {
         root /var/www/html;
     }
 
-    location / {
+    # Parola e doar pe editor și pe API (cerut de autor): jocul se deschide fără parolă
+    location = /editor.html {
         auth_basic "Fangs&Honor";
         auth_basic_user_file $PAROLE;
+        proxy_pass http://127.0.0.1:$PORT;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_request_buffering off;
+        proxy_read_timeout 600s;
+    }
+
+    location ^~ /api/ {
+        auth_basic "Fangs&Honor";
+        auth_basic_user_file $PAROLE;
+        proxy_pass http://127.0.0.1:$PORT;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_request_buffering off;
+        proxy_read_timeout 600s;
+    }
+
+    location / {
+        # Jocul e public, dar nu-l vrem în motoarele de căutare (ales de Claude)
+        add_header X-Robots-Tag "noindex, nofollow" always;
         proxy_pass http://127.0.0.1:$PORT;
         proxy_set_header Host \$host;
         proxy_set_header X-Forwarded-Proto \$scheme;
@@ -193,5 +214,5 @@ else
 fi
 
 printf '\n\033[1;32mGATA!\033[0m\n'
-echo "  Editorul: https://$DOMENIU/editor.html"
-echo "  Jocul:    https://$DOMENIU/"
+echo "  Editorul: https://$DOMENIU/editor.html (cu parolă)"
+echo "  Jocul:    https://$DOMENIU/ (fără parolă)"

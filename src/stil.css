@@ -4398,7 +4398,7 @@ svg.zone {
   cursor: pointer;
 }
 /* Butoanele de jos: limba, „Sari peste” (sau „Începe povestea”) și sunetul, unul lângă altul, la mijloc; la hartă doar
-   „Începe povestea” (cerut de autor) */
+   „Înapoi” și „Începe povestea” (cerut de autor) */
 .butoane-prolog {
   position: absolute;
   left: 0;
@@ -4414,7 +4414,8 @@ svg.zone {
   pointer-events: auto;
 }
 .ecran-prolog.la-harta .comuta-carte,
-.ecran-prolog.la-harta .sunet-prolog {
+.ecran-prolog.la-harta .sunet-prolog,
+.ecran-prolog:not(.la-harta) .inapoi-prolog {
   display: none;
 }
 

@@ -1927,7 +1927,7 @@ function deschideMeniul({ doar, laIncarcare } = {}) {
     const randEcran = div('rand-optiune');
     randEcran.append(
       div('nume-optiune', t('Ecran complet')),
-      buton(document.fullscreenElement ? t('Ieși din ecran complet') : t('Pornește'), 'buton-mic-meniu', () => {
+      buton(eEcranComplet() ? t('Ieși din ecran complet') : t('Pornește'), 'buton-mic-meniu', () => {
         comutaEcranComplet();
         setTimeout(arataOptiunile, 300);
       }),
@@ -2036,12 +2036,33 @@ stratLume.addEventListener('pointermove', (ev) => seteazaSubMouse(interactivLa(e
 stratLume.addEventListener('pointerleave', () => seteazaSubMouse(null));
 stratLume.addEventListener('click', (ev) => interactivLa(ev)?.clic());
 
+// În Testarea din editor, „▶ Pornește visul” pune pe tot ecranul chiar cadrul jocului (cerut de autor), deci ecranul
+// complet poate fi al editorului: butonul și tasta F îl recunosc și îl închid, în loc să ceară încă unul peste el
+function documentCuEcranComplet() {
+  if (document.fullscreenElement) return document;
+  try {
+    if (window.parent !== window && window.parent.document.fullscreenElement) return window.parent.document;
+  } catch {
+    // jocul nu e în editor
+  }
+  return null;
+}
+function eEcranComplet() {
+  return !!documentCuEcranComplet();
+}
+
 function comutaEcranComplet() {
   // Browserul cere ca ecranul complet să pornească dintr-un click; F11 merge și el
-  if (document.fullscreenElement) document.exitFullscreen?.();
+  const d = documentCuEcranComplet();
+  if (d) d.exitFullscreen?.();
   else document.documentElement.requestFullscreen?.().catch(() => mesaj(t('Browserul nu permite ecran complet aici. Încearcă F11.')));
 }
 document.addEventListener('fullscreenchange', () => afiseaza());
+try {
+  if (window.parent !== window) window.parent.document.addEventListener('fullscreenchange', () => afiseaza());
+} catch {
+  // jocul nu e în editor
+}
 
 // Semnele misiunilor în afara dialogului (decis de autor): ! / ? deasupra personajului din scenă și deasupra
 // clădirii (sau ușii) unde e el acum, ca să știi la cine să mergi fără să deschizi cartea. Se pot opri din Opțiuni
@@ -2275,7 +2296,7 @@ function afiseaza() {
     // Cartea se deschide la misiuni; „Personaje” de lângă „Închide” trece la cartea personajelor
     butonHud('personaje', '📖', t('Cartea (misiuni, personaje)'), () => carte.deschide()),
     butonHud('meniu', '☰', t('Meniu'), deschideMeniul),
-    butonHud('ecran', '⤢', document.fullscreenElement ? t('Ieși') : t('Ecran complet'), comutaEcranComplet),
+    butonHud('ecran', '⤢', eEcranComplet() ? t('Ieși') : t('Ecran complet'), comutaEcranComplet),
   );
   inapoi.replaceChildren();
   if (d.parinte) {

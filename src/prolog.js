@@ -13,8 +13,8 @@ import { laSchimbareaLimbii, limbaJoc, seteazaLimba } from './limba.js';
 
 // Limba aleasă aici e și limba jocului (decis de autor): o ține minte limba.js, sub aceeași cheie ca înainte
 const LIMBI = {
-  ro: { capitol: 'Capitolul', alta: 'English', sari: 'Sari peste', incepe: 'Începe povestea', inchide: 'Închide', deschide: 'Apasă pe carte ca s-o deschizi', fara: '🔇 Fără muzică', cu: '🔊 Pornește muzica' },
-  en: { capitol: 'Chapter', alta: 'Română', sari: 'Skip', incepe: 'Begin the story', inchide: 'Close', deschide: 'Click the book to open it', fara: '🔇 Mute music', cu: '🔊 Play music' },
+  ro: { capitol: 'Capitolul', alta: 'English', sari: 'Sari peste', incepe: 'Începe povestea', inchide: 'Închide', inapoi: 'Înapoi', deschide: 'Apasă pe carte ca s-o deschizi', fara: '🔇 Fără muzică', cu: '🔊 Pornește muzica' },
+  en: { capitol: 'Chapter', alta: 'Română', sari: 'Skip', incepe: 'Begin the story', inchide: 'Close', inapoi: 'Back', deschide: 'Click the book to open it', fara: '🔇 Mute music', cu: '🔊 Play music' },
 };
 const ROMANE = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
@@ -177,8 +177,9 @@ export function creeazaPrologul(parinte, joc) {
   function pagina(i) {
     const p = pagini[i];
     const pag = div(`pagina ${i % 2 ? 'dreapta' : 'stanga'}`);
-    // Un clic pe pagina din dreapta dă pagina, pe cea din stânga se întoarce (cerut de autor)
-    if (p && p.tip !== 'harta') {
+    // Un clic pe pagina din dreapta dă pagina, pe cea din stânga se întoarce (cerut de autor); la hartă, doar
+    // marginea paginii din stânga (harta e peste amândouă și un clic pe ea o mărește) se întoarce
+    if (p && (p.tip !== 'harta' || i % 2 === 0)) {
       pag.classList.add('se-da-prolog');
       pag.onclick = () => intoarce(i % 2 ? 1 : -1);
     }
@@ -227,6 +228,7 @@ export function creeazaPrologul(parinte, joc) {
 
   function butoane() {
     el.querySelector('.comuta-carte').textContent = LIMBI[limba].alta;
+    el.querySelector('.inapoi-prolog').textContent = LIMBI[limba].inapoi;
     const titlu = el.querySelector('.titlu-coperta-prolog');
     if (titlu) {
       titlu.textContent = prolog().titlu?.[limba] || '';
@@ -237,7 +239,7 @@ export function creeazaPrologul(parinte, joc) {
     if (indemn) indemn.textContent = LIMBI[limba].deschide;
     // La un joc nou: „Sari peste”, iar pe ultima foaie „Începe povestea”; la recitire (din galerie): „Închide”.
     // Lângă el, muzica de fundal a cărții (cerut de autor): se oprește doar aici; în joc, sunetele merg ca de obicei.
-    // La hartă rămâne doar „Începe povestea”
+    // La hartă rămân doar „Înapoi” și „Începe povestea”
     const ultima = !inchisa && foaie >= numarFoi() - 1;
     const gata = el.querySelector('.inchide-carte');
     gata.textContent = recitire ? LIMBI[limba].inchide : ultima ? LIMBI[limba].incepe : LIMBI[limba].sari;
@@ -478,6 +480,8 @@ export function creeazaPrologul(parinte, joc) {
     );
     el.querySelector('.butoane-prolog').append(
       buton('buton-mic-meniu comuta-carte', '', schimbaLimba),
+      // La hartă, de unde paginile nu se mai dau cu un clic pe ele (cerut de autor: să se poată întoarce)
+      buton('buton-mic-meniu inapoi-prolog', '', () => intoarce(-1)),
       buton('buton-mic-meniu inchide-carte', '', () => inchide()),
       butonMuzica(),
     );

@@ -70,13 +70,18 @@ function incarcaTestul() {
   finalCerut = null;
 }
 document.getElementById('reincarca-test').onclick = () => incarcaTestul();
+// Visul și finalul pornite din galerie se văd direct pe tot ecranul (cerut de autor). Browserul dă ecranul complet
+// doar dintr-un clic, deci se cere aici, încă în clicul de pe buton, pe cadrul Testării; Esc (sau F) îl închide
+const peTotEcranul = () => cadru.requestFullscreen?.().catch(() => {});
 document.addEventListener('porneste-vis', (e) => {
   visCerut = e.detail;
   document.querySelector('.taburi button[data-tab="testare"]').click();
+  peTotEcranul();
 });
 document.addEventListener('porneste-final', (e) => {
   finalCerut = e.detail;
   document.querySelector('.taburi button[data-tab="testare"]').click();
+  peTotEcranul();
 });
 
 // ----- starea sincronizării (build + GitHub) -----
