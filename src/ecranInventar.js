@@ -140,6 +140,9 @@ export function creeazaEcranInventar(parinte, joc) {
 
   // ----- drag & drop cu pointerul (merge și cu scena scalată) -----
   function tragere(elSursa, sursa, idObiect) {
+    // Pe tabletă (cerut de autor: drag & drop-ul nu mergea), fără asta browserul ia gestul degetului drept derulare și
+    // oprește tragerea la prima mișcare; obiectul se trage, iar lista se derulează de pe spațiile dintre obiecte
+    elSursa.style.touchAction = 'none';
     elSursa.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0) return;
       const start = [ev.clientX, ev.clientY];
@@ -158,6 +161,7 @@ export function creeazaEcranInventar(parinte, joc) {
       const sus = (e) => {
         removeEventListener('pointermove', misca);
         removeEventListener('pointerup', sus);
+        removeEventListener('pointercancel', anulat);
         if (!fantoma) {
           selectat = sursa;
           return arata();
@@ -166,8 +170,16 @@ export function creeazaEcranInventar(parinte, joc) {
         const tinta = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-tinta]')?.dataset.tinta;
         if (tinta) lasa(sursa, tinta, idObiect);
       };
+      // Gestul întrerupt de browser (de exemplu un apel pe tabletă): obiectul rămâne unde era
+      const anulat = () => {
+        removeEventListener('pointermove', misca);
+        removeEventListener('pointerup', sus);
+        removeEventListener('pointercancel', anulat);
+        fantoma?.remove();
+      };
       addEventListener('pointermove', misca);
       addEventListener('pointerup', sus);
+      addEventListener('pointercancel', anulat);
     });
   }
 
