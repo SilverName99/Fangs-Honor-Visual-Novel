@@ -1473,8 +1473,8 @@
       "drum_m5": {
         "vorbitor": "miriam",
         "emotie": "trist",
-        "text": "Pentru steag v-am lăsat o noapte și n-am închis un ochi până nu v-am auzit pașii. Șase zile, Vale...",
-        "text_en": "For the banner I let you both go for a single night, and I didn’t sleep a wink until I heard your footsteps. Six days, Vale...",
+        "text": "Pentru steag v-am lăsat o noapte și m-am trezit la fiecare scârțâit al porții. Șase zile, Vale...",
+        "text_en": "For the banner I let you both go for a single night, and I woke at every creak of the gate. Six days, Vale...",
         "urmator": "drum_m6"
       },
       "drum_m6": {
@@ -2602,8 +2602,8 @@
       "soc_o1_treaz": {
         "vorbitor": "hangita",
         "emotie": "trist",
-        "text": "Vino mai aproape, Vale. Nu vreau să audă nimeni. Unchiul tău nu mai bea. Stă în colțul lui cu o cană de apă și se uită la tabla aia. Mi se rupe inima.",
-        "text_en": "Come closer, Vale. I don’t want anyone to hear. Your uncle doesn’t drink anymore. He sits in his corner with a mug of water and stares at that slate. It breaks my heart.",
+        "text": "Vino mai aproape, Vale. Nu vreau să audă nimeni. Unchiul tău nu mai bea. Stă în colțul lui cu o cană de ceai și se uită la tabla aia. Mi se rupe inima.",
+        "text_en": "Come closer, Vale. I don’t want anyone to hear. Your uncle doesn’t drink anymore. He sits in his corner with a mug of tea and stares at that slate. It breaks my heart.",
         "_nota": "Decis de autor (P76): după „Ultima sticlă” dusă la capăt.",
         "urmator": "soc_o2"
       },
@@ -2908,8 +2908,8 @@
       "seara_r8": {
         "vorbitor": "soldat",
         "emotie": "normal",
-        "text": "Atunci mâine seară, când se umple taverna. Spune-i lui Agnes.",
-        "text_en": "Tomorrow evening, then, when the tavern fills up. Tell Agnes.",
+        "text": "Atunci mâine seară, când se umple taverna. Îi spun eu lui Agnes, când trec pe la tejghea.",
+        "text_en": "Tomorrow evening, then, when the tavern fills up. I’ll tell Agnes myself when I pass the counter.",
         "efecte": {
           "stare": {
             "seara_roderick": "da"
@@ -3058,11 +3058,12 @@
         "nod": "h_dragoni"
       },
       {
-        "_nota": "Decis de autor (P75): după scandal, dacă Vale a ajutat.",
+        "_nota": "Decis de autor (P75): după scandal, dacă Vale a ajutat; doar după bătaia câștigată (după cea pierdută, orcii au plecat râzând).",
         "nod": "a_dupa_scandal",
         "conditii": {
           "stare": {
-            "scandal_taverna": "ajutat"
+            "scandal_taverna": "ajutat",
+            "scandal_lupta": "castigata"
           }
         }
       },
@@ -6830,8 +6831,8 @@
       "paine_o_nu": {
         "vorbitor": "miriam",
         "emotie": "trist",
-        "text": "Bine. Dar nu lăsa prea mult. Iarna nu așteaptă pe nimeni.",
-        "text_en": "All right. But don’t leave it too long. Winter waits for no one."
+        "text": "Bine. Dar nu lăsa prea mult. Foamea nu așteaptă pe nimeni.",
+        "text_en": "All right. But don’t leave it too long. Hunger waits for no one."
       },
       "paine_ind": {
         "vorbitor": "miriam",
@@ -7909,8 +7910,8 @@
       "m_lada": {
         "vorbitor": "miriam",
         "emotie": "trist",
-        "text": "Uneori trag lada de sub pat și mă uit în ea. E goală. Apoi te văd plecând cu fierul lui, și nu mai e goală deloc.",
-        "text_en": "Sometimes I pull the trunk out from under the bed and look inside. It’s empty. Then I see you leaving with his iron, and it isn’t empty at all."
+        "text": "Uneori trag lada de sub pat și mă uit în ea. E goală. Apoi îmi aduc aminte că fierul lui e la tine, în cufăr, și nu mai e goală deloc.",
+        "text_en": "Sometimes I pull the trunk out from under the bed and look inside. It’s empty. Then I remember his iron is with you, in your chest, and it isn’t empty at all."
       },
       "m_vis4": {
         "vorbitor": "miriam",
@@ -19721,8 +19722,8 @@
       "e_platosa": {
         "vorbitor": "vale",
         "emotie": "trist",
-        "text": "Port platoșa ta, tată. Bram zice că arăt ca tine. Eu zic că încă nu.",
-        "text_en": "I wear your breastplate, Father. Bram says I look like you. I say not yet.",
+        "text": "Ți-am reparat platoșa, tată. Bram zice că arăt ca tine în ea. Eu zic că încă nu.",
+        "text_en": "I mended your breastplate, Father. Bram says I look like you in it. I say not yet.",
         "efecte": {
           "stare": {
             "mormant_platosa": "da"
@@ -28507,9 +28508,9 @@
         "text": [
           {
             "conditii": {
-              "misiune": {
-                "miriam_nastere": "terminata"
-              }
+              "misiuniInchise": [
+                "miriam_nastere"
+              ]
             },
             "text": "Mama stă în primul rând, lângă Hanna, cu mâinile strânse în poală, ca la biserică. Hanna ține în brațe un copil înfășat: micul Owen.",
             "text_en": "Mother sits in the front row, next to Hanna, her hands clasped in her lap, as she does in church. Hanna holds a swaddled baby in her arms: little Owen."
@@ -28571,9 +28572,9 @@
           {
             "nod": "v7b",
             "conditii": {
-              "misiune": {
-                "miriam_nastere": "terminata"
-              }
+              "misiuniInchise": [
+                "miriam_nastere"
+              ]
             }
           },
           "v8"
