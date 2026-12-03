@@ -55,6 +55,9 @@ const tipuri = {
   nu: (v, c) => !verifica(v, c),
   // „existaStare: scandal_taverna” = s-a întâmplat deja, oricum s-ar fi terminat
   existaStare: (v, c) => c.stari?.[v] != null,
+  // „misiuniInchise: [ ... ]” = fiecare misiune din listă s-a închis, terminată sau ratată (decis de autor: la foc, în
+  // misiunea „Revolta”, îi chemi pe fiecare abia după ce ai terminat tot ce aveai de făcut cu el, ca o ultimă misiune)
+  misiuniInchise: (v, c) => v.every((id) => c.misiuni?.[id] === 'terminata' || c.misiuni?.[id] === 'ratata'),
   // „misiuneTerminata: { agnes_camera: 1 }” = terminată de cel puțin o zi (decis de autor: între misiunile unui
   // personaj e o zi pauză); o misiune terminată înainte să se țină minte ziua trece drept veche
   misiuneTerminata: (v, c) =>

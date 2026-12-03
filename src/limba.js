@@ -56,12 +56,14 @@ const bucata = (lista, i) => (lista[i] && typeof lista[i] === 'object' && !Array
 // vorbește / al cui e textul, pentru editor.
 export function colecteazaTexte(date) {
   const rez = [];
-  // Din efecte se citește doar mesajul de pe ecran („mesaj”), oricât de adânc ar sta (laIntamplare: [{ efecte }])
+  // Din efecte se citesc doar textele de pe ecran: mesajul („mesaj”) și îndemnul de sus de la furișat („indemn”),
+  // oricât de adânc ar sta (laIntamplare: [{ efecte }]); restul sunt id-uri și cifre
+  const TEXTE_EFECTE = new Set(['mesaj', 'indemn']);
   const viziteazaEfecte = (o, cale, ctx) => {
     if (Array.isArray(o)) return o.forEach((x, i) => viziteazaEfecte(x, `${cale}/${bucata(o, i)}`, ctx));
     if (!o || typeof o !== 'object') return;
     for (const [k, v] of Object.entries(o)) {
-      if (k === 'mesaj' && typeof v === 'string' && eText(k, v)) rez.push({ cale: `${cale}/mesaj`, obiect: o, cheie: 'mesaj', ro: v, en: typeof o.mesaj_en === 'string' ? o.mesaj_en : null, context: ctx });
+      if (TEXTE_EFECTE.has(k) && typeof v === 'string' && eText(k, v)) rez.push({ cale: `${cale}/${k}`, obiect: o, cheie: k, ro: v, en: typeof o[`${k}_en`] === 'string' ? o[`${k}_en`] : null, context: ctx });
       else if (v && typeof v === 'object') viziteazaEfecte(v, `${cale}/${k}`, ctx);
     }
   };

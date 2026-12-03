@@ -6916,7 +6916,7 @@
               "gata": {
                 "existaStare": "revolta_fierar"
               },
-              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat.",
+              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat. Decis de autor: și abia după ce toate misiunile lui sunt închise (terminate sau ratate), cele care îi dau încredere, ca chemarea la foc să fie ultima lui misiune. Platoșa tatălui contează doar dacă Miriam mai poate ajunge la 8/10.",
               "ratat": {
                 "cateDin": {
                   "min": 3,
@@ -6970,7 +6970,47 @@
                     "fierar": {
                       "min": 8
                     }
-                  }
+                  },
+                  "misiuniInchise": [
+                    "bram_fier",
+                    "bram_foale",
+                    "kaia_capcane",
+                    "bram_forja",
+                    "fermier_plug",
+                    "bram_cercuri",
+                    "bram_cufar",
+                    "elian_toiag",
+                    "bram_ciocan"
+                  ],
+                  "oricare": [
+                    {
+                      "misiuniInchise": [
+                        "bram_platosa"
+                      ]
+                    },
+                    {
+                      "cateDin": {
+                        "min": 3,
+                        "lista": [
+                          {
+                            "misiune": {
+                              "miriam_papusa": "ratata"
+                            }
+                          },
+                          {
+                            "misiune": {
+                              "miriam_lemne": "ratata"
+                            }
+                          },
+                          {
+                            "misiune": {
+                              "miriam_nastere": "ratata"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 }
               }
             },
@@ -6981,7 +7021,7 @@
               "gata": {
                 "existaStare": "revolta_mag"
               },
-              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat.",
+              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat. Decis de autor: și abia după ce toate misiunile lui sunt închise (terminate sau ratate), cele care îi dau încredere, ca chemarea la foc să fie ultima lui misiune.",
               "ratat": {
                 "cateDin": {
                   "min": 3,
@@ -7013,7 +7053,19 @@
                     "mag": {
                       "min": 8
                     }
-                  }
+                  },
+                  "misiuniInchise": [
+                    "elian_ierburi",
+                    "finn_mama",
+                    "elian_carti",
+                    "elian_pasarea",
+                    "elian_lumina",
+                    "elian_secret",
+                    "elian_toiag",
+                    "miriam_visele",
+                    "roderick_sticla",
+                    "elian_cimitir"
+                  ]
                 }
               }
             },
@@ -7024,7 +7076,7 @@
               "gata": {
                 "existaStare": "revolta_soldat"
               },
-              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat.",
+              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat. Decis de autor: și abia după ce toate misiunile lui sunt închise (terminate sau ratate), cele care îi dau încredere, ca chemarea la foc să fie ultima lui misiune.",
               "ratat": {
                 "cateDin": {
                   "min": 3,
@@ -7066,7 +7118,20 @@
                     "soldat": {
                       "min": 8
                     }
-                  }
+                  },
+                  "misiuniInchise": [
+                    "scandal",
+                    "roderick_hartii",
+                    "roderick_lumanari",
+                    "roderick_locul",
+                    "miriam_cina",
+                    "roderick_antrenament",
+                    "miriam_steag",
+                    "roderick_sticla",
+                    "agnes_socoteala",
+                    "agnes_seara",
+                    "roderick_drumul"
+                  ]
                 }
               }
             },
@@ -7077,7 +7142,7 @@
               "gata": {
                 "existaStare": "revolta_hot"
               },
-              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat. La Finn, două ratate ajung: „Prietenii lui Finn” cere 8/10 și e chiar al zecelea punct.",
+              "_nota": "Decis de autor: de la 8/10 încredere; cine nu mai poate ajunge la 8/10 (prea multe puncte ratate) apare scris și tăiat. La Finn, două ratate ajung: „Prietenii lui Finn” cere 8/10 și e chiar al zecelea punct. Decis de autor: și abia după ce toate misiunile lui sunt închise (terminate sau ratate), cele care îi dau încredere, ca chemarea la foc să fie ultima lui misiune.",
               "ratat": {
                 "cateDin": {
                   "min": 2,
@@ -7109,7 +7174,20 @@
                     "hot": {
                       "min": 8
                     }
-                  }
+                  },
+                  "misiuniInchise": [
+                    "finn_eliberare",
+                    "finn_mancarea",
+                    "finn_mama",
+                    "finn_lada",
+                    "finn_lina",
+                    "finn_datoria",
+                    "finn_cimitir",
+                    "finn_zaruri",
+                    "finn_custi",
+                    "finn_jarek",
+                    "finn_prieteni"
+                  ]
                 }
               }
             }
@@ -7119,8 +7197,8 @@
               "revolta": "pornita"
             }
           },
-          "sfat": "Le pot spune de la 8/10 încredere. Îi chem ziua, iar ei vin la noapte (23–05) la locul de campare. Când sunt gata, vorbesc cu Kaia: seara, la foc, sau noaptea, cu cei care au venit. Cu cât suntem mai mulți, cu atât mai bine.",
-          "sfat_en": "I can tell them once their trust reaches 8/10. I invite them during the day, and they come that night (23–05) to the campsite. When I’m ready, I talk to Kaia: in the evening by the fire, or at night with those who came. The more of us, the better.",
+          "sfat": "Le pot spune de la 8/10 încredere, dar abia după ce am terminat tot ce aveam de făcut cu fiecare: chemarea la foc vine la urmă. Îi chem ziua, iar ei vin la noapte (23–05) la locul de campare. Când sunt gata, vorbesc cu Kaia: seara, la foc, sau noaptea, cu cei care au venit. Cu cât suntem mai mulți, cu atât mai bine.",
+          "sfat_en": "I can tell them once their trust reaches 8/10, but only after I’ve finished everything I had to do with each of them: calling them to the fire comes last. I invite them during the day, and they come that night (23–05) to the campsite. When I’m ready, I talk to Kaia: in the evening by the fire, or at night with those who came. The more of us, the better.",
           "predare": {
             "text": "Kaia... a venit vremea?",
             "text_en": "Kaia... is it time?",
@@ -7171,7 +7249,7 @@
         "text": "Satul se ridică împotriva orcilor.",
         "text_en": "The village rises against the orcs."
       },
-      "_nota": "Decis de autor (planul în docs/misiuni.md, „Revolta”): de la Kaia, după „Baza”. Bucățile (Bram, Elian, Roderick, Finn) se bifează când îi spui de revoltă, de la 8/10; cine nu mai poate ajunge la 8/10 apare tăiat. Invitația pune „chemat_<id>”, iar el vine noaptea de după (23–05) la foc. Kaia, seara la foc sau noaptea, cu cei chemați: „Pornim revolta?”; decis de autor: se poate și doar cu Vale și Kaia (fără „pierderea fără recruți”). Da = fără întoarcere: imaginile, zorii, cuvântul; „revolta: pornita”. Lupta finală și finalurile: TODO, de discutat."
+      "_nota": "Decis de autor (planul în docs/misiuni.md, „Revolta”): de la Kaia, după „Baza”. Bucățile (Bram, Elian, Roderick, Finn) se bifează când îi spui de revoltă, de la 8/10 și după ce toate misiunile lui sunt închise (decis de autor: chemarea la foc e ultima lui misiune); cine nu mai poate ajunge la 8/10 apare tăiat. Invitația pune „chemat_<id>”, iar el vine noaptea de după (23–05) la foc. Kaia, seara la foc sau noaptea, cu cei chemați: „Pornim revolta?”; decis de autor: se poate și doar cu Vale și Kaia (fără „pierderea fără recruți”). Da = fără întoarcere: imaginile, zorii, cuvântul; „revolta: pornita”. Lupta finală și finalurile: TODO, de discutat."
     }
   ]
 }

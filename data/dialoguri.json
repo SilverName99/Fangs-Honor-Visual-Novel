@@ -20685,7 +20685,8 @@
                 "pas": 2,
                 "reusit": "b",
                 "esuat": "esec",
-                "indemn": "Pe unde o iei? Unde e lumină, nu călcăm."
+                "indemn": "Pe unde o iei? Unde e lumină, nu călcăm.",
+                "indemn_en": "Which way? Where there’s light, we don’t step."
               }
             }
           }
@@ -20717,7 +20718,8 @@
                 "pas": 3,
                 "reusit": "c",
                 "esuat": "esec",
-                "indemn": "Pe unde o iei acum?"
+                "indemn": "Pe unde o iei acum?",
+                "indemn_en": "Which way now?"
               }
             }
           }
@@ -20749,7 +20751,8 @@
                 "pas": 4,
                 "reusit": "d",
                 "esuat": "esec",
-                "indemn": "Ultimul pas. Pe unde?"
+                "indemn": "Ultimul pas. Pe unde?",
+                "indemn_en": "Last step. Which way?"
               }
             }
           }
@@ -26635,7 +26638,8 @@
                 "pas": 3,
                 "reusit": "s1",
                 "esuat": "alarma",
-                "indemn": "Pe unde o iei? Unde bate lumina focului, nu călcăm."
+                "indemn": "Pe unde o iei? Unde bate lumina focului, nu călcăm.",
+                "indemn_en": "Which way? Where the firelight falls, we don’t step."
               }
             }
           }
@@ -26653,8 +26657,8 @@
       "s2": {
         "vorbitor": "vanatoare",
         "emotie": "normal",
-        "text": "Acum: butoaiele de lângă cort sau tufele de pe malul pârâului. Uită-te încotro se uită paznicul.",
-        "text_en": "Now: the barrels by the tent or the bushes on the bank of the stream. Watch where the guard is looking.",
+        "text": "Acum: butoaiele de lângă cort sau tufele de pe malul pârâului. Pe la butoaie trece paznicul la fiecare rond. Tufele ne acoperă până la cuști.",
+        "text_en": "Now: the barrels by the tent or the bushes on the bank of the stream. The guard passes the barrels on every round. The bushes will cover us all the way to the cages.",
         "alegeri": [
           {
             "text": "Mă strecor mai departe.",
@@ -26667,18 +26671,20 @@
                 "pas": 4,
                 "reusit": "s3",
                 "esuat": "alarma",
-                "indemn": "Pe unde o iei acum?"
+                "indemn": "Pe unde o iei acum? Tufele ne acoperă.",
+                "indemn_en": "Which way now? The bushes will cover us."
               }
             }
           }
-        ]
+        ],
+        "_nota": "Cerut de autor: la al doilea pas, tufele sunt locul sigur (zona „sigur” desenată în editor pe tufe), iar Kaia o spune."
       },
       "s3": {
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Cuștile sunt chiar în fața noastră. Lupoaica ne-a simțit: stă nemișcată, cu ochii galbeni ațintiți asupra noastră, și nu scoate niciun sunet. Parcă știe.",
-        "text_en": "The cages are right in front of us. The she-wolf has sensed us: she stands motionless, her yellow eyes fixed on us, and makes no sound. As if she knows.",
+        "text": "Ne strecurăm prin tufe, pe malul pârâului, și cuștile sunt chiar în fața noastră. Lupoaica ne-a simțit: stă nemișcată, cu ochii galbeni ațintiți asupra noastră, și nu scoate niciun sunet. Parcă știe.",
+        "text_en": "We slip through the bushes along the stream, and the cages are right in front of us. The she-wolf has sensed us: she stands motionless, her yellow eyes fixed on us, and makes no sound. As if she knows.",
         "imagine": "events/finn_custi_5.png",
         "urmator": "s4"
       },
@@ -26699,7 +26705,8 @@
                 "pas": 5,
                 "reusit": "d1",
                 "esuat": "alarma",
-                "indemn": "Ultimul pas. Pe unde?"
+                "indemn": "Ultimul pas. Pe unde?",
+                "indemn_en": "Last step. Which way?"
               }
             }
           }
