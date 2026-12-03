@@ -122,6 +122,34 @@ export function creeazaInventar(date, getStare) {
     return null;
   }
 
+  // Dă jos ce e pe un slot, fără să-l piardă: în rucsac, iar dacă nu încape, în cufărul de acasă; „pesteLimita”: cu
+  // cufărul plin intră peste limită. Altfel rămâne în „unde.rest”, pe care cine a chemat îl dă mai departe ca pe un
+  // obiect primit („N-ai loc pentru...”)
+  function daJos(sl, unde, pesteLimita = false) {
+    const s = getStare();
+    const vechi = s.echipat[sl];
+    if (!vechi) return;
+    delete s.echipat[sl];
+    if (adaugaIn(s.inventar, capacitate(), vechi, 1) === 0) unde?.rucsac.push(vechi);
+    else if (adaugaIn(s.cufar, pesteLimita ? Infinity : cfg.cufar, vechi, 1) === 0) unde?.cufar.push(vechi);
+    else unde?.rest.push(vechi);
+  }
+
+  // Bram îi pune platoșa pe umeri (decis de autor): se echipează pe loc, fără să treacă prin rucsac. Ce era pe slot
+  // trece în rucsac, iar dacă nu încape, în cufărul de acasă, ca să nu se piardă. Întoarce unde a ajuns fiecare;
+  // „rest” = ce n-a încăput nicăieri, pe care efectul îl dă mai departe ca pe un obiect primit („N-ai loc pentru...”)
+  function imbraca(id, pesteLimita = false) {
+    const s = getStare();
+    const d = def(id);
+    const josDe = new Set([d.slot]);
+    if (d.douaMaini) josDe.add('arma_secundara');
+    if (d.slot === 'arma_secundara' && def(s.echipat.arma_primara).douaMaini) josDe.add('arma_primara');
+    const unde = { rucsac: [], cufar: [], rest: [] };
+    for (const sl of josDe) daJos(sl, unde, pesteLimita);
+    s.echipat[d.slot] = id;
+    return unde;
+  }
+
   function dezechipeaza(slot) {
     const s = getStare();
     const id = s.echipat[slot];
@@ -179,26 +207,21 @@ export function creeazaInventar(date, getStare) {
     // rucsacul plin, „Lasă-l” l-ar fi aruncat pentru totdeauna. Întoarce câte n-au încăput; „pesteLimita”: cu cufărul
     // plin intră peste limită
     adaugaInCufar: (id, n = 1, pesteLimita = false) => adaugaIn(getStare().cufar, pesteLimita ? Infinity : cfg.cufar, id, n),
-    // Bram îi pune platoșa pe umeri (decis de autor): se echipează pe loc, fără să treacă prin rucsac. Ce era pe slot
-    // trece în rucsac, iar dacă nu încape, în cufărul de acasă, ca să nu se piardă. Întoarce unde a ajuns fiecare;
-    // „rest” = ce n-a încăput nicăieri, pe care efectul îl dă mai departe ca pe un obiect primit („N-ai loc pentru...”)
-    imbraca(id) {
+    imbraca,
+    // Echipamentul tatei, pus pe Vale (cerut de autor: în zorii revoltei și în lupta finală, orice ar fi purtat
+    // înainte): fiecare piesă pe care o are, din rucsac sau din cufăr (fără platoșa reparată, celelalte trei tot se
+    // pun). Edwin a luptat fără scut (decis de autor), deci cu sabia lui mâna a doua se golește și ea: altfel Vale nu
+    // arăta ca el în luptă (pozele „tata” cer mâna a doua goală). Ce se dă jos merge în rucsac, apoi în cufăr, iar cu
+    // amândouă pline, în cufăr peste limită: e chiar înainte de lupta finală, nu e momentul unui panou „N-ai loc”
+    imbracaTata(ids = Object.values(SET_TATA)) {
       const s = getStare();
-      const d = def(id);
-      const josDe = new Set([d.slot]);
-      if (d.douaMaini) josDe.add('arma_secundara');
-      if (d.slot === 'arma_secundara' && def(s.echipat.arma_primara).douaMaini) josDe.add('arma_primara');
-      const unde = { rucsac: [], cufar: [], rest: [] };
-      for (const sl of josDe) {
-        const vechi = s.echipat[sl];
-        if (!vechi) continue;
-        delete s.echipat[sl];
-        if (adaugaIn(s.inventar, capacitate(), vechi, 1) === 0) unde.rucsac.push(vechi);
-        else if (adaugaIn(s.cufar, cfg.cufar, vechi, 1) === 0) unde.cufar.push(vechi);
-        else unde.rest.push(vechi);
+      const pune = [].concat(ids).filter((id) => !Object.values(s.echipat).includes(id) && (numar(s.inventar, id) || numar(s.cufar, id)));
+      for (const id of pune) {
+        scoateDin(numar(s.inventar, id) ? s.inventar : s.cufar, id, 1);
+        imbraca(id, true);
       }
-      s.echipat[d.slot] = id;
-      return unde;
+      if (s.echipat.arma_primara === SET_TATA.arma_primara && s.echipat.arma_secundara) daJos('arma_secundara', null, true);
+      return pune;
     },
     spreCufar: (index) => mutaStiva(getStare().inventar, getStare().cufar, cfg.cufar, index),
     // Echipamentul tatălui nu iese din cufăr până la lupta finală (cerut de autor): doar gândul lui Vale

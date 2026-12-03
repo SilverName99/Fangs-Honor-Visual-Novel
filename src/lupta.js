@@ -1488,6 +1488,12 @@ export function creeazaLupta(parinte, joc) {
     const def = typeof idLupta === 'object' ? idLupta : joc.date.lupte?.lupte?.[idLupta];
     if (!def) return joc.mesaj(t('Lupta „{id}” nu există.', { id: idLupta }));
     const s = joc.stare;
+    // Lupta finală adevărată (cerut de autor): Vale poartă tot ce are din echipamentul tatei, orice ar fi avut pe el.
+    // De obicei s-a îmbrăcat deja în zori (efectul „imbracaTot”); aici e plasa de siguranță, pentru o platoșă
+    // nereparată (atunci scena din zori nu vine, dar celelalte piese tot se pun), pentru o salvare făcută înainte de
+    // reparația asta (lupta pornește din nou după „Actualizează jocul” și un refresh) și pentru „Reia din dimineața
+    // revoltei”. Doar după ce a pornit revolta, ca o luptă finală pornită din F2 mai devreme să nu-l îmbrace
+    if (def.finala && !def.test && !def.echipamentVale && s.stari?.revolta === 'pornita') inv.imbracaTata();
     // Muzica de luptă ține locul ambianței până se termină lupta; „faraMuzica”: rămâne ambianța locului
     // (bătaia cu bețivul, decis de autor: se aude tot muzica tavernei)
     if (!def.faraMuzica) joc.sunet.muzica('lupta');

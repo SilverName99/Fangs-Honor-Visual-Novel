@@ -94,18 +94,8 @@ const efecte = {
       const rest = joc.inventar.adaugaInCufar(id, 1);
       if (rest > 0) joc.inventar.adaugaInCufar(id, rest, true);
     }),
-  imbracaTot: (v, joc) => {
-    const s = joc.stare;
-    for (const id of [].concat(v)) {
-      if (Object.values(s.echipat).includes(id)) continue;
-      const din = [s.inventar, s.cufar].find((l) => l.some((x) => x.id === id));
-      if (!din) continue;
-      const i = din.findIndex((x) => x.id === id);
-      if (--din[i].n <= 0) din.splice(i, 1);
-      const unde = joc.inventar.imbraca(id);
-      unde.rest.forEach((x) => joc.primeste(x, 1));
-    }
-  },
+  // Cu sabia tatei, și scutul se dă jos (cerut de autor: echipamentul tatei ia locul a orice purta Vale)
+  imbracaTot: (v, joc) => joc.inventar.imbracaTata(v),
   // Orcii iau un lucru (fierul lui Bram): stă la ei, iar la zaruri e primul pus pe masă (se poate câștiga înapoi)
   confisca: (v, joc) => [].concat(v).forEach((id) => joc.stare.confiscate.includes(id) || joc.stare.confiscate.unshift(id)),
   // Lucrul confiscat ajunge înapoi la Vale (plătit, câștigat), deci nu mai e la orci
