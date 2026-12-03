@@ -496,6 +496,11 @@
                   },
                   "primesti": {
                     "coif_fier": 1
+                  },
+                  "conditii": {
+                    "misiune": {
+                      "bram_foale": "terminata"
+                    }
                   }
                 },
                 {
@@ -505,6 +510,11 @@
                   },
                   "primesti": {
                     "platosa_fier": 1
+                  },
+                  "conditii": {
+                    "misiune": {
+                      "bram_foale": "terminata"
+                    }
                   }
                 },
                 {
@@ -513,6 +523,11 @@
                   },
                   "primesti": {
                     "jambiere_fier": 1
+                  },
+                  "conditii": {
+                    "misiune": {
+                      "bram_foale": "terminata"
+                    }
                   }
                 },
                 {
@@ -522,6 +537,11 @@
                   },
                   "primesti": {
                     "scut_fier": 1
+                  },
+                  "conditii": {
+                    "misiune": {
+                      "bram_foale": "terminata"
+                    }
                   }
                 },
                 {
@@ -531,10 +551,15 @@
                   },
                   "primesti": {
                     "sageti": 20
+                  },
+                  "conditii": {
+                    "misiune": {
+                      "bram_foale": "terminata"
+                    }
                   }
                 }
               ],
-              "_notaSchimburi": "Cerut de autor: setul de fier, prin schimb, din fierul vechi pe care îl vinde Jarek (cu o piele de mistreț pentru căptușeală la coif și platoșă, lemn de stejar pentru scut). Cantitățile: ales de Claude, TODO echilibru. Ales de Claude (obiectele de umplutură): și 20 de săgeți din 1 fier vechi + 2 lemne (cu 10, rețeta costa mai mult decât să le cumperi de la Jarek).",
+              "_notaSchimburi": "Ales de Claude (verificarea de consecvență): Bram bate fier abia după foalele noi („Fără foale, focul nu se încinge”).",
               "_notaCumpara": "Ales de Claude (obiectele de umplutură): Bram cumpără și armele și setul de fier, ca să nu rămână în cufăr după echipamentul tatălui (la jumătate din preț). Fără toporul mare (Jarek îl dă pe 3 blăni, deci s-ar câștiga fără sfârșit)."
             }
           ],
@@ -1140,7 +1165,16 @@
             }
           },
           "_notaCumpara": "Ales de Claude (obiectele de umplutură): negustorul ia și piesele de piele, rucsacii, frânghia, sfoara și pătura, la jumătate din preț, ca să nu rămână gunoi în cufăr.",
-          "reputatie": true
+          "reputatie": true,
+          "salut": {
+            "dialog": "negustor",
+            "conditii": {
+              "stare": {
+                "hot": "eliberat"
+              }
+            }
+          },
+          "_notaSalut": "Ales de Claude (după verificarea de consecvență): o dată pe zi, înainte de marfă, negustorul spune o replică (după reputație și tonul satului)."
         }
       ],
       "variante": [

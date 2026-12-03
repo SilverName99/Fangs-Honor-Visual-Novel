@@ -1555,11 +1555,17 @@ export function creeazaLupta(parinte, joc) {
     el.replaceChildren();
     el.hidden = false;
     // Harta de luptă a locului (imagine separată); până e încărcată, se vede scena locului
-    const scena = joc.lume.get(idHartaLupta(def.fundal || '')) || joc.lume.get(def.fundal);
+    // „fundalDupaLoc” (bătaia cu patrula de noapte, ales de Claude): lupta se vede pe harta de luptă a locului în care
+    // te-a prins patrula (pădurea, câmpurile...), dacă are una; altfel pe „fundal” (piața). Altfel lupta din pădure
+    // se vedea în piață
+    const areHarta = (id) => id && joc.lume.get(idHartaLupta(id));
+    const zona = (s.scena || '').split('.')[0];
+    const fundal = (def.fundalDupaLoc && [s.scena, zona, ...(joc.date.lupte?.harti || []).filter((h) => h.startsWith(`${zona}.`))].find(areHarta)) || def.fundal || '';
+    const scena = joc.lume.get(idHartaLupta(fundal)) || joc.lume.get(fundal);
     if (scena) el.append(elementImagine(candidati(scena.imagine, scena.variante, context(s)), { clasa: 'fundal fundal-lupta', fundal: true }));
     L = {
       def,
-      harta: idHartaLupta(def.fundal || ''),
+      harta: idHartaLupta(fundal),
       id: idLupta,
       toti: [...aliati.map((f) => ({ ...f, tabara: 'aliat' })), ...inamici.map((f) => ({ ...f, tabara: 'inamic' }))],
       // Valul de acum (0 = primul)

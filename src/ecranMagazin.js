@@ -1,6 +1,7 @@
 import { pozitie, aplicaPozitie, INALTIME } from './scena.js';
 import { iconita, descriere } from './ecranInventar.js';
-import { ziua } from './stare.js';
+import { ziua, context } from './stare.js';
+import { verifica } from './conditii.js';
 import { t } from './limba.js';
 
 // Magazinul (același la negustorul din piață, la Bram și la Agnes): după designul inventarului, cu două foi de
@@ -17,6 +18,7 @@ export function creeazaEcranMagazin(parinte, joc) {
   let magazin = null; // acțiunea din date: { nume, titlu, vinde, cumpara }
   let selectat = null; // { din: 'marfa', id } | { din: 'rucsac', index }
 
+  const schimbDeschis = (sch) => !sch.conditii || verifica(sch.conditii, context(joc.stare));
   const pretVanzare = (id) => Math.max(1, Math.floor(inv.def(id).pret * (joc.date.config.magazin.procentVanzare / 100)));
   const cumparaDeLaMine = (id) => (magazin.cumpara || []).includes(id);
 
@@ -252,7 +254,9 @@ export function creeazaEcranMagazin(parinte, joc) {
         const c = foaie(o, i);
         c.append(capFoaie(magazin.titlu || magazin.nume || t('Marfa')));
         const g = div('grila-inv grila-marfa');
-        (magazin.schimburi || []).forEach((sch, k) => g.append(randSchimb(sch, k)));
+        // „conditii” la un schimb (ales de Claude): Bram nu bate fier până nu are foale noi; altfel spunea că focul
+        // nu se încinge și totuși făcea platoșe. Indicele rămâne cel din listă, ca alegerea să țină
+        (magazin.schimburi || []).forEach((sch, k) => schimbDeschis(sch) && g.append(randSchimb(sch, k)));
         const stoc = stocAzi() || {};
         // Marfa stocului zilnic stă după cea de mereu, cu câte bucăți au mai rămas; cea terminată nu mai apare
         const deVanzare = [...(magazin.vinde || []), ...Object.keys(stoc).filter((id) => stoc[id] > 0)];
@@ -290,7 +294,7 @@ export function creeazaEcranMagazin(parinte, joc) {
           cel.title = inv.def(x.id).nume;
           // Sub ce cumpără negustorul se vede prețul de vânzare; restul e estompat
           // La schimburi, în rucsac e luminat doar ce se poate da (sunătoarea), fără prețuri
-          const deDat = (magazin.schimburi || []).some((sch) => sch.da[x.id]);
+          const deDat = (magazin.schimburi || []).some((sch) => sch.da[x.id] && schimbDeschis(sch));
           m.append(cel, cumparaDeLaMine(x.id) ? pret(pretVanzare(x.id)) : div('pret-marfa gol'));
           if (!cumparaDeLaMine(x.id) && !deDat) m.classList.add('nu-cumpara');
           m.onclick = () => ((selectat = { din: 'rucsac', index }), arata());

@@ -272,8 +272,18 @@ export function creeazaActiuni(parinte, joc) {
     );
   }
 
-  // Magazinul are ecranul lui (src/ecranMagazin.js), ca inventarul
+  // Magazinul are ecranul lui (src/ecranMagazin.js), ca inventarul. „salut” (negustorul din piață): întâi o replică
+  // a celui care vinde, o dată pe zi, apoi marfa. Altfel salutul negustorului după reputație și „tonul satului”
+  // (decis de autor) nu apăreau nicăieri: după eliberarea lui Finn, taraba deschidea direct marfa
   function magazin(a) {
+    const s = a.salut;
+    const d = s && joc.date.dialoguri?.[s.dialog];
+    const cheie = `salut_${s?.dialog}`;
+    const azi = joc.stare.marcaje?.[cheie] != null && Math.floor(joc.stare.marcaje[cheie] / MINUTE_ZI) === Math.floor(joc.stare.minute / MINUTE_ZI);
+    if (d && !azi && verifica(s.conditii, context(joc.stare))) {
+      (joc.stare.marcaje ||= {})[cheie] = joc.stare.minute;
+      return joc.dialogApoi(d, () => joc.deschideEcranMagazin(a));
+    }
     joc.deschideEcranMagazin(a);
   }
 

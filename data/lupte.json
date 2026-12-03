@@ -477,8 +477,8 @@
         }
       ],
       "victorie": {
-        "text": "Bețivii se potolesc și se întorc la cănile lor, mormăind.",
-        "text_en": "The drunkards settle down and go back to their tankards, grumbling.",
+        "text": "Bețivul se potolește și se întoarce la cana lui, mormăind.",
+        "text_en": "The drunkard settles down and goes back to his tankard, grumbling.",
         "efecte": {
           "reputatie": 1,
           "eveniment": "betiv_dupa_lupta"
@@ -533,6 +533,8 @@
       "nume": "Bătaie cu patrula",
       "nume_en": "Fight with the Patrol",
       "fundal": "piata",
+      "fundalDupaLoc": true,
+      "_notaFundal": "Ales de Claude (verificarea de consecvență): lupta se vede pe harta de luptă a locului unde te-a prins patrula, dacă are una; altfel în piață.",
       "fuga": false,
       "inamici": [
         {
@@ -549,8 +551,8 @@
         }
       },
       "infrangere": {
-        "text": "Patrula te prinde și te târăște până la poartă.",
-        "text_en": "The patrol catches you and drags you all the way to the gate.",
+        "text": "Orcul te doboară și te ține cu fața în noroi până vin ceilalți.",
+        "text_en": "The orc knocks you down and holds your face in the mud until the others arrive.",
         "efecte": {
           "pedeapsa": {
             "cine": "paznic_orc_1",

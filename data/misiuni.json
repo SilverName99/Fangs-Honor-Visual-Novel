@@ -2017,8 +2017,8 @@
           "gata": {
             "existaStare": "cufar_vazut"
           },
-          "sfat": "Camera lui Bram e sus: intru din magazin, cât lucrează el (06–12 și 14–22).",
-          "sfat_en": "Bram’s room is upstairs: I go up through the shop while he’s working (06–12 and 14–22).",
+          "sfat": "Camera lui Bram e sus: intru din magazin, cât lucrează el (06–12 și 14–22; sâmbăta și duminica de la 8).",
+          "sfat_en": "Bram’s room is upstairs: I go up through the shop while he’s working (06–12 and 14–22; from 8 on Saturdays and Sundays).",
           "indiciu": {
             "text": "Despre cufăr...",
             "text_en": "About the chest...",
@@ -2147,8 +2147,8 @@
           "gata": {
             "existaStare": "platosa_batuta"
           },
-          "sfat": "Bram e la fierărie: afară ziua (6–12 și 14–18), înăuntru seara (18–22). O batem cu ușa zăvorâtă, iar el o ține peste noapte.",
-          "sfat_en": "Bram is at the smithy: outside during the day (6–12 and 14–18), inside in the evening (18–22). We hammer it with the door barred, and he keeps it overnight.",
+          "sfat": "Bram e la fierărie: afară ziua (6–12 și 14–18; sâmbăta și duminica de la 8), înăuntru seara (18–22). O batem cu ușa zăvorâtă, iar el o ține peste noapte.",
+          "sfat_en": "Bram is at the smithy: outside during the day (6–12 and 14–18; from 8 on Saturdays and Sundays), inside in the evening (18–22). We hammer it with the door barred, and he keeps it overnight.",
           "predare": {
             "text": "Am adus fierul, domnule Bram.",
             "text_en": "I’ve brought the iron, Master Bram.",
@@ -3086,6 +3086,11 @@
               },
               "loc": "casa_finn/interior"
             }
+          },
+          "indiciu": {
+            "text": "Despre mâncare...",
+            "text_en": "About the food...",
+            "nod": "mancare_indiciu2"
           }
         }
       ],
@@ -3629,8 +3634,8 @@
           "conditii": {
             "existaStare": "elian_cimitir_gata"
           },
-          "text": "CIORNĂ: Noaptea, la cimitir, am stat de pază cât Fratele Elian a citit dintr-o carte veche. Din palmele lui a ieșit lumină, iar mormintele celor 23 au strălucit în ceață. Acum morții dorm din nou. La mormântul tatei, ceva i-a pâlpâit la gât.",
-          "text_en": "At night, at the graveyard, I stood guard while Brother Elian read from an old book. Light came out of his palms, and the graves of the 23 shone in the mist. Now the dead sleep again. At Father’s grave, something flickered at his throat."
+          "text": "CIORNĂ: Noaptea, la cimitir, am stat de pază cât Fratele Elian a citit dintr-o carte veche. Din palmele lui a ieșit lumină, iar mormintele celor 23 au strălucit în ceață. Acum morții dorm din nou.",
+          "text_en": "At night, at the graveyard, I stood guard while Brother Elian read from an old book. Light came out of his palms, and the graves of the 23 shone in the mist. Now the dead sleep again."
         },
         "CIORNĂ: Fratele Elian zice că șobolanii au lăsat ceva rău în pământul celor 23, ceva ce nu se vede cu ochii. Vrea să facă ceva pentru ei, noaptea, la cimitir, și are nevoie de cineva care să stea de pază."
       ],
@@ -6196,8 +6201,8 @@
       ],
       "oferta": {
         "_nota": "Decis de autor: doar după ce Vale a găsit hârtiile soldatului („Camera de sus”), Roderick s-a uitat peste ele („Hârtiile soldatului”) și pivnița e curățată de șobolani („Pivnița”). Ales de Claude: și după „Datoria la Jarek” (dusă la capăt de o zi, sau ratată).",
-        "text": "Ce-i cu Lina? Pare obosită.",
-        "text_en": "What’s wrong with Lina? She looks tired.",
+        "text": "Finn, ce te frământă? E ceva cu Lina?",
+        "text_en": "Finn, what’s troubling you? Is it Lina?",
         "nod": "cimitir_o1",
         "conditii": {
           "misiune": {
@@ -6255,7 +6260,7 @@
       "descriere": "CIORNĂ: Finn m-a învățat un truc de la Jarek: la zaruri, cu soarele în spate, mă uit în lama toporului de pe masă și văd ce e sub paharul unui orc. O dată la fiecare partidă.",
       "descriere_en": "Finn taught me one of Jarek’s tricks: at dice, with the sun at my back, I look into the blade of the axe on the table and see what’s under an orc’s cup. Once per game.",
       "oferta": {
-        "_nota": "Decis de autor: de la 4/10 încredere cu Finn, când e acasă.",
+        "_nota": "Decis de autor: de la 4/10 încredere cu Finn, când e acasă. Ales de Claude: doar de când Vale ajunge la poartă (fierul lui Bram), ca paznicii să-l fi chemat la zaruri.",
         "text": "Ce meșterești acolo, Finn?",
         "text_en": "What are you tinkering with there, Finn?",
         "nod": "zaruri_o1",
@@ -6265,7 +6270,24 @@
               "min": 4
             }
           },
-          "loc": "casa_finn/interior"
+          "loc": "casa_finn/interior",
+          "oricare": [
+            {
+              "misiune": {
+                "bram_fier": "inceputa"
+              }
+            },
+            {
+              "misiune": {
+                "bram_fier": "terminata"
+              }
+            },
+            {
+              "stare": {
+                "poarta_deschisa": "da"
+              }
+            }
+          ]
         }
       },
       "pasi": [

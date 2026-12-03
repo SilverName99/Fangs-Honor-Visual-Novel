@@ -4942,7 +4942,23 @@
           "stare": {
             "groapa": "deschisa"
           },
-          "sansa": 0.5
+          "sansa": 0.5,
+          "oricare": [
+            {
+              "contor": {
+                "groapa_victorii": {
+                  "min": 1
+                }
+              }
+            },
+            {
+              "contor": {
+                "groapa_infrangeri": {
+                  "min": 1
+                }
+              }
+            }
+          ]
         }
       },
       {
@@ -5064,8 +5080,22 @@
       "g2": {
         "vorbitor": "paznic_orc_1",
         "emotie": "suparat",
-        "text": "Ce te holbezi? Poarta e închisă. Pentru tine, mereu închisă.",
-        "text_en": "What are you gawking at? The gate is closed. For you, always closed."
+        "text": [
+          {
+            "conditii": {
+              "stare": {
+                "groapa": "deschisa"
+              }
+            },
+            "text": "Ce te holbezi? Pentru tine, poarta se deschide doar spre Groapă. Spre drumul mare, niciodată.",
+            "text_en": "What are you gawking at? For you, the gate opens only onto the Pit. Onto the high road, never."
+          },
+          "Ce te holbezi? Poarta e închisă. Pentru tine, mereu închisă."
+        ],
+        "text_en": [
+          null,
+          "What are you gawking at? The gate is closed. For you, always closed."
+        ]
       },
       "g3": {
         "vorbitor": "paznic_orc_1",
@@ -8784,8 +8814,22 @@
       "plug_b5": {
         "vorbitor": "fierar",
         "emotie": "normal",
-        "text": "Fă rost de fier de undeva unde nu se uită ei. Fier vechi, pe care nu l-a numărat niciun orc. Tu cunoști mai mulți oameni decât mine în ultima vreme.",
-        "text_en": "Get hold of iron from somewhere they don’t look. Scrap iron that no orc has counted. You know more people than I do these days.",
+        "text": [
+          {
+            "conditii": {
+              "stare": {
+                "metal_jarek": "bram"
+              }
+            },
+            "text": "Fă rost de fier de undeva unde nu se uită ei. Fier vechi, pe care nu l-a numărat niciun orc. Jarek, de la Marginea satului, mai are. Ți-am spus de el, la platoșă.",
+            "text_en": "Get hold of iron from somewhere they don’t look. Scrap iron that no orc has counted. Jarek, at the Edge, still has some. I told you about him, for the breastplate."
+          },
+          "Fă rost de fier de undeva unde nu se uită ei. Fier vechi, pe care nu l-a numărat niciun orc. Tu cunoști mai mulți oameni decât mine în ultima vreme."
+        ],
+        "text_en": [
+          null,
+          "Get hold of iron from somewhere they don’t look. Scrap iron that no orc has counted. You know more people than I do these days."
+        ],
         "efecte": {
           "stare": {
             "plug_bram": "cerut"
@@ -8807,8 +8851,22 @@
       "plug_predare": {
         "vorbitor": "fierar",
         "emotie": "normal",
-        "text": "Ai adus tot? Lemn, frânghie... și fier vechi. Bun. Nici nu vreau să știu de unde.",
-        "text_en": "You brought everything? Wood, rope... and scrap iron. Good. I don’t even want to know where from.",
+        "text": [
+          {
+            "conditii": {
+              "stare": {
+                "metal_jarek": "bram"
+              }
+            },
+            "text": "Ai adus tot? Lemn, frânghie... și fier vechi. De la Jarek, presupun. Bun. Cu cât știu mai puțin, cu atât mai bine.",
+            "text_en": "You brought everything? Wood, rope... and scrap iron. From Jarek, I take it. Good. The less I know, the better."
+          },
+          "Ai adus tot? Lemn, frânghie... și fier vechi. Bun. Nici nu vreau să știu de unde."
+        ],
+        "text_en": [
+          null,
+          "You brought everything? Wood, rope... and scrap iron. Good. I don’t even want to know where from."
+        ],
         "alegeri": [
           {
             "text": "Hai să-l facem.",
@@ -10142,6 +10200,29 @@
           ]
         },
         "_nota": "Cerut de autor: echipamentul tatălui stă în cufăr până la lupta finală. Ciornă de Claude."
+      },
+      "ciocan_renunt": {
+        "vorbitor": "fierar",
+        "emotie": "trist",
+        "text": "Nici nu ți-am cerut-o, băiete. Trei valuri și Campionul lor... Un ciocan se mai face. Un om, nu.",
+        "text_en": "I never asked it of you, boy. Three waves and their Champion... A hammer can be made again. A man can’t.",
+        "_nota": "CIORNĂ (Claude).",
+        "urmator": "ciocan_renunt2"
+      },
+      "ciocan_renunt2": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "trist",
+        "text": "Bram ridică ciocanul de împrumut și lovește. Nu se mai uită spre poartă.",
+        "text_en": "Bram raises the borrowed hammer and strikes. He doesn’t look toward the gate anymore.",
+        "efecte": {
+          "misiune": {
+            "bram_ciocan": "ratata"
+          },
+          "stare": {
+            "ciocan": "refuzat"
+          }
+        }
       }
     },
     "_nota": "CIORNĂ. Meniu de discuție (meniu: true): start = prezentarea (prima dată), apoi salutul; vorbeste = replicile din „Ce mai faci?” (cele noi primele); optiuni = opțiunile lui din meniu; misiunile apar singure.",
@@ -10274,6 +10355,27 @@
           },
           "nu": {
             "existaStare": "cercuri_gata"
+          }
+        }
+      },
+      {
+        "_nota": "Ales de Claude (verificarea de consecvență): misiunea „Ciocanul neamului” se poate lăsa; altfel, fără o victorie pe greu, Bram n-ar mai fi putut fi chemat la foc (chemarea vine după toate misiunile lui).",
+        "text": "Domnule Bram... ciocanul. Nu cred că-l pot câștiga.",
+        "text_en": "Master Bram... the hammer. I don’t think I can win it.",
+        "spre": "ciocan_renunt",
+        "conditii": {
+          "misiune": {
+            "bram_ciocan": "inceputa"
+          },
+          "nu": {
+            "oricare": [
+              {
+                "existaStare": "ciocan_castigat"
+              },
+              {
+                "areObiect": "ciocan_emberforge"
+              }
+            ]
           }
         }
       },
@@ -12142,8 +12244,23 @@
         "imagine": "events/poarta_fier_2.png",
         "vorbitor": "orc_colector",
         "emotie": "rade",
-        "text": "Ia te uită, satul și-a trimis apărătorul. Fierul? Al nostru e acum. Dar... azi mă simt darnic.",
-        "text_en": "Well, look at that: the village has sent its defender. The iron? It’s ours now. But... today I’m feeling generous.",
+        "text": [
+          {
+            "conditii": {
+              "ora": {
+                "min": "14:00",
+                "max": "17:59"
+              }
+            },
+            "text": "Ia te uită, satul și-a trimis apărătorul. Noroc pe tine că m-am întors după ceva ce uitasem. Fierul? Al nostru e acum. Dar... azi mă simt darnic.",
+            "text_en": "Well, look at that: the village has sent its defender. Lucky for you I came back for something I forgot. The iron? It’s ours now. But... today I’m feeling generous."
+          },
+          "Ia te uită, satul și-a trimis apărătorul. Fierul? Al nostru e acum. Dar... azi mă simt darnic."
+        ],
+        "text_en": [
+          null,
+          "Well, look at that: the village has sent its defender. The iron? It’s ours now. But... today I’m feeling generous."
+        ],
         "urmator": "d"
       },
       "d": {
@@ -16159,8 +16276,22 @@
       "mama_oferta4": {
         "vorbitor": "vale",
         "emotie": "normal",
-        "text": "Fratele Elian, preotul, se pricepe la plante. Mi-a dat odată o alifie care a închis o rană în două zile.",
-        "text_en": "Brother Elian, the priest, knows his herbs. He once gave me a salve that closed a wound in two days.",
+        "text": [
+          {
+            "conditii": {
+              "misiune": {
+                "elian_ierburi": "terminata"
+              }
+            },
+            "text": "Fratele Elian, preotul, se pricepe la plante. Mi-a dat odată două pansamente făcute de mâna lui: o rană s-a închis în două zile.",
+            "text_en": "Brother Elian, the priest, knows his herbs. He once gave me two bandages he’d made himself: a wound closed in two days."
+          },
+          "Fratele Elian, preotul, se pricepe la plante, așa zic oamenii. Dacă cineva o poate ajuta, el e acela."
+        ],
+        "text_en": [
+          null,
+          "Brother Elian, the priest, knows his herbs, or so people say. If anyone can help her, it’s him."
+        ],
         "urmator": "mama_oferta5"
       },
       "mama_oferta5": {
@@ -16704,7 +16835,15 @@
           null,
           "Lina doesn’t ask me anything. She just glances at my empty hands for a moment, then at Finn, and smiles anyway. That hurts more than any scolding."
         ],
-        "urmator": "lina_ft4"
+        "urmator": [
+          {
+            "conditii": {
+              "areObiect": "panglica_lina"
+            },
+            "nod": "lina_ft4_p"
+          },
+          "lina_ft4"
+        ]
       },
       "lina_ft4": {
         "vorbitor": "vale",
@@ -17665,6 +17804,34 @@
         "efecte": {
           "marcheaza": "chemat_hot"
         }
+      },
+      "lina_ft4_p": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Când se întunecă de-a binelea, Finn mă conduce până la poartă. Nu-mi spune nimic. Doar mă bate o dată pe umăr.",
+        "text_en": "Once it’s fully dark, Finn walks me to the gate. He doesn’t say anything. He just pats me once on the shoulder.",
+        "efecte": {
+          "misiune": {
+            "finn_lina": "ratata"
+          },
+          "stare": {
+            "lina": "fara_tort",
+            "lina_panglica_data": "da"
+          },
+          "consuma": {
+            "panglica_lina": 1
+          },
+          "marcheaza": "finn_acasa_seara",
+          "timp": 60
+        }
+      },
+      "mancare_indiciu2": {
+        "vorbitor": "hot",
+        "emotie": "normal",
+        "text": "Trei pâini și două bucăți de carne, Vale. Ceaunul îl am aici, lângă foc.",
+        "text_en": "Three loaves and two pieces of meat, Vale. I’ve got the cauldron right here, by the fire.",
+        "_nota": "CIORNĂ (Claude)."
       }
     },
     "vorbeste": [
@@ -17755,6 +17922,11 @@
           ],
           "nuStare": {
             "lina": "fara_tort"
+          },
+          "nu": {
+            "stare": {
+              "lina": "refuzat"
+            }
           }
         }
       },
@@ -18167,7 +18339,7 @@
         }
       },
       {
-        "_nota": "Decis de autor (P70): după ziua Linei (cu tort sau doar cu panglica).",
+        "_nota": "Decis de autor (P70): după ziua Linei (cu tort sau doar cu panglica). Ales de Claude: fără tort, doar dacă Lina chiar a primit panglica.",
         "nod": "m_panglica",
         "conditii": {
           "oricare": [
@@ -18178,7 +18350,8 @@
             },
             {
               "stare": {
-                "lina": "fara_tort"
+                "lina": "fara_tort",
+                "lina_panglica_data": "da"
               }
             }
           ]
@@ -18366,6 +18539,25 @@
           },
           "nuStare": {
             "lina_finn_acasa": "da"
+          }
+        }
+      },
+      {
+        "_nota": "Ales de Claude (verificarea de consecvență): în seara zilei ei, Finn nu e plecat: îl așteaptă pe Vale în fața casei.",
+        "nod": "salut_ziua",
+        "conditii": {
+          "ora": {
+            "min": "18:00",
+            "max": "22:59"
+          },
+          "misiune": {
+            "finn_lina": "inceputa"
+          },
+          "zileDeLa": {
+            "ziua_linei": {
+              "min": 3,
+              "max": 3
+            }
           }
         }
       },
@@ -18610,6 +18802,13 @@
         "gand": true,
         "text": "Nu-i răspund. Îi ciufulesc părul, iar Lina zâmbește, ca și cum i-aș fi spus da.",
         "text_en": "I don’t answer. I ruffle her hair, and Lina smiles, as if I’d said yes."
+      },
+      "salut_ziua": {
+        "vorbitor": "sora_finn",
+        "emotie": "zambet",
+        "text": "Finn e afară, în fața casei. Zice că așteaptă pe cineva, dar nu vrea să-mi spună pe cine.",
+        "text_en": "Finn’s outside, in front of the house. He says he’s waiting for someone, but he won’t tell me who.",
+        "_nota": "CIORNĂ (Claude)."
       }
     },
     "vorbeste": [
@@ -19674,14 +19873,34 @@
         "vorbitor": "vale",
         "gand": true,
         "emotie": "trist",
-        "text": "N-am mai venit aici de la înmormântare. Atunci abia mă țineam pe picioare, iar mama și mai puțin.",
-        "text_en": "I haven’t been here since the funeral. Back then I could barely stand, and Mother even less.",
+        "text": [
+          {
+            "conditii": {
+              "oricare": [
+                {
+                  "existaStare": "cimitir_gata"
+                },
+                {
+                  "existaStare": "elian_cimitir_gata"
+                }
+              ]
+            },
+            "text": "Am mai fost în cimitir, noaptea, dar n-am venit niciodată doar pentru el. Nu de la înmormântare. Atunci abia mă țineam pe picioare, iar mama și mai puțin.",
+            "text_en": "I’ve been in the graveyard since, at night, but never just for him. Not since the funeral. Back then I could barely stand, and Mother even less."
+          },
+          "N-am mai venit aici de la înmormântare. Atunci abia mă țineam pe picioare, iar mama și mai puțin."
+        ],
+        "text_en": [
+          null,
+          "I haven’t been here since the funeral. Back then I could barely stand, and Mother even less."
+        ],
         "efecte": {
           "stare": {
             "mormant_vizitat": "da"
           }
         },
-        "urmator": "c"
+        "urmator": "c",
+        "_nota": "Ales de Claude (verificarea de consecvență): altă replică dacă Vale a mai fost noaptea în cimitir (Finn, Elian)."
       },
       "e_cimitir": {
         "vorbitor": "vale",
@@ -20657,8 +20876,8 @@
       "a2": {
         "vorbitor": "hot",
         "emotie": "normal",
-        "text": "Acolo, sub copertina din dreapta. Lada stă pe masa taxei. Paznicul doarme la foc; auzi cum sforăie?",
-        "text_en": "There, under the awning on the right. The strongbox is on the tax table. The guard’s asleep by the fire; hear him snoring?",
+        "text": "Acolo, sub copertina din dreapta. Lada stă pe masa taxei. Paznicul doarme sprijinit de zid, lângă foc; auzi cum sforăie?",
+        "text_en": "There, under the awning on the right. The strongbox is on the tax table. The guard’s asleep against the wall, by the fire; hear him snoring?",
         "urmator": "a3"
       },
       "a3": {
@@ -27117,8 +27336,24 @@
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Finn scoate din sân un mănunchi de sârme subțiri, cârlige și cuie îndoite, legate cu o sfoară, și le pune pe masă, în fața lui Jarek. Sculele lui. L-am văzut deschizând cu ele lacăte pe care nici Bram nu le-ar fi deschis.",
-        "text_en": "Finn pulls a bundle of thin wires, hooks and bent nails, tied with twine, from inside his shirt and lays it on the table in front of Jarek. His tools. I’ve seen him use them to open locks not even Bram could have opened.",
+        "text": [
+          {
+            "conditii": {
+              "nu": {
+                "misiune": {
+                  "finn_custi": "terminata"
+                }
+              }
+            },
+            "text": "Finn scoate din sân un mănunchi de sârme subțiri, cârlige și cuie îndoite, legate cu o sfoară, și le pune pe masă, în fața lui Jarek. Sculele lui. Cu ele a deschis lacătul lăzii colectorului, mai vechi decât el, cât ai zice pește.",
+            "text_en": "Finn pulls a bundle of thin wires, hooks and bent nails, tied with twine, from inside his shirt and lays it on the table in front of Jarek. His tools. With them he opened the lock on the collector’s strongbox, older than he is, in the blink of an eye."
+          },
+          "Finn scoate din sân un mănunchi de sârme subțiri, cârlige și cuie îndoite, legate cu o sfoară, și le pune pe masă, în fața lui Jarek. Sculele lui. L-am văzut deschizând cu ele lacăte pe care nici Bram nu le-ar fi deschis."
+        ],
+        "text_en": [
+          null,
+          "Finn pulls a bundle of thin wires, hooks and bent nails, tied with twine, from inside his shirt and lays it on the table in front of Jarek. His tools. I’ve seen him use them to open locks not even Bram could have opened."
+        ],
         "urmator": "n5"
       },
       "n5": {
@@ -27194,7 +27429,8 @@
         "text_en": "That’s it, Vale. I don’t work for anyone anymore. Only for us.",
         "efecte": {
           "stare": {
-            "finn_jarek": "gata"
+            "finn_jarek": "gata",
+            "cunoscut_contrabandist": "da"
           }
         }
       }
@@ -27849,8 +28085,24 @@
       "t2": {
         "vorbitor": "batran",
         "emotie": "normal",
-        "text": "Ai auzit? Fierarul a început iar să fluiere la nicovală. Un sat care fluieră e un sat care încă nu s-a predat.",
-        "text_en": "Did you hear? The smith has started whistling at his anvil again. A village that whistles is a village that hasn’t surrendered yet.",
+        "text": [
+          {
+            "conditii": {
+              "nu": {
+                "misiune": {
+                  "bram_fier": "terminata"
+                }
+              }
+            },
+            "text": "Ai auzit? La tavernă, seara, câțiva au început iar să râdă. Un sat care râde e un sat care încă nu s-a predat.",
+            "text_en": "Did you hear? At the tavern, of an evening, a few folk have started laughing again. A village that laughs is a village that hasn’t surrendered yet."
+          },
+          "Ai auzit? Fierarul a început iar să fluiere la nicovală. Un sat care fluieră e un sat care încă nu s-a predat."
+        ],
+        "text_en": [
+          null,
+          "Did you hear? The smith has started whistling at his anvil again. A village that whistles is a village that hasn’t surrendered yet."
+        ],
         "urmator": "t2b"
       },
       "t2b": {
@@ -31011,20 +31263,37 @@
         "text": [
           {
             "conditii": {
-              "misiune": {
-                "elian_lumina": "terminata"
-              }
+              "existaStare": "lumina_padure"
             },
             "text": "Am mai văzut lumina asta. În pădure, printre gene, când lupii au fugit schelălăind. Atunci n-am fost sigur. Acum sunt.",
             "text_en": "I’ve seen this light before. In the forest, through my lashes, when the wolves ran off yelping. Back then I wasn’t sure. Now I am."
+          },
+          {
+            "conditii": {
+              "misiune": {
+                "elian_secret": "terminata"
+              }
+            },
+            "text": "Am mai văzut lumina asta. Sub biserică, în palma lui, când mi-a arătat cristalul. Dar acolo era cât o lumânare. Acum e cât un foc.",
+            "text_en": "I’ve seen this light before. Under the church, in his palm, when he showed me the crystal. But there it was the size of a candle. Now it’s the size of a fire."
+          },
+          {
+            "conditii": {
+              "existaStare": "pasarea_vindecata"
+            },
+            "text": "Am mai văzut lumina asta, printre degetele lui, când a vindecat vrabia Linei. Atunci era doar o licărire. Acum e peste tot.",
+            "text_en": "I’ve seen this light before, between his fingers, when he healed Lina’s sparrow. Back then it was only a glimmer. Now it’s everywhere."
           },
           "N-am mai văzut așa ceva niciodată. Lumina nu arde: o simt pe obraz, caldă, ca soarele de dimineață."
         ],
         "text_en": [
           null,
+          null,
+          null,
           "I’ve never seen anything like this. The light doesn’t burn: I feel it on my cheek, warm, like the morning sun."
         ],
-        "urmator": "c9"
+        "urmator": "c9",
+        "_nota": "Ales de Claude (verificarea de consecvență): Vale își amintește unde a mai văzut lumina (pădurea, sub biserică, vrabia)."
       },
       "c9": {
         "vorbitor": "vale",
@@ -32995,8 +33264,8 @@
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Sabia intră. Bâta îi alunecă din mână. Se uită la mine ca și cum n-ar crede ce vede.",
-        "text_en": "The sword goes in. The club slips from his hand. He looks at me as if he can’t believe what he’s seeing.",
+        "text": "Lovitura mea intră. Bâta îi alunecă din mână. Se uită la mine ca și cum n-ar crede ce vede.",
+        "text_en": "My blow goes in. The club slips from his hand. He looks at me as if he can’t believe what he’s seeing.",
         "urmator": "l3",
         "imagine": "events/victorie_lovitura_2.png"
       },
@@ -33004,8 +33273,8 @@
         "vorbitor": "vale",
         "gand": true,
         "emotie": "normal",
-        "text": "Colectorul cade în noroi și nu se mai ridică. Stau deasupra lui, cu sabia încă în mână. La poartă se face liniște.",
-        "text_en": "The collector falls into the mud and doesn’t get up again. I stand over him, sword still in hand. At the gate, silence falls.",
+        "text": "Colectorul cade în noroi și nu se mai ridică. Stau deasupra lui, cu arma încă în mână. La poartă se face liniște.",
+        "text_en": "The collector falls into the mud and doesn’t get up again. I stand over him, weapon still in hand. At the gate, silence falls.",
         "urmator": "c1",
         "imagine": "events/victorie_cazut.png"
       },
