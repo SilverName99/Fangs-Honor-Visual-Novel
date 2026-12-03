@@ -643,8 +643,8 @@
           "gata": {
             "existaStare": "capcane_duse"
           },
-          "sfat": "Bram ar face ceva bun din fierul ăsta. Colectorul, la poartă, ar da bani pe el...",
-          "sfat_en": "Bram would make something good out of this iron. The collector at the gate would pay for it...",
+          "sfat": "Bram ar face ceva bun din fierul ăsta. Colectorul ar da bani pe el, la poartă sau când vine acasă după taxă...",
+          "sfat_en": "Bram would make something good out of this iron. The collector would pay for it, at the gate or when he comes to the house for the tax...",
           "predare": {
             "text": "Am niște capcane de fier pentru dumneavoastră.",
             "text_en": "I have some iron traps for you, Master Bram.",

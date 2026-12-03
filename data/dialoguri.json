@@ -4196,8 +4196,8 @@
       "custi_k_bine2": {
         "vorbitor": "vanatoare",
         "emotie": "zambet",
-        "text": "Ai făcut ceva bun azi-noapte, Vale. Și hoțul tău... spune-i că poate veni la foc oricând. Ember s-a hotărât să-l placă.",
-        "text_en": "You did something good last night, Vale. And your thief... tell him he can come to the fire anytime. Ember has decided to like him.",
+        "text": "Ai făcut ceva bun la cuști, Vale. Și hoțul tău... spune-i că poate veni la foc oricând. Ember s-a hotărât să-l placă.",
+        "text_en": "You did something good at the cages, Vale. And your thief... tell him he can come to the fire anytime. Ember has decided to like him.",
         "efecte": {
           "stare": {
             "custi_salut_kaia": "da"
@@ -4277,8 +4277,8 @@
       "custi_imp3": {
         "vorbitor": "vanatoare",
         "emotie": "normal",
-        "text": "Știu. Și Finn a avut dreptate, deși mi-ar fi plăcut să n-aibă. Satul vine întâi. Lupoaica ar fi făcut la fel pentru puii ei.",
-        "text_en": "I know. And Finn was right, though I wish he had not been. The village comes first. The she-wolf would have done the same for her pups.",
+        "text": "Știu. Și poate e mai bine așa, deși mi-ar plăcea să nu fie. Satul vine întâi. Lupoaica ar fi făcut la fel pentru puii ei.",
+        "text_en": "I know. And perhaps it is better this way, though I wish it were not. The village comes first. The she-wolf would have done the same for her pups.",
         "urmator": "custi_imp4"
       },
       "custi_imp4": {
@@ -4391,16 +4391,16 @@
       "arc_o1": {
         "vorbitor": "vanatoare",
         "emotie": "normal",
-        "text": "Mă uit la mâinile tale. Țin sabia bine. Dar o sabie te lasă să lovești doar ce ajunge la tine.",
-        "text_en": "I am looking at your hands. They hold a sword well. But a sword only lets you strike what reaches you.",
+        "text": "Mă uit la mâinile tale. Știu să țină o armă. Dar o armă de aproape te lasă să lovești doar ce ajunge la tine.",
+        "text_en": "I am looking at your hands. They know how to hold a weapon. But a close weapon only lets you strike what reaches you.",
         "_nota": "CIORNĂ (Claude). Misiunea Kaiei „Arcul” (decis de autor: după „Baza”, Kaia îl învață pe Vale să tragă cu arcul; ales de Claude: refuzul o ratează).",
         "urmator": "arc_o2"
       },
       "arc_o2": {
         "vorbitor": "vanatoare",
         "emotie": "normal",
-        "text": "La poartă, orcii n-o să vină la noi pe rând, ca în Groapă. O să fie mulți, iar unii o să arunce topoare de departe. Un orc lovit de departe nu mai ajunge să lovească.",
-        "text_en": "At the gate, the orcs will not come at us one at a time, as in the Pit. There will be many, and some will throw axes from afar. An orc struck from afar never gets to strike.",
+        "text": "La poartă, orcii n-o să vină la noi pe rând. O să fie mulți, iar unii o să arunce topoare de departe. Un orc lovit de departe nu mai ajunge să lovească.",
+        "text_en": "At the gate, the orcs will not come at us one at a time. There will be many, and some will throw axes from afar. An orc struck from afar never gets to strike.",
         "urmator": "arc_o3"
       },
       "arc_o3": {
@@ -4452,8 +4452,8 @@
             }
           },
           {
-            "text": "Mie îmi ajunge sabia, Kaia.",
-            "text_en": "My sword is enough for me, Kaia.",
+            "text": "Mă descurc și de aproape, Kaia.",
+            "text_en": "I can manage up close, Kaia.",
             "spre": "arc_nu",
             "efecte": {
               "misiune": {
@@ -4484,8 +4484,8 @@
       "arc_nu": {
         "vorbitor": "vanatoare",
         "emotie": "trist",
-        "text": "Cum vrei. Doar să nu stai prea aproape de poartă, Vale. Acolo, sabia ajunge abia după topoare.",
-        "text_en": "As you wish. Just do not stand too close to the gate, Vale. There, the sword arrives only after the axes.",
+        "text": "Cum vrei. Doar să nu stai prea aproape de poartă, Vale. Acolo, cine luptă de aproape ajunge abia după topoare.",
+        "text_en": "As you wish. Just do not stand too close to the gate, Vale. There, whoever fights up close only gets there after the axes.",
         "urmator": "arc_nu2"
       },
       "arc_nu2": {
@@ -31421,8 +31421,8 @@
       "rb6": {
         "vorbitor": "fierar",
         "emotie": "trist",
-        "text": "...Zece ani am bătut fier pentru ei. Zece ani mi-am plecat capul când trecea colectorul pe lângă forjă.",
-        "text_en": "...Ten years I’ve hammered iron for them. Ten years I’ve bowed my head when the collector walked past the forge.",
+        "text": "...Șase luni am bătut fier pentru ei. Șase luni mi-am plecat capul când trecea colectorul pe lângă forjă.",
+        "text_en": "...Six months I’ve hammered iron for them. Six months I’ve bowed my head when the collector walked past the forge.",
         "urmator": "rb7"
       },
       "rb7": {
@@ -31869,8 +31869,8 @@
       "rv_fierar": {
         "vorbitor": "fierar",
         "emotie": "normal",
-        "text": "Am bătut potcoave, pluguri și cuie pentru orci zece ani. Să nu zică nimeni că Bram Emberforge nu știe să bată și altceva.",
-        "text_en": "For ten years I’ve hammered horseshoes, plows and nails for the orcs. Let nobody say Bram Emberforge can’t hammer anything else.",
+        "text": "Șase luni am bătut potcoave, pluguri și cuie pentru orci. Să nu zică nimeni că Bram Emberforge nu știe să bată și altceva.",
+        "text_en": "For six months I’ve hammered horseshoes, plows and nails for the orcs. Let nobody say Bram Emberforge can’t hammer anything else.",
         "urmator": [
           {
             "conditii": {
@@ -31997,8 +31997,8 @@
       "rv_vale": {
         "vorbitor": "vale",
         "emotie": "normal",
-        "text": "Tata a murit la copacul mare, apărând satul ăsta. Douăzeci și trei de oameni au murit cu el. Mâine terminăm ce-au început ei.",
-        "text_en": "My father died at the great tree, defending this village. Twenty-three men died with him. Tomorrow we finish what they started.",
+        "text": "Tata a murit la copacul mare, apărând satul ăsta. Încă douăzeci și doi au murit lângă el. Mâine terminăm ce-au început ei.",
+        "text_en": "My father died at the great tree, defending this village. Twenty-two more died beside him. Tomorrow we finish what they started.",
         "urmator": [
           {
             "conditii": {
@@ -32588,8 +32588,8 @@
       "c1": {
         "vorbitor": "fierar",
         "emotie": "suparat",
-        "text": "Zece ani am bătut oțel pentru ei. Acum o să-l bat pe ei.",
-        "text_en": "Ten years I’ve hammered steel for them. Now I’ll hammer them."
+        "text": "Șase luni am bătut oțel pentru ei. Acum o să-l bat pe ei.",
+        "text_en": "Six months I’ve hammered steel for them. Now I’ll hammer them."
       }
     }
   },
@@ -32706,8 +32706,22 @@
       "c1": {
         "vorbitor": "soldat",
         "emotie": "zambet",
-        "text": "Nu-ți face griji pentru mine. Ceaiul lui Elian e mai tare decât berea lui Agnes.",
-        "text_en": "Don’t worry about me. Elian’s tea is stronger than Agnes’s ale."
+        "text": [
+          {
+            "conditii": {
+              "misiune": {
+                "roderick_sticla": "terminata"
+              }
+            },
+            "text": "Nu-ți face griji pentru mine. Ceaiul lui Elian e mai tare decât berea lui Agnes.",
+            "text_en": "Don’t worry about me. Elian’s tea is stronger than Agnes’s ale."
+          },
+          "Nu-ți face griji pentru mine. În noaptea asta n-am pus gura pe sticlă. Mâine îmi trebuie mâini care nu tremură."
+        ],
+        "text_en": [
+          null,
+          "Don’t worry about me. I haven’t touched the bottle tonight. Tomorrow I need hands that don’t shake."
+        ]
       }
     }
   },
@@ -32784,7 +32798,15 @@
         "text": "Pământul de lângă zid se umflă și crapă. Din el ies șobolani cât câinii, cu ochii roșii.",
         "text_en": "The ground by the wall swells and splits. Out of it come rats as big as dogs, with red eyes.",
         "imagine": "events/finala_sobolani_1.png",
-        "urmator": "b"
+        "urmator": [
+          {
+            "conditii": {
+              "existaStare": "sobolani_ucisi"
+            },
+            "nod": "b"
+          },
+          "b_alt"
+        ]
       },
       "b": {
         "vorbitor": "sobolan_scuipa",
@@ -32792,7 +32814,8 @@
         "text": "Ssss! Om-lucru! Om-lucru de la pivniță, da-da! Ne ține minte, ne ține minte!",
         "text_en": "Ssss! Man-thing! Man-thing from the cellar, yes-yes! Remembers us, remembers us!",
         "imagine": "events/finala_sobolani_1.png",
-        "urmator": "c"
+        "urmator": "c",
+        "_nota": "Doar dacă Vale i-a înfruntat în pivniță (misiunea lui Agnes „Pivnița”); altfel „b_alt”."
       },
       "c": {
         "vorbitor": "sobolan_gheare",
@@ -32825,6 +32848,15 @@
         "text": "Deci au stat tot timpul sub picioarele noastre. Și au așteptat ziua asta.",
         "text_en": "So they’ve been under our feet the whole time. And they’ve been waiting for this day.",
         "imagine": "events/finala_sobolani_1.png"
+      },
+      "b_alt": {
+        "vorbitor": "sobolan_scuipa",
+        "emotie": "rade",
+        "text": "Ssss! Om-lucru! Om-lucru care s-a ridicat, da-da! Cei-mulți îl știu, îl știu!",
+        "text_en": "Ssss! Man-thing! Man-thing who rose up, yes-yes! The-many know him, know him!",
+        "imagine": "events/finala_sobolani_1.png",
+        "urmator": "c",
+        "_nota": "CIORNĂ (Claude): pentru cine n-a coborât niciodată în pivnița lui Agnes."
       }
     }
   },
@@ -32899,8 +32931,8 @@
       "b": {
         "vorbitor": "orc_colector",
         "emotie": "suparat",
-        "text": "Omulețule! Ani de zile v-am lăsat satul în viață. Și așa îmi mulțumești?",
-        "text_en": "Little man! For years I let your village live. And this is how you thank me?",
+        "text": "Omulețule! Șase luni v-am lăsat satul în viață. Și așa îmi mulțumești?",
+        "text_en": "Little man! Six months I let your village live. And this is how you thank me?",
         "imagine": "events/finala_colector.png",
         "urmator": "c"
       },
