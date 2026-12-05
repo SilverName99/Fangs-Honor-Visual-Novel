@@ -25,8 +25,8 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 - **Încă ~1000 de ani**, se află ce sunt porțile, cum funcționează și cine are trezirea, mică sau mare.
 - **Acum 200 de ani**, oamenii găsesc **Inima Luminii** și se înființează **Cercul Luminii**, din cei mai puternici magi, ca să ajute Ordinul Flăcării să-i găsească pe cei care se trezesc.
 - **Acum 20 de ani** moare regele **Aldric**; de atunci domnește fiul lui, **Cedric**.
-- **Între acum 20 și acum 10 ani** (decis de autor): Narco găsește **poarta pământului**, în Stepele Roșii, o strică și face orci din **huranii** Craniilor Sângerii (vezi „Huranii și poarta pământului”). Cu un an înainte de război cade **Turnul tăcut**: primul semn al porții stricate.
-- **De 10 ani**, Craniile Sângerii sunt în război cu oamenii; nimeni nu știe exact de ce (oamenii; adevărul: orcii sunt făcuți de Narco).
+- **Între acum 20 și acum 10 ani** (decis de autor): Narco găsește **poarta pământului**, în Stepele Roșii, o strică și îi păcălește pe **huranii** Craniilor Sângerii, cel mai mare trib al lor, cu o putere peste măsură: din ei face orci (vezi „Huranii și poarta pământului”). Cu un an înainte de război cade **Turnul tăcut**: primul semn al porții stricate.
+- **De 10 ani**, Craniile Sângerii sunt în război cu oamenii; nimeni nu știe exact de ce (oamenii; adevărul: orcii, făcuți de Narco, vor Inima Luminii, pentru care el le-a promis o putere de zece ori mai mare).
 - **Primăvara trecută** cade apărarea satului Baum: doar 23 de oameni.
 
 ## Lumile dragonilor și portalurile (decis de autor)
@@ -111,7 +111,7 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 - **Sarcofagul** (decis de autor): în el sunt **sufletele și oasele celor mai puternici luptători răpuși**. Când îl deschide, prin puterea lui, ele se adună într-un **monstru** pe care îl controlează: un uriaș din oase și foc verde de suflete, cu cranii pe umeri, pe piept și pe genunchi, cu brățări de fier ghintuite și cu fâșii din steagul mov, cu semnul lui (după imaginea autorului; numele monstrului: de ales).
 - **Ce vrea:** doar **Inima Luminii**, ca să-i corupă puterea.
 - **Cum a pornit războiul** (acum 10 ani, decis de autor): i-a spus lui **Gorvak**: „Oamenii și-au pierdut dragonul. Loviți capitala acum, înainte să găsească altul, și luați-le Inima Luminii.” Aproape adevărat, de-asta îl crede. **Nimeni nu știe** că Narco e în spatele războiului.
-- **Orcii sunt făcuți de el** (decis de autor): între moartea regelui și război a găsit poarta pământului, în stepe, și a stricat-o; huranii Craniilor Sângerii, trecuți prin ea, au ieșit orci (vezi „Huranii și poarta pământului”).
+- **Orcii sunt făcuți de el** (decis de autor): între moartea regelui și război a găsit poarta pământului, în stepe, și a stricat-o; huranii Craniilor Sângerii, trecuți prin ea, au ieșit orci. I-a păcălit cu o putere peste măsură, iar pentru Inima Luminii le-a promis una de zece ori mai mare, deși o vrea doar pentru el (vezi „Huranii și poarta pământului”).
 - **Teroarea** de care vorbesc șobolanii e **ce poate face Narco**: moartea, morții vii, magia interzisă. Șobolanii îi zic „Stăpânul-oaselor” (ciornă de Claude).
 
 ## Harta Aldenorului (decis de autor)
@@ -120,30 +120,33 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 - **Stepele Roșii** (decis de autor): ținutul **huranilor**, la răsărit, dincolo de munți; Craniile Sângerii au fost unul dintre triburile lor (decis de autor). Baum stă lângă trecătoare: e „ușa din spate” spre capitală, de-aia trec convoaiele pe lângă el (propunerea lui Claude, acceptată odată cu numele).
 - **Sylvareth** (decis de autor): marea pădure a elfilor de pădure, la apus, cu granița pentru care s-au luptat cu oamenii (și au câștigat). Portalul aerului nu apare pe hartă: îl știu doar ei.
 - **Caldrath** (decis de autor): orașul dragonilor oamenilor, **alb cu roșu**, fără vulcan (decis de autor): piatră albă, acoperișuri și steaguri roșii. E construit în jurul **porții focului**, cu cetatea **Ordinului Flăcării**, școala călăreților, turnurile dragonilor și bibliotecile despre ei. E în munți (decis de autor); în nord, ales de Claude.
-- Propuse de Claude, încă neconfirmate: munții de lângă Baum = **Munții Colților**; Colții de Fier ar sta în minele de fier din munți.
+- Propuse de Claude, încă neconfirmate: munții de lângă Baum = **Munții Colților**; tribul lui Urzhal (până acum Colții de Fier) ar sta în minele de fier din munți.
 - Poarta morții **nu apare** pe hartă: n-o știe nimeni. Nici poarta pământului, din stepe: o știe doar Narco (decis de autor).
 
 ## Huranii și poarta pământului (decis de autor)
 
-- **Huranii** (decis de autor; EN *the Huran*) sunt poporul Stepelor Roșii: umanoizi, cu două mâini și două picioare, mai mari și mai puternici decât oamenii, dar **foarte blânzi**. Un popor simplu, din stepă, fără coarne și fără nimic de vită (ca să nu semene cu taurenii din Warcraft). N-au darul dragonilor. Cum arată (pielea, fețele, hainele): de lămurit, la imaginile autorului.
+- **Huranii** (decis de autor; EN *the Huranii*) sunt poporul Stepelor Roșii: umanoizi, cu două mâini și două picioare, mai mari și mai puternici decât oamenii, dar **foarte blânzi**. Un popor simplu, din stepă, fără coarne și fără nimic de vită (ca să nu semene cu taurenii din Warcraft). N-au darul dragonilor. Cum arată (pielea, fețele, hainele): de lămurit, la imaginile autorului.
 - **Ce știu oamenii despre ei:** aproape nimic. Huranii nu prea veneau aproape de hotare, iar când veneau nu deranjau pe nimeni; oamenii își vedeau de ținutul lor și aveau destule cu elfii. **Oamenii nu știu că orcii au fost hurani** și nici unde e poarta pământului: din ochii lor (și ai lui Vale), tot ce spun Actul 1 și prologul rămâne adevărat.
 - **Poarta pământului** e în Stepele Roșii. Narco a găsit-o după ce a devenit Narco (între moartea regelui, acum 20 de ani, și război, acum 10) și **a stricat-o**: în mod normal, cine n-are darul moare în poartă, dar prin poarta stricată huranii trec fără trezire. Mulți tot mor; câțiva ies **mult mai puternici**: **orcii**, cu colții și pielea din imaginile Actului 1.
 - **Schimbarea vine din lumea pământului**, nu de la Narco: el doar a forțat trecerea. Trupurile, colții și pielea orcilor sunt urma lumii dragonului pământului, ca o legătură silită (cum dragonul ia înfățișarea rasei celui cu care se leagă).
-- **Poarta nu e o ușă spre altă lume:** huranii intră din stepă și ies tot în stepă, schimbați. Orcii sunt din Aldaria.
-- **Craniile Sângerii** au fost un trib de hurani, pe care Narco l-a schimbat prin poartă. Toți orcii din satul lui Vale sunt din el, deci imaginile Actului 1 sunt corecte.
+- **Poarta duce în lumea pământului** (decis de autor), ca orice poartă a dragonilor: huranii intră în ea din stepă și se întorc tot în stepă, schimbați. Orcii sunt din Aldaria, nu veniți din altă lume. Ce a făcut Narco cu poarta ca să iasă așa: de lămurit (decis de autor: „deocamdată nu știm”).
+- **Craniile Sângerii** au fost **cel mai mare trib de hurani** (decis de autor). Narco l-a schimbat prin poartă în **primul trib de orci**, iar ei sunt **singurii orci din Aldaria** (decis de autor). Toți orcii din satul lui Vale sunt din el, deci imaginile Actului 1 sunt corecte.
+- **Cum i-a păcălit Narco** (decis de autor): le-a promis o putere peste măsură și le-a dovedit-o prin poarta pământului (mulți mor în ea, dar cei care ies sunt mult mai puternici). Văzând asta, Craniile Sângerii l-au crezut și când le-a promis o putere **de zece ori mai mare** dacă fură cristalul din Altaris, Inima Luminii. Asta e înșelătoria: Narco vrea Inima doar pentru el, ca să devină el mult mai puternic.
+- **Ce cred oamenii despre triburi** (ales de Claude, ca prologul să rămână adevărat din ochii lor): că toate triburile stepei sunt orci; de aceea prologul spune că „orcii trăiesc împărțiți în triburi”. De fapt, celelalte triburi sunt hurani.
 - **Wyvernii** sunt fiare din stepe, care trăiesc doar în Aldaria, stricate de puterea porții.
 - **Șamanii** au fost huranii care vorbeau cu pământul. După schimbare, puterea lor s-a întunecat și au primit puterea de a-i face mai puternici pe orcii care ies din poartă (oamenii îi spun „magia naturii”, ca în prolog).
 - **Se leagă cu Actul 1, fără nicio schimbare în joc:** războiul pornit „fără să știe nimeni de ce”; **Turnul tăcut**, primul semn al porții stricate; **convoiul**, unde Vale și Kaia se întreabă dacă orcii au găsit „un portal pe care nu-l știe nimeni” sau dacă i-au făcut „cu o vrajă, din fiare obișnuite” (au dreptate amândoi, fără să știe); prologul, unde orcii vin după fiare, „mai iuți și mai tari decât ar trebui să fie”.
 - **Mai târziu** (decis de autor): în marea bătălie de la capitală, Vale va folosi poarta morții împotriva porții pământului (vezi „Vale și dragonul lui”).
 - **De ce** (decis de autor): orcii semănau prea mult la înfățișare cu cei din Warcraft (pielea verde, colții). Huranii vor arăta altfel în imaginile de mai târziu, iar orcii rămân doar ce a făcut Narco din ei. Ideea seamănă cu Tolkien (orcii lui erau elfi stricați de Morgoth) mai mult decât cu Warcraft: la noi un popor din Aldaria e schimbat de poarta unui dragon.
-- De lămurit: dacă huranii au intrat în poartă păcăliți de Narco sau siliți; ce s-a întâmplat cu primordialul pământului; cum au ajuns orci celelalte triburi (al doilea trib, Colții de Fier).
+- **Primordialul pământului** (decis de autor, deocamdată): nu i s-a întâmplat nimic; mai vedem.
+- De lămurit: ce a făcut Narco cu poarta; numele nou al tribului lui Urzhal (până acum Colții de Fier) și cine e al doilea trib.
 
 ## Orcii (decis de autor)
 
-- Orcii sunt împărțiți în triburi (cum îi știu oamenii; de fapt, hurani schimbați de poarta pământului, vezi mai sus). Trei sunt cele mari:
-  1. **Craniile Sângerii** (*Blood Skulls*): cel mai mare trib, cel care atacă acum oamenii. Steagul lor e **roșu, cu un craniu** (ca la poarta satului). Căpetenia: **Gorvak**. **Toți orcii din satul lui Vale sunt din el.** A fost un trib de hurani, schimbat de Narco prin poarta pământului (decis de autor).
-  2. al doilea trib: deocamdată nu contează;
-  3. **Colții de Fier** (*Iron Tusks*): cel mai mic dintre cele trei, dar puternic. Căpetenia: **Urzhal**. Îi vor ajuta pe oameni să lupte împotriva Craniilor Sângerii (mai târziu; nu în Actul 1). Cum au ajuns orci și de ce îi ajută pe oameni: de lămurit (decis de autor: „mai vedem”; propunerea lui Claude, neconfirmată: căpetenia lor a scăpat de voința lui Narco și vrea să-și salveze neamul).
+- **Triburile stepei** (decis de autor) sunt ale huranilor; oamenii le cred pe toate orci, dar **singurii orci sunt Craniile Sângerii** (vezi mai sus). Trei sunt cele mari:
+  1. **Craniile Sângerii** (*Blood Skulls*): cel mai mare trib, cel care atacă acum oamenii. Steagul lor e **roșu, cu un craniu** (ca la poarta satului). Căpetenia: **Gorvak**. **Toți orcii din satul lui Vale sunt din el.** E cel mai mare trib de hurani, schimbat de Narco prin poarta pământului: primul și singurul trib de orci (decis de autor).
+  2. al doilea trib (de hurani): deocamdată nu contează;
+  3. un trib de **hurani, nu de orci** (decis de autor), numit până acum **Colții de Fier** (*Iron Tusks*): numele se schimbă, pentru că huranii n-au colți (nume nou de ales). Cel mai mic dintre cele trei, dar puternic. Căpetenia: **Urzhal**. Îi vor ajuta pe oameni să lupte împotriva Craniilor Sângerii (mai târziu; nu în Actul 1); de ce: de lămurit.
 - Orcii **n-au dragoni**. Au **wyverni** (bestii zburătoare, nu dragoni adevărați), cu ritualul lor ca să-i folosească în luptă, și **unelte de luptă împotriva dragonilor**. Wyvernii sunt fiare din stepe, stricate de poarta pământului (decis de autor, vezi mai sus).
 - **Războiul a început acum 10 ani** (decis de autor), la 10 ani după moartea regelui: de atunci, Craniile Sângerii luptă împotriva regatului oamenilor. **Nimeni nu știe exact de ce.**
 - **Orcii nu pot folosi magia luminii** (decis de autor): se bizuie pe **magia naturii**, iar **șamanii** le întăresc trupele și cheamă animalele în ajutor (sau le folosesc). Șamanii au fost huranii care vorbeau cu pământul; după poartă, puterea lor s-a întunecat (decis de autor, vezi mai sus).

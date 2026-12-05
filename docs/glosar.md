@@ -43,7 +43,7 @@ glosarul se corectează la final, dacă e cazul).
 | taxa (săptămânală) | the tax (every week) |
 | zidul, ieșirea din sat | the wall, the way out |
 | Stepele Roșii | the Red Steppes |
-| huranii, un huran (poporul stepelor) | the Huran, a Huran |
+| huranii, un huran (poporul stepelor) | the Huranii (decis de autor); a Huran (singularul, ales de Claude) |
 | Sylvareth, Caldrath | la fel |
 | elfii de pădure | the wood elves |
 | Străjerii Sălbăticiei (clanul Kaiei) | the Wild Wardens |
@@ -186,7 +186,7 @@ Termenii de mai jos au apărut la traducerea tuturor replicilor (ales de Claude,
 - Lumina (în binecuvântări) → the Light — cu literă mare doar la credință; lumina obișnuită, „light”
 - rombulețe aurii → little golden diamonds — batjocura paznicului
 - stepa → the steppe
-- Colții de Fier → the Iron Tusks — din lore.md, nu apar în replici
+- Colții de Fier → the Iron Tusks — din lore.md, nu apar în replici; nume de schimbat (sunt hurani, nu orci)
 - cei căzuți → the fallen; morții → the dead
 
 ### Personaje și etichete de vorbitor
