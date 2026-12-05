@@ -17,7 +17,7 @@ glosarul se corectează la final, dacă e cazul).
 | Altaris (capitala) | Altaris |
 | Baum (satul) | Baum |
 | Tărâmurile celelalte | the Otherworlds |
-| poarta / portalul (aerului, focului, morții) | the gate (of air, of fire, of death); portal |
+| poarta / portalul (aerului, focului, pământului, morții) | the gate (of air, of fire, of earth, of death); portal |
 | primordialii, dragonul primordial | the primordials, a primordial dragon |
 | darul dragonilor | the gift of dragons |
 | trezirea (mică / mare) | the awakening (lesser / greater) |
@@ -43,6 +43,7 @@ glosarul se corectează la final, dacă e cazul).
 | taxa (săptămânală) | the tax (every week) |
 | zidul, ieșirea din sat | the wall, the way out |
 | Stepele Roșii | the Red Steppes |
+| huranii, un huran (poporul stepelor) | the Huran, a Huran |
 | Sylvareth, Caldrath | la fel |
 | elfii de pădure | the wood elves |
 | Străjerii Sălbăticiei (clanul Kaiei) | the Wild Wardens |
