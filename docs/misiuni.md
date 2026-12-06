@@ -1143,6 +1143,17 @@ Din F2 → Misiuni, „Pornește” nu ajunge aici (și nici la „Datoria la Ja
 
 ---
 
+## Asasina (love interest-ul lui Vale) 📝
+
+Personaj nou (decis de autor): cea de care se va îndrăgosti Vale. Apare întâi o singură dată, într-o seară, apoi reapare mai târziu (de hotărât).
+
+### 📝 Prima întâlnire (nu e misiune)
+
+- **Ea** (decis de autor): o asasină cu fața acoperită, toată în negru, într-o îmbrăcăminte de piele neagră, mulată pe ea, bine făcută. Numele, de hotărât.
+- **Ce se întâmplă** (decis de autor): într-o seară, Vale trece pe drum și vede un orc care o ține de mână. Ea îl amenință: „Dă-mi drumul sau o să rămâi fără mână.” Orcul o bruschează și o întreabă cine e, de unde e, de unde vine. Ea scoate un cuțit (autorul trimite o poză cu el, pentru imagini), îi taie mâna orcului, apoi gâtul. Orcul cade, iar Vale se îndreaptă spre ea, să vadă ce se întâmplă. Ea se uită la Vale (close-up cu ochii ei), apoi se întoarce și pleacă în noapte.
+- **Imagini** (decis de autor: cam trei): (1) orcul o ține de mână, iar ea îl amenință; (2) cuțitul: întâi mâna, apoi gâtul; (3) close-up cu ochii ei, uitându-se la Vale. Plecarea în noapte: din replici sau dintr-o a patra imagine (de hotărât).
+- **De hotărât:** în ce zi și după ce anume apare; locul (piața, lângă tavernă, o ulicioară); numele ei; ce face și ce zice Vale după; ce se întâmplă cu orcul mort (îl caută orcii pe vinovat?); când reapare.
+
 ## Groapa (arena orcilor)
 
 ### ✅ Groapa
