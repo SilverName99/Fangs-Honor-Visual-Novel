@@ -117,8 +117,8 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 ## Harta Aldenorului (decis de autor)
 
 - **Aldenor**, regatul oamenilor, la mijloc, cu **Altaris**, capitala (biblioteca Sol, unde stă Inima Luminii), și mina de la **Kor**. Drumul mare duce de la Altaris spre răsărit, până la **Baum**, la marginea regatului, sub munții de dincolo de care vin orcii: **cam 90 de zile călare** (decis de autor; harta nu e la scară).
-- **Altaris** (decis de autor): stă pe o **insulă**. Din râul mare se desparte un braț, iar cele două brațe ocolesc orașul și se unesc din nou, așa că apa apără capitala din toate părțile. Se intră pe **poduri peste ambele brațe**, iar fiecare zid are poarta lui. **Trei ziduri în cerc** împart orașul în **trei zone**, după cât de bine e văzut omul în societate:
-  - **zidul I**, pe malul insulei, e cel mai gros, cu turnuri de arcași și, mai rar, turnuri de magi, care arată altfel;
+- **Altaris** (decis de autor): stă pe o **insulă**. Din râul mare se desparte un braț, iar cele două brațe ocolesc orașul și se unesc din nou, așa că apa apără capitala din toate părțile; brațul din stânga, râul cel mare, e lat, iar cel din dreapta, mai subțire (decis de autor, ca pe hartă). Se intră pe **poduri peste ambele brațe**, iar fiecare zid are poarta lui. **Trei ziduri în cerc** împart orașul în **trei zone**, după cât de bine e văzut omul în societate:
+  - **zidul I**, aproape de malul insulei, e cel mai gros, cu turnuri de arcași și, mai rar, turnuri de magi, care arată altfel; între el și râu rămâne o fâșie de pământ, cu câteva căsuțe, iar pe brațul din stânga e un doc mic, de piatră (decis de autor, la imaginea Altarisului);
   - **zona I** e a oamenilor de rând;
   - **zidul II** e mai subțire, cu catapulte (trebuchete) puse pe el și turnuri de magi mai subțiri și de două ori mai înalte decât cele de pe zidul I;
   - **zona II** e a celor înstăriți;
