@@ -117,6 +117,14 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 ## Harta Aldenorului (decis de autor)
 
 - **Aldenor**, regatul oamenilor, la mijloc, cu **Altaris**, capitala (biblioteca Sol, unde stă Inima Luminii), și mina de la **Kor**. Drumul mare duce de la Altaris spre răsărit, până la **Baum**, la marginea regatului, sub munții de dincolo de care vin orcii: **cam 90 de zile călare** (decis de autor; harta nu e la scară).
+- **Altaris** (decis de autor): stă pe o **insulă**. Din râul mare se desparte un braț, iar cele două brațe ocolesc orașul și se unesc din nou, așa că apa apără capitala din toate părțile. Se intră pe **poduri peste ambele brațe**, iar fiecare zid are poarta lui. **Trei ziduri în cerc** împart orașul în **trei zone**, după cât de bine e văzut omul în societate:
+  - **zidul I**, pe malul insulei, e cel mai gros, cu turnuri de arcași și, mai rar, turnuri de magi, care arată altfel;
+  - **zona I** e a oamenilor de rând;
+  - **zidul II** e mai subțire, cu catapulte (trebuchete) lipite de el și turnuri de magi mai subțiri și de două ori mai înalte decât cele de pe zidul I;
+  - **zona II** e a celor înstăriți;
+  - **zidul III** închide **zona III**, cu biblioteca Sol, **palatul regelui** și cei mai înalți ca rang.
+
+  Cum arată turnurile magilor (piatră albă cu aur, acoperiș albastru, un cristal-romb care strălucește în camera din vârf) e ales de Claude, pentru imaginile Codexului.
 - **Stepele Roșii** (decis de autor): ținutul **huranilor**, la răsărit, dincolo de munți; Craniile Sângerii au fost unul dintre triburile lor (decis de autor). Baum stă lângă trecătoare: e „ușa din spate” spre capitală, de-aia trec convoaiele pe lângă el (propunerea lui Claude, acceptată odată cu numele).
 - **Sylvareth** (decis de autor): marea pădure a elfilor de pădure, la apus, cu granița pentru care s-au luptat cu oamenii (și au câștigat). Portalul aerului nu apare pe hartă: îl știu doar ei.
 - **Caldrath** (decis de autor): orașul dragonilor oamenilor, **alb cu roșu**, fără vulcan (decis de autor): piatră albă, acoperișuri și steaguri roșii. E construit în jurul **porții focului**, care e **în inima muntelui, înăuntrul cetății** (decis de autor; de-asta nu se vede pe hartă), cu cetatea **Ordinului Flăcării**, școala călăreților, turnurile dragonilor și bibliotecile despre ei. E în munți (decis de autor); în nord, ales de Claude.
