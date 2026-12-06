@@ -2554,6 +2554,52 @@
       "nume": "Finalul: înfrângerea",
       "nume_en": "The Ending: Defeat",
       "dialog": "final_infrangere"
+    },
+    {
+      "id": "asasina_intalnire",
+      "repetare": "o_data",
+      "nume": "Asasina: prima întâlnire",
+      "nume_en": "The Assassin: First Meeting",
+      "grup": "Asasina: prima întâlnire",
+      "grup_en": "The Assassin: First Meeting",
+      "_nota": "Decis de autor: love interest-ul lui Vale; o singură dată, seara, pe drum (Vale ajunge într-o zonă a satului), la mijlocul poveștii, peste 3 imagini: orcul care o ține de mână, cuțitul, close-up cu ochii ei. Ales de Claude: la cel puțin 2 zile după eliberarea lui Finn, 19:00–22:30, nu la pădure și nici la poartă, cu 50% șanse la fiecare sosire. Ce urmează cu orcul mort și când reapare, de hotărât.",
+      "conditii": {
+        "oricare": [
+          {
+            "loc": "casa"
+          },
+          {
+            "loc": "fierar"
+          },
+          {
+            "loc": "taverna"
+          },
+          {
+            "loc": "piata"
+          },
+          {
+            "loc": "campuri"
+          },
+          {
+            "loc": "moara"
+          },
+          {
+            "loc": "biserica"
+          }
+        ],
+        "ora": {
+          "min": "19:00",
+          "max": "22:30"
+        },
+        "misiuneTerminata": {
+          "finn_eliberare": 2
+        },
+        "sansa": 0.5
+      },
+      "efecte": {
+        "timp": 20
+      },
+      "dialog": "asasina_intalnire"
     }
   ]
 }

@@ -33886,5 +33886,105 @@
         ]
       }
     }
+  },
+  "asasina_intalnire": {
+    "_nota": "CIORNĂ (Claude). Decis de autor: prima întâlnire cu asasina (love interest-ul lui Vale): orcul o ține de mână, ea îl amenință, el o bruschează și o întreabă cine e; ea îi taie mâna, apoi gâtul; Vale se apropie, close-up cu ochii ei, apoi ea pleacă în noapte. Fără portret (faraPortret): în dreapta nu stă nimeni cât vorbește ea.",
+    "grup": "Asasina: prima întâlnire",
+    "grup_en": "The Assassin: First Meeting",
+    "partener": "paznic_orc_1",
+    "start": "a1",
+    "noduri": {
+      "a1": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Pe ulița dintre case, un orc ține de încheietură o femeie îmbrăcată toată în negru. Are fața acoperită; i se văd doar ochii.",
+        "text_en": "In the lane between the houses, an orc has a woman by the wrist. She’s dressed all in black, her face covered; only her eyes show.",
+        "imagine": "events/asasina_1.png",
+        "urmator": "a2"
+      },
+      "a2": {
+        "vorbitor": "asasina",
+        "nume": "Străina",
+        "nume_en": "The Stranger",
+        "faraPortret": true,
+        "emotie": "normal",
+        "text": "Dă-mi drumul sau o să rămâi fără mână.",
+        "text_en": "Let go of me, or you’ll be left without a hand.",
+        "urmator": "a3"
+      },
+      "a3": {
+        "vorbitor": "paznic_orc_1",
+        "nume": "Orc",
+        "nume_en": "Orc",
+        "emotie": "rade",
+        "text": "Ha! Auzi la ea! Cine ești tu, mă? De unde ești? De unde vii? Nu te-am mai văzut prin sat.",
+        "text_en": "Ha! Listen to her! Who are you, eh? Where are you from? Where’d you come from? Never seen you in this village.",
+        "urmator": "a4"
+      },
+      "a4": {
+        "vorbitor": "paznic_orc_1",
+        "nume": "Orc",
+        "nume_en": "Orc",
+        "emotie": "suparat",
+        "text": "Vorbește când te întreabă un orc!",
+        "text_en": "Speak when an orc asks you something!",
+        "urmator": "a5"
+      },
+      "a5": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "speriat",
+        "text": "Un cuțit îi apare în mâna liberă, ca din senin. O singură mișcare, iar mâna orcului cade în noroi.",
+        "text_en": "A knife appears in her free hand, out of nowhere. One stroke, and the orc’s hand drops into the mud.",
+        "imagine": "events/asasina_2.png",
+        "faraPartener": true,
+        "urmator": "a6"
+      },
+      "a6": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "speriat",
+        "text": "Orcul n-apucă nici să urle. A doua mișcare îi taie gâtul, iar el cade lângă mâna lui.",
+        "text_en": "The orc doesn’t even get to scream. The second stroke opens his throat, and he falls beside his own hand.",
+        "urmator": "a7"
+      },
+      "a7": {
+        "vorbitor": "vale",
+        "emotie": "speriat",
+        "text": "Hei... stai!",
+        "text_en": "Hey... wait!",
+        "urmator": "a8"
+      },
+      "a8": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Se întoarce spre mine. Deasupra fâșiei negre care-i acoperă fața, doi ochi mă privesc fără grabă, de parcă m-ar cântări.",
+        "text_en": "She turns toward me. Above the black cloth that covers her face, two eyes look at me without haste, as if weighing me.",
+        "imagine": "events/asasina_3.png",
+        "urmator": "a9"
+      },
+      "a9": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "normal",
+        "text": "Apoi se întoarce și pleacă. Câțiva pași, și noaptea o înghite, de parcă n-ar fi fost.",
+        "text_en": "Then she turns and walks away. A few steps, and the night swallows her, as if she’d never been there.",
+        "urmator": "a10"
+      },
+      "a10": {
+        "vorbitor": "vale",
+        "gand": true,
+        "emotie": "speriat",
+        "text": "Un orc mort în mijlocul uliței. Mai bine plec de aici, până nu vine cineva.",
+        "text_en": "A dead orc in the middle of the lane. Better get away from here before someone comes.",
+        "efecte": {
+          "stare": {
+            "asasina": "vazuta"
+          }
+        }
+      }
+    }
   }
 }

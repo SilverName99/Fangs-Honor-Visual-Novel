@@ -1143,16 +1143,18 @@ Din F2 → Misiuni, „Pornește” nu ajunge aici (și nici la „Datoria la Ja
 
 ---
 
-## Asasina (love interest-ul lui Vale) 📝
+## Asasina (love interest-ul lui Vale)
 
 Personaj nou (decis de autor): cea de care se va îndrăgosti Vale. Apare întâi o singură dată, într-o seară, apoi reapare mai târziu (de hotărât).
 
-### 📝 Prima întâlnire (nu e misiune)
+### ✅ Prima întâlnire (nu e misiune)
 
 - **Ea** (decis de autor): o asasină cu fața acoperită, toată în negru, într-o îmbrăcăminte de piele neagră, mulată pe ea, bine făcută. Numele, de hotărât.
 - **Ce se întâmplă** (decis de autor): într-o seară, Vale trece pe drum și vede un orc care o ține de mână. Ea îl amenință: „Dă-mi drumul sau o să rămâi fără mână.” Orcul o bruschează și o întreabă cine e, de unde e, de unde vine. Ea scoate un cuțit (autorul trimite o poză cu el, pentru imagini), îi taie mâna orcului, apoi gâtul. Orcul cade, iar Vale se îndreaptă spre ea, să vadă ce se întâmplă. Ea se uită la Vale (close-up cu ochii ei), apoi se întoarce și pleacă în noapte.
-- **Imagini** (decis de autor: cam trei): (1) orcul o ține de mână, iar ea îl amenință; (2) cuțitul: întâi mâna, apoi gâtul; (3) close-up cu ochii ei, uitându-se la Vale. Plecarea în noapte: din replici sau dintr-o a patra imagine (de hotărât).
-- **De hotărât:** în ce zi și după ce anume apare; locul (piața, lângă tavernă, o ulicioară); numele ei; ce face și ce zice Vale după; ce se întâmplă cu orcul mort (îl caută orcii pe vinovat?); când reapare.
+- **Când și unde** (decis de autor: la mijlocul poveștii, pe drum): seara, când Vale ajunge într-o zonă a satului (casa, fierăria, taverna, piața, câmpurile, moara, biserica; nu la pădure și nici la poartă), la cel puțin 2 zile după „Eliberarea” lui Finn, 19:00–22:30, cu 50% șanse la fiecare sosire (ales de Claude). O singură dată (evenimentul `asasina_intalnire`, dialogul cu același nume; ciornă de Claude). 20 de minute. După ea, starea `asasina: vazuta`.
+- **Imagini** (decis de autor: trei), cu replicile peste ele: `events/asasina_1.png` (orcul o ține de încheietură, ea îl amenință, el o bruschează), `events/asasina_2.png` (cuțitul: întâi mâna, apoi gâtul; de aici portretul orcului pleacă de pe ecran), `events/asasina_3.png` (close-up cu ochii ei, uitându-se la Vale; apoi pleacă în noapte, din replici). Galeria: „Asasina: prima întâlnire”. Ea n-are portret (`faraPortret`, numele „Străina”, ciornă), deci în dreapta nu stă nimeni cât vorbește.
+- **Cum testezi:** F2 → Evenimente → `asasina_intalnire` → Pornește.
+- **De hotărât:** numele ei; ce se întâmplă cu orcul mort (îl caută orcii pe vinovat?); când reapare.
 
 ## Groapa (arena orcilor)
 
