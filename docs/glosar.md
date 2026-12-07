@@ -45,6 +45,10 @@ glosarul se corectează la final, dacă e cazul).
 | Stepele Roșii | the Red Steppes |
 | huranii, un huran (poporul stepelor) | the Huranii (decis de autor); a Huran (singularul, ales de Claude) |
 | Sylvareth, Caldrath | la fel |
+| Munții Străjii (munții de lângă Baum) | the Wardpeaks (decis de autor) |
+| Solmar (portul din sud-vest) | Solmar (decis de autor, deocamdată) |
+| Stâlpii Jurământului / Scutul Altarisului (zidul III al capitalei) | the Oath Pillars / the Shield of Altaris (decis de autor) |
+| Colosul Celor Căzuți (uriașul din sarcofagul lui Narco) | the Colossus of the Fallen (decis de autor) |
 | elfii de pădure | the wood elves |
 | Străjerii Sălbăticiei (clanul Kaiei) | the Wild Wardens |
 | wyvern, wyverni | wyvern, wyverns |
