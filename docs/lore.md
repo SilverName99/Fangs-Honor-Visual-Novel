@@ -205,6 +205,13 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 - **În Groapă** (decis de autor): Kaia vine pe jos, deghizată, fără Ember: vânătorii orcilor îi caută urmele de când le desface capcanele (dacă o văd la față, îi ard tabăra), iar pe Ember l-ar vrea în cușcă, ca pe bestiile din convoi (spus așa doar după „Convoiul”; înainte, Kaia spune doar că orcii pun în lanțuri tot ce e mai puternic decât ei). Deghizarea i-o coase Miriam: o capă subțire, din blană de lup, strânsă pe corp, cu glugă adâncă, o fâșie peste față și brațele libere, ca să poată arunca.
 - De dezvoltat: clanul și așezările lor, prin povestea Kaiei, cu amintiri (flashback-uri).
 
+## Eroii și oastea din primul joc (decis de autor)
+
+- În primul joc, *Fangs&Honor*, fiecare neam are eroi și unități. Codexul Aldariei îi ține pe capitole, pe neamuri (oamenii, orcii, elfii de pădure, huranii, morții vii), deocamdată doar cu numele; descrierile și imaginile vin pe rând.
+- **Eroii:** la oameni, Aldric the Radiant, Varian Lightbringer și Lady Elara Voss; la orci, Kragor Beastlord, Ragnor Bloodrage și Tharra Boneweaver; la elfii de pădure, Karzor și **Spiritul Luari** (un spirit care își poate schimba forma); la morții vii, Narco, Vale Deathbringer și Grim Rider. Unde apar în poveste, de hotărât.
+- **Huntress** din primul joc e Kaia. Șobolanii (cei din pivniță, plus Blight Rat, Crossbow rat și Rat Monstrosity) țin de morții vii, ca în primul joc.
+- Unitățile au în Codex nume românești, propuse de Claude și acceptate de autor (de exemplu Pedestrașul, Războinicul orc, Lăncierul elf, Călărețul sumbru), cu numele din joc sub titlu.
+
 ## Actele poveștii (decis de autor)
 
 - **Actul 1: Recuperarea satului** e jocul pe care îl facem acum: satul eliberat, apoi Vale împlinește 26 de ani (în noaptea aceea, un răget în depărtare sau un mag străin).
