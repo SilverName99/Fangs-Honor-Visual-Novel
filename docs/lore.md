@@ -214,6 +214,6 @@ Ce a decis autorul despre lumea mai mare a jocului. E referință: în Actul 1 a
 
 ## Actele poveștii (decis de autor)
 
-- **Actul 1: Recuperarea satului** e jocul pe care îl facem acum: satul eliberat, apoi Vale împlinește 26 de ani (în noaptea aceea, un răget în depărtare sau un mag străin).
-- **Actul 2** (idee): Vale trece prin portalul morții și se leagă cu dragonul lui.
+- **Actul 1: Recuperarea satului** e jocul pe care îl facem acum: satul eliberat; se termină cu ochiul dragonului.
+- **Actul 2** (decis de autor; un joc nou, `docs/jocul_nou.md`): la câteva zile după eliberare, Vale împlinește 26 de ani și are trezirea: în vis vorbește cu **primordialul morții** (numele, de hotărât). Vale e **primul om care poate vorbi cu un dragon înainte să se lege cu el**; în Actul 2 **nu trece prin poartă**. Dragonul îl trimite la capitală, să-i avertizeze de marele convoi al orcilor. Elian și Finn merg cu el, Roderick rămâne să aibă grijă de sat, iar **Kaia se întoarce la Străjeri**, să-i ajute cu ce scria în scrisoarea adusă de șoim, dar înainte le lasă un animal de călărie pe care merg doi. Când și cum se leagă Vale cu dragonul, de hotărât.
 - **Mai târziu** (decis de autor): marea bătălie de la capitală, în care Vale folosește poarta morții împotriva porții pământului.

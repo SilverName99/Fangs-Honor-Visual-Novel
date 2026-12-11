@@ -8,7 +8,7 @@ Un joc single-player în browser, de tip **visual novel cu elemente de RPG, mana
 
 Unele personaje vin dintr-un joc mai vechi al autorului, *Fangs&Honor*.
 
-Jocul e **Actul 1: Recuperarea satului** dintr-o poveste mai lungă (decis de autor; în Actul 2, Vale trece prin portalul morții și se leagă cu dragonul lui). Actul 1 are un singur sat uman ocupat de orci. Jucătorul e Vale Lightfinder: are grijă de o casă dărăpănată, trece timpul prin acțiuni, are nevoi (foame, sete), plătește o taxă săptămânală orcilor, vorbește cu oameni, își recrutează aliați, luptă și eliberează satul.
+Jocul e **Actul 1: Recuperarea satului** dintr-o poveste mai lungă (decis de autor; în Actul 2, Vale nu trece încă prin poarta morții: e primul om care vorbește cu un dragon înainte să se lege cu el, `docs/jocul_nou.md`). Actul 1 are un singur sat uman ocupat de orci. Jucătorul e Vale Lightfinder: are grijă de o casă dărăpănată, trece timpul prin acțiuni, are nevoi (foame, sete), plătește o taxă săptămânală orcilor, vorbește cu oameni, își recrutează aliați, luptă și eliberează satul.
 
 Nu e un joc 3D și personajele nu se plimbă. E un joc de **scene ilustrate, cu zone clicabile, dialoguri, evenimente și lupte pe ture**. Toată arta e imagini statice generate de autor cu AI (stil semi-realist, cinematic).
 

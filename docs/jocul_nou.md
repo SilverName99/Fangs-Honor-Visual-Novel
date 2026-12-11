@@ -15,11 +15,13 @@ Doar discuții, nimic de construit încă. Motorul se alege la final, după ce s
 
 Jocul cel mare va cuprinde mai multe acte. Întâi facem baza lui și **un demo**, care e și tutorialul:
 - La câteva zile după eliberarea satului, **Vale face 26 de ani și are trezirea**: un vis în care vede **dragonul primordial al morții** și vorbește cu el. Dragonul are nevoie de un nume (de hotărât).
+- **Vale e primul om care poate vorbi cu un dragon înainte să se lege cu el.** În Actul 2 **nu trece prin poarta morții**; legământul vine mai târziu (de hotărât când).
 - Dragonul îi spune să meargă **în capitală** și să-i avertizeze de **marele convoi al orcilor**, cel văzut în misiunea Kaiei, „Convoiul”. Mai vorbesc și altele, iar la un moment dat Vale hotărăște să-l asculte și pornește spre capitală. **Aici începe demo-ul.**
 - Vale vorbește cu personajele din Actul 1:
   - **Elian și Finn** hotărăsc să meargă cu el;
   - **Roderick rămâne** să aibă grijă de sat și de familiile din el (de aceea poate pleca Finn).
-- **De la Kaia** face rost de un animal de călărie pe care merg doi, iar **de la Bram**, de un cal. Cum anume, de hotărât.
+- **Kaia se întoarce la Străjeri**, să-i ajute cu ce scria în scrisoarea adusă de șoim (pădurile tăcute, animalele moarte fără răni, care nu putrezesc). **Înainte să plece, le lasă animalul de călărie pe care merg doi.**
+- **De la Bram**, un cal. Cum anume, de hotărât.
 - Așa jucătorul descoperă pe rând mecanicile noului joc.
 
 Propus de Claude:
@@ -114,7 +116,7 @@ Propus de Claude, de discutat:
 - **Godot**: gratuit și mic, are schelet 2D, iar scenele sunt fișiere text pe care Claude le poate modifica sigur. Probabil Claude îl poate rula și testa singur (de încercat). Face ușor un `.exe`.
 - **Web, ca acum**: păstrăm motorul din Actul 1, dar animațiile pe schelet trebuie construite de la zero, iar autorul n-ar avea un editor de animație.
 - Și la Unity, și la Godot, autorul aranjează și animează în editorul lor, instalat pe calculatorul lui, în locul editorului din browser.
-- Recomandarea lui Claude, deocamdată: Godot.
+- Recomandarea lui Claude, deocamdată: Godot. **Încercat** (11 decembrie 2026): Godot 4.4 rulează în mediul lui Claude, desenează o scenă și salvează o captură de ecran, iar un schelet 2D cu o „sabie” pusă pe braț se mișcă și se schimbă din cod.
 
 ## De hotărât
 
@@ -124,8 +126,8 @@ Propus de Claude, de discutat:
 - Animalele de călărie specifice Aldariei; căruța.
 - Cine e în grup și câți pot merge deodată.
 - Așezarea în luptă.
-- Numele dragonului primordial al morții.
-- Când se leagă Vale cu el: pe drum, la capitală sau mai târziu (în lore, în Actul 2 trece prin poarta morții și se leagă cu dragonul).
-- Cum face Vale rost de animalul pentru doi (de la Kaia) și de calul de la Bram; dacă Kaia vine cu ei.
+- Numele dragonului primordial al morții. Propuse de Claude: Morrax, Umbrath, Seryth, Noctar, Vesperon, Thanaroth.
+- Când și cum se leagă Vale cu dragonul (nu în Actul 2, nu prin poartă).
+- Ce animal le lasă Kaia; cum face Vale rost de calul de la Bram.
 - Unde se termină demo-ul.
 - Motorul.
