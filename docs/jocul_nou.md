@@ -112,7 +112,7 @@ Decis de autor:
 ## Motorul: Unity (decis de autor)
 
 - **Unity**, pentru uneltele lui 2D (decis de autor). Claude lucrează în el prin pluginul Unity, dintr-o sesiune pornită în aplicația de desktop, pe calculatorul autorului.
-- **Imaginile**: autorul îi dă lui Claude acces la un generator de imagini, iar Claude face cel puțin animațiile de mers (decis de autor). Regula din Actul 1, că Claude nu generează imagini, rămâne doar pentru Actul 1.
+- **Imaginile**: autorul îi dă lui Claude acces la un generator de imagini, iar Claude face cel puțin animațiile de mers (decis de autor). Regula din Actul 1, că Claude nu generează imagini, rămâne doar pentru Actul 1. Propus de Claude: imaginile le face Claude din sesiunea de pe calculatorul autorului, cu imaginile din Actul 1 (folderul „Fangs&Honor Visual Novel”) ca referință, prin Meshy (are image-to-image cu Nano Banana Pro și imagini de referință; consumă punctele Meshy); autorul doar le aprobă sau cere alta, fără să mai copieze prompturi. Proiectul: folderul „Fangs&Honor Actul 2” de pe desktop; Unity 6.7 LTS (instalat de autor).
 - **De unde începem** (propus de Claude): proiectul Unity 2D, cu un repo nou; apoi încercarea cea mai grea, Vale pe schelet 2D, cu coiful și sabia schimbate și cu mersul; apoi prima bucată jucabilă: harta Sectorului 6, drumul, tabăra și lupta cu lupii.
 
 Ce s-a cântărit înainte (propus de Claude):
