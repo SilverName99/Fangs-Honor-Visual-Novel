@@ -14,7 +14,7 @@ Nu e un joc 3D și personajele nu se plimbă. E un joc de **scene ilustrate, cu 
 
 Dragonii, magia (în afară de abilitățile preotului), harta mare și fortăreața **nu** fac parte din Actul 1. Dragonii apar doar ca **indicii**: în prolog, în vise și în poveștile lui Roderick de la foc (decis de autor: fără o poveste separată la tavernă).
 
-**Jocul următor** (decis de autor): Actul 2 va fi un joc nou, separat, inspirat din Darkest Dungeon. Tot ce s-a discutat despre el stă în `docs/jocul_nou.md` (doar discuții, nimic de construit încă; motorul se alege la final).
+**Jocul următor** (decis de autor): Actul 2 va fi un joc nou, separat, inspirat din Darkest Dungeon. Tot ce s-a discutat despre el stă în `docs/jocul_nou.md` (nimic construit încă; motorul: **Unity**, decis de autor; primordialul morții se numește **Osaryon**, decis de autor).
 
 ## 2. Cum lucrezi cu mine
 

@@ -29,7 +29,7 @@ glosarul se corectează la final, dacă e cazul).
 | preotul-mag | the priest-mage |
 | rombul auriu (de pe steaguri) | the golden diamond |
 | regele cel bătrân (Aldric) | the old king (King Aldric) |
-| Cedric, Arcon, Narco, Ardrax, Karzor, Gorvak | la fel |
+| Cedric, Arcon, Narco, Ardrax, Karzor, Osaryon, Gorvak | la fel |
 | necromanția, magia interzisă | necromancy, the forbidden magic |
 | Craniile Sângerii | the Blood Skulls |
 | căpetenia Gorvak | the chieftain Gorvak |

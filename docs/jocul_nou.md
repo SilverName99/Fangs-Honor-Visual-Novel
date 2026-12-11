@@ -1,6 +1,6 @@
 # Jocul următor (Actul 2): ce am discutat
 
-Doar discuții, nimic de construit încă. Motorul se alege la final, după ce stabilim baza jocului (decis de autor). Marcaje: **decis de autor**, **propus de Claude** (de discutat), **de hotărât**.
+Discuțiile despre joc. **Motorul: Unity** (decis de autor). Marcajele: **decis de autor**, **propus de Claude** (de discutat), **de hotărât**.
 
 ## Ce fel de joc
 
@@ -14,7 +14,7 @@ Doar discuții, nimic de construit încă. Motorul se alege la final, după ce s
 ## Demo-ul (decis de autor)
 
 Jocul cel mare va cuprinde mai multe acte. Întâi facem baza lui și **un demo**, care e și tutorialul:
-- La câteva zile după eliberarea satului, **Vale face 26 de ani și are trezirea**: un vis în care vede **dragonul primordial al morții** și vorbește cu el. Dragonul are nevoie de un nume (de hotărât).
+- La câteva zile după eliberarea satului, **Vale face 26 de ani și are trezirea**: un vis în care vede **dragonul primordial al morții** și vorbește cu el. Dragonul se numește **Osaryon** (decis de autor; de la osuar).
 - **Vale e primul om care poate vorbi cu un dragon înainte să se lege cu el.** În Actul 2 **nu trece prin poarta morții**; legământul vine mai târziu (de hotărât când).
 - Dragonul îi spune să meargă **în capitală** și să-i avertizeze de **marele convoi al orcilor**, cel văzut în misiunea Kaiei, „Convoiul”. Mai vorbesc și altele, iar la un moment dat Vale hotărăște să-l asculte și pornește spre capitală. **Aici începe demo-ul.**
 - Vale vorbește cu personajele din Actul 1:
@@ -109,9 +109,13 @@ Decis de autor:
 - **Codexul în joc**: Codexul Aldariei devine jurnalul din joc și se umple pe măsură ce descoperi locuri, neamuri, inamici și personaje.
 - **Lumea merge și fără tine**: cei lăsați în urmă își văd de viața lor, Baum se schimbă când revii, iar veștile vin prin călători, la tabără sau la hanuri.
 
-## Motorul (de hotărât la final)
+## Motorul: Unity (decis de autor)
 
-Propus de Claude, de discutat:
+- **Unity**, pentru uneltele lui 2D (decis de autor). Claude lucrează în el prin pluginul Unity, dintr-o sesiune pornită în aplicația de desktop, pe calculatorul autorului.
+- **Imaginile**: autorul îi dă lui Claude acces la un generator de imagini, iar Claude face cel puțin animațiile de mers (decis de autor). Regula din Actul 1, că Claude nu generează imagini, rămâne doar pentru Actul 1.
+- **De unde începem** (propus de Claude): proiectul Unity 2D, cu un repo nou; apoi încercarea cea mai grea, Vale pe schelet 2D, cu coiful și sabia schimbate și cu mersul; apoi prima bucată jucabilă: harta Sectorului 6, drumul, tabăra și lupta cu lupii.
+
+Ce s-a cântărit înainte (propus de Claude):
 - **Unity**: are cele mai bune unelte 2D pentru schelet și schimbul obiectelor (2D Animation, Sprite Library). Cu pluginul Unity pentru Claude (activat de autor), Claude poate conduce editorul de pe calculatorul autorului, din aplicația de desktop: compilează, rulează testele, pornește jocul și face capturi. Dar doar pe calculatorul autorului, nu și în cloud (de pe telefon sau din browser); proiectul e greu (câțiva GB), compilarea e lentă, iar scenele sunt mai greu de citit pentru Claude, deci mai multe tokenuri.
 - **Godot**: gratuit și mic, are schelet 2D, iar scenele sunt fișiere text pe care Claude le poate modifica sigur. Probabil Claude îl poate rula și testa singur (de încercat). Face ușor un `.exe`.
 - **Web, ca acum**: păstrăm motorul din Actul 1, dar animațiile pe schelet trebuie construite de la zero, iar autorul n-ar avea un editor de animație.
@@ -128,8 +132,6 @@ Propus de Claude, de discutat:
 - Animalele de călărie specifice Aldariei; căruța.
 - Cine e în grup și câți pot merge deodată.
 - Așezarea în luptă.
-- Numele dragonului primordial al morții. Propuse de Claude: Morrax (îi place autorului), Umbrath, Seryth, Noctar, Vesperon, Thanaroth; apoi, tot de la moarte: Letheon (Lethe, râul uitării), Ossarion (osuarul), Azrath (Azrael, îngerul morții), Thanatyr (Thanatos), Mortivar (lat. mors, mortis), Erebrax (Erebus, întunericul de sub lume), Styrrax (Styx, râul morților), Kerath (Kerele, duhurile morții la greci). Morrax, Erebrax și Styrrax sună ca Ardrax (focul), ca o familie a primordialilor.
 - Când și cum se leagă Vale cu dragonul (nu în Actul 2, nu prin poartă).
 - Ce animal le lasă Kaia; cum face Vale rost de calul de la Bram.
 - Unde se termină demo-ul.
-- Motorul.
