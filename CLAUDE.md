@@ -8,13 +8,13 @@ Un joc single-player în browser, de tip **visual novel cu elemente de RPG, mana
 
 Unele personaje vin dintr-un joc mai vechi al autorului, *Fangs&Honor*.
 
-Jocul e **Actul 1: Recuperarea satului** dintr-o poveste mai lungă (decis de autor; în Actul 2, Vale nu trece încă prin poarta morții: e primul om care vorbește cu un dragon înainte să se lege cu el, `docs/jocul_nou.md`). Actul 1 are un singur sat uman ocupat de orci. Jucătorul e Vale Lightfinder: are grijă de o casă dărăpănată, trece timpul prin acțiuni, are nevoi (foame, sete), plătește o taxă săptămânală orcilor, vorbește cu oameni, își recrutează aliați, luptă și eliberează satul.
+Jocul e **Actul 1: Recuperarea satului** dintr-o poveste mai lungă (decis de autor; în Actul 2, Vale nu trece încă prin poarta morții: e primul om care vorbește cu un dragon înainte să se lege cu el, `jocul_nou.md`, în repo-ul Actului 2). Actul 1 are un singur sat uman ocupat de orci. Jucătorul e Vale Lightfinder: are grijă de o casă dărăpănată, trece timpul prin acțiuni, are nevoi (foame, sete), plătește o taxă săptămânală orcilor, vorbește cu oameni, își recrutează aliați, luptă și eliberează satul.
 
 Nu e un joc 3D și personajele nu se plimbă. E un joc de **scene ilustrate, cu zone clicabile, dialoguri, evenimente și lupte pe ture**. Toată arta e imagini statice generate de autor cu AI (stil semi-realist, cinematic).
 
 Dragonii, magia (în afară de abilitățile preotului), harta mare și fortăreața **nu** fac parte din Actul 1. Dragonii apar doar ca **indicii**: în prolog, în vise și în poveștile lui Roderick de la foc (decis de autor: fără o poveste separată la tavernă).
 
-**Jocul următor** (decis de autor): Actul 2 va fi un joc nou, separat, inspirat din Darkest Dungeon. Tot ce s-a discutat despre el stă în `docs/jocul_nou.md` (nimic construit încă; motorul: **Unity**, decis de autor; primordialul morții se numește **Osaryon**, decis de autor).
+**Jocul următor** (decis de autor): Actul 2 va fi un joc nou, separat, inspirat din Darkest Dungeon. Tot ce s-a discutat despre el stă în `jocul_nou.md`, în repo-ul lui, `SilverName99/Fangs-Honor-Actul-2` (decis de autor: copia principală e acolo, iar `docs/jocul_nou.md` de aici doar trimite la ea; proiectul Unity e făcut; motorul: **Unity**, decis de autor; primordialul morții se numește **Osaryon**, decis de autor).
 
 ## 2. Cum lucrezi cu mine
 

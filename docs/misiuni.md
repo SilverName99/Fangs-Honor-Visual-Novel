@@ -37,7 +37,7 @@ Tot ce e mare în universul *Fangs&Honor*, pe scurt, ca să nu uităm nimic (dec
 - **Când începe jocul:** Vale are 25 de ani și **trezirea mare**, dar nu știe; se va lega cu **primordialul morții** (Actul 2). Finn stă legat la butuc, în piață, pentru că a furat ca să-și hrănească mama bolnavă și sora.
 
 **Universul și Actul 1**
-- *Fangs&Honor* e lumea jocului principal al autorului (de acolo vin unele personaje; Kaia e Huntress). Jocul pe care îl facem e **Actul 1: Recuperarea satului**; în **Actul 2** (decis de autor, un joc nou, `docs/jocul_nou.md`), Vale vorbește cu dragonul morții în vis, înainte de legământ, fără să treacă prin poartă. În Actul 1 **nu** apar dragoni adevărați (doar indicii), altă magie decât a preotului, harta mare și fortăreața.
+- *Fangs&Honor* e lumea jocului principal al autorului (de acolo vin unele personaje; Kaia e Huntress). Jocul pe care îl facem e **Actul 1: Recuperarea satului**; în **Actul 2** (decis de autor, un joc nou, `jocul_nou.md`, în repo-ul Actului 2), Vale vorbește cu dragonul morții în vis, înainte de legământ, fără să treacă prin poartă. În Actul 1 **nu** apar dragoni adevărați (doar indicii), altă magie decât a preotului, harta mare și fortăreața.
 - **Ce știu oamenii:** neamul omenesc știe de magie, de dragoni, de Ordinul Flăcării și de Inima Luminii. Satul lui Vale e retras, la marginea regatului, și n-a luat parte la războaie: **nimeni de aici n-a văzut vreodată un dragon**. Lumea lor e **Aldaria**; regatul, **Aldenor**, cu capitala **Altaris**; satul lui Vale, **Baum** (decis de autor). Oamenii au **un rege**; elfii de pădure, **un împărat**.
 
 **Dragonii, lumile lor și portalurile**
