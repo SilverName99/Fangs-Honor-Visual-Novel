@@ -11,6 +11,25 @@ Doar discuții, nimic de construit încă. Motorul se alege la final, după ce s
 - Orașele și satele folosesc un sistem ca în Actul 1: ajungi într-o zonă, apeși pe locuri, intri (hartă > zonă > loc) (decis de autor).
 - Propus de Claude, ca să nu fie o copie: fără stresul și nebunia din DD. În loc, ceva din lumea noastră: încrederea dintre membrii grupului, lumina (Elian, cristalele) față de ceața morții, legătura lui Vale cu dragonul și trezirea lui. Doar idei; povestea o hotărăște autorul.
 
+## Demo-ul (decis de autor)
+
+Jocul cel mare va cuprinde mai multe acte. Întâi facem baza lui și **un demo**, care e și tutorialul:
+- La câteva zile după eliberarea satului, **Vale face 26 de ani și are trezirea**: un vis în care vede **dragonul primordial al morții** și vorbește cu el. Dragonul are nevoie de un nume (de hotărât).
+- Dragonul îi spune să meargă **în capitală** și să-i avertizeze de **marele convoi al orcilor**, cel văzut în misiunea Kaiei, „Convoiul”. Mai vorbesc și altele, iar la un moment dat Vale hotărăște să-l asculte și pornește spre capitală. **Aici începe demo-ul.**
+- Vale vorbește cu personajele din Actul 1:
+  - **Elian și Finn** hotărăsc să meargă cu el;
+  - **Roderick rămâne** să aibă grijă de sat și de familiile din el (de aceea poate pleca Finn).
+- **De la Kaia** face rost de un animal de călărie pe care merg doi, iar **de la Bram**, de un cal. Cum anume, de hotărât.
+- Așa jucătorul descoperă pe rând mecanicile noului joc.
+
+Propus de Claude:
+- **Visul pornește de unde s-a terminat Actul 1**: filmulețul cu ochiul dragonului se deschide, iar dragonul vorbește.
+- **De ce merg ceilalți:**
+  - Elian a fost trimis să găsească trezirea și acum știe că e a lui Vale, deci trebuie să-l ducă la Cercul Luminii, în capitală;
+  - Finn e util în oraș (lacăte, oameni, umbre), iar familia lui rămâne în grija lui Roderick.
+- **Convoiul ca ceas**: pe hartă merge și convoiul, mai încet decât un călăreț (în lore ține cam două luni până la capitală, „înainte de prima zăpadă”). Ai timp de ocolișuri, dar nu nelimitat. Dacă ajungi după el, povestea se schimbă; nu e game over.
+- **Demo mic**: doar Sectorul 6 (Baum, 2–3 locuri de interes, tabăra militară), câteva evenimente și lupte pe drum, o tabără la foc, iar demo-ul se termină la marginea sectorului.
+
 ## Harta: Aldenor > sector > locuri de interes
 
 - **Harta Aldenorului e împărțită în sectoare** (decis de autor; cel mai probabil și în lore). Deocamdată se numesc „Sectorul 1, 2, 3...”; numele vin mai târziu.
@@ -24,9 +43,17 @@ Doar discuții, nimic de construit încă. Motorul se alege la final, după ce s
 Decis de autor:
 - Un clic pe un loc de interes arată **cât durează drumul** (X zile, Y ore) și alte indicații, de exemplu **câte rații** îi trebuie grupului, după câți membri are, ca să ajungă fără probleme. Rațiile sunt ceva ca proviziile din DD.
 - **Rațiile se fac din mâncare și băutură** (X mâncare + X băuturi). Cum anume, de hotărât.
+- **O rație pe personaj pe zi** (decis de autor: cel mai ușor de înțeles).
 - Pornit la drum, pe hartă apare **drumul punctat**, cu **o iconiță la fiecare oprire de noapte**, iar indicatorul începe să meargă pe el.
 - Cât merge, sus, în interfață, stă **un ceas frumos cu ziua, luna și anul**, plus **o ilustrație cu ziua și noaptea** care trec lin una în alta. Calendarul (lunile, anul) e de hotărât.
 - Cât merge, **personajele vorbesc între ele**: apare iconița celui care vorbește, cu replica lui.
+
+## Tabăra de noapte (decis de autor)
+
+- Fiecare oprire de noapte e **o tabără**: se folosesc rațiile, se oblojesc rănile, se spun povești la foc.
+- Trebuie să dea **o senzație de liniște, calm și siguranță**.
+- **Pentru foc trebuie lemne.** Lângă o pădure, poți trimite pe cineva din grup să adune lemne sau să vâneze.
+- **Unele personaje sunt mai bune decât altele** la unele treburi (lemne, vânat...).
 
 ## Animalele de călărie și căruța
 
@@ -54,6 +81,10 @@ Decis de autor:
 - **Ca în DD**, grupul se face din personaje pe care le poți lua cu tine, de exemplu Roderick sau Elian (decis de autor). Cine anume, de hotărât.
 - **Fiecare personaj are cel puțin 8 abilități**, într-un mic arbore: pornește cu câteva și le capătă pe celelalte pe drum (decis de autor). Exemplu: Roderick are lovitura normală și Străpungerea (ținta și cel din spatele ei).
 - **Fără EXP: antrenamentul** (preferat de autor). Abilitățile noi se deblochează într-un loc anume, de exemplu o **tabără militară**, unde lași personajul **3–5 zile** să se antreneze. E mai unic și te îndeamnă să explorezi.
+- **Cât se antrenează un personaj** (decis de autor), depinde de jucător:
+  - **rămâi și tu pe acolo**: în tabăra militară găsești misiuni și alte treburi, până se termină antrenamentul;
+  - sau **îl lași acolo și îți vezi de drum**: personajul spune câte zile te așteaptă, iar dacă nu te întorci, își vede de drumul lui, fiecare altfel. De exemplu, Bram se întoarce în sat și îl găsești acolo.
+- **Lumea trebuie să pară vie și reală**: e destul de multă muncă, dar trebuie făcută (decis de autor).
 - Propus de Claude:
   - cât se antrenează, personajul lipsește din grup, deci e o alegere reală; poate costă și bani;
   - unele abilități se învață doar la anumiți maeștri sau în anumite locuri (de exemplu Elian, la un templu al Cercului Luminii; Kaia, la Străjeri), ca explorarea să aibă rost.
@@ -71,6 +102,11 @@ Decis de autor:
 - Tot scheletul dă mersul, așteptarea și **pozele loviturilor**: o lovitură nouă e o poză nouă a scheletului, nu o imagine nouă, iar echipamentul se vede și în ea. Contează la 8 abilități pentru fiecare personaj.
 - Costul: personajele și obiectele se generează pe aceeași poză-șablon și se taie în bucăți; părțile ascunse (umărul de sub braț) trebuie completate.
 
+## Alte idei (propuse de Claude, de discutat)
+
+- **Codexul în joc**: Codexul Aldariei devine jurnalul din joc și se umple pe măsură ce descoperi locuri, neamuri, inamici și personaje.
+- **Lumea merge și fără tine**: cei lăsați în urmă își văd de viața lor, Baum se schimbă când revii, iar veștile vin prin călători, la tabără sau la hanuri.
+
 ## Motorul (de hotărât la final)
 
 Propus de Claude, de discutat:
@@ -84,10 +120,12 @@ Propus de Claude, de discutat:
 
 - Numele sectoarelor și câte sunt; care sunt mai importante.
 - Calendarul: lunile, anul, anotimpurile.
-- Rațiile: din ce se fac, câte pe zi, de unde.
-- Opririle de noapte: doar iconițe pe drum sau o tabără la foc, cu mâncare, oblojit rănile și povești, ca în Actul 1.
+- Rațiile: din ce se fac și de unde.
 - Animalele de călărie specifice Aldariei; căruța.
 - Cine e în grup și câți pot merge deodată.
 - Așezarea în luptă.
-- Unde merge Vale întâi după sat: spre crăpătură și poarta morții, sau prin orașe.
+- Numele dragonului primordial al morții.
+- Când se leagă Vale cu el: pe drum, la capitală sau mai târziu (în lore, în Actul 2 trece prin poarta morții și se leagă cu dragonul).
+- Cum face Vale rost de animalul pentru doi (de la Kaia) și de calul de la Bram; dacă Kaia vine cu ei.
+- Unde se termină demo-ul.
 - Motorul.
