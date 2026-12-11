@@ -112,11 +112,13 @@ Decis de autor:
 ## Motorul (de hotărât la final)
 
 Propus de Claude, de discutat:
-- **Unity**: are tot ce trebuie pentru schelet și schimbul obiectelor. Dar Claude nu-l poate rula în mediul lui, deci autorul rulează și testează totul.
+- **Unity**: are cele mai bune unelte 2D pentru schelet și schimbul obiectelor (2D Animation, Sprite Library). Cu pluginul Unity pentru Claude (activat de autor), Claude poate conduce editorul de pe calculatorul autorului, din aplicația de desktop: compilează, rulează testele, pornește jocul și face capturi. Dar doar pe calculatorul autorului, nu și în cloud (de pe telefon sau din browser); proiectul e greu (câțiva GB), compilarea e lentă, iar scenele sunt mai greu de citit pentru Claude, deci mai multe tokenuri.
 - **Godot**: gratuit și mic, are schelet 2D, iar scenele sunt fișiere text pe care Claude le poate modifica sigur. Probabil Claude îl poate rula și testa singur (de încercat). Face ușor un `.exe`.
 - **Web, ca acum**: păstrăm motorul din Actul 1, dar animațiile pe schelet trebuie construite de la zero, iar autorul n-ar avea un editor de animație.
 - Și la Unity, și la Godot, autorul aranjează și animează în editorul lor, instalat pe calculatorul lui, în locul editorului din browser.
-- Recomandarea lui Claude, deocamdată: Godot. **Încercat** (11 decembrie 2026): Godot 4.4 rulează în mediul lui Claude, desenează o scenă și salvează o captură de ecran, iar un schelet 2D cu o „sabie” pusă pe braț se mișcă și se schimbă din cod.
+- **Meshy** (autorul are cont): face modele 3D, deci folosește puțin unui joc 2D. Idei (propuse de Claude): un model 3D pus în poză, ca imagine de referință pentru ilustrații (aceeași poză a calului sau a lui Vale de fiecare dată); sau calul și căruța de pe drum, randate în 2D (riscul: stilul nu se potrivește cu ilustrațiile). Punctele se păstrează pentru mai târziu.
+- Autorul are Godot 4.7 instalat pe calculator.
+- Recomandarea lui Claude, deocamdată: Godot (după pluginul Unity, tot Godot: merge și în cloud, și pe calculator; totul e text; ușor și gratuit; Unity rămâne a doua alegere). **Încercat** (11 decembrie 2026): Godot 4.4 rulează în mediul lui Claude, desenează o scenă și salvează o captură de ecran, iar un schelet 2D cu o „sabie” pusă pe braț se mișcă și se schimbă din cod.
 
 ## De hotărât
 
@@ -126,7 +128,7 @@ Propus de Claude, de discutat:
 - Animalele de călărie specifice Aldariei; căruța.
 - Cine e în grup și câți pot merge deodată.
 - Așezarea în luptă.
-- Numele dragonului primordial al morții. Propuse de Claude: Morrax, Umbrath, Seryth, Noctar, Vesperon, Thanaroth.
+- Numele dragonului primordial al morții. Propuse de Claude: Morrax (îi place autorului), Umbrath, Seryth, Noctar, Vesperon, Thanaroth; apoi, tot de la moarte: Letheon (Lethe, râul uitării), Ossarion (osuarul), Azrath (Azrael, îngerul morții), Thanatyr (Thanatos), Mortivar (lat. mors, mortis), Erebrax (Erebus, întunericul de sub lume), Styrrax (Styx, râul morților), Kerath (Kerele, duhurile morții la greci). Morrax, Erebrax și Styrrax sună ca Ardrax (focul), ca o familie a primordialilor.
 - Când și cum se leagă Vale cu dragonul (nu în Actul 2, nu prin poartă).
 - Ce animal le lasă Kaia; cum face Vale rost de calul de la Bram.
 - Unde se termină demo-ul.
