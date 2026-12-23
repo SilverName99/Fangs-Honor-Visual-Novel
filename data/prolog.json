@@ -17,7 +17,7 @@
       "paragrafe": {
         "en": [
           "On a clear evening, the sky over Aldaria is full of life. Birds flock back to the forests, hearth smoke rises straight up from the chimneys and the first stars start to kindle. Somewhere in the distance a dog barks, somewhere closer a late cart creaks. Something about all this is soothing. Peaceful, even.",
-          "Aldaria is the world we know. Humans, elves, orcs and other kinds of beasts. Beasts of all sizes, shapes and forms. Cities and villages, roads and rivers, harvests and winters, ballads and wars, steel and magic.",
+          "Aldaria is the world we know. Humans, elves, Huranii and other kinds of beasts. Beasts of all sizes, shapes and forms. Cities and villages, roads and rivers, harvests and winters, ballads and wars, steel and magic.",
           "But there are some beasts not found here. Tall and large, winged, with many scales. Almost impenetrable. By normal means, in any case… Most people live their whole lives without ever seeing one, though everyone has heard of them.",
           "Dragons are not from here. They live in worlds of their own, one for each kind. You will find those worlds neither in the sky nor at the ends of the earth. They lie beyond our world, like a chamber behind a door you have never opened. As in fairy tales, people call them the Otherworlds.",
           "Fables passed down through generations say that the world has no end. Some curious children may ask where the dragons fly, what one eats, how a beast can conjure spells and bring some unfortunate fool from death’s door, struck down by an arrow, back on his feet with just a simple breath… The elders nod and point their chins toward the dark. The fire crackles, and the children gaze long into the night, as if they could see that far.",
@@ -32,7 +32,7 @@
         ],
         "ro": [
           "Într-o seară senină, cerul Aldariei e plin de viață. Stolurile de păsări se întorc spre păduri, fumul vetrelor urcă drept din hornuri, iar primele stele încep să se aprindă. Undeva, departe, latră un câine; undeva mai aproape scârțâie un car întârziat. Toate acestea au ceva liniștitor. Ba chiar pașnic.",
-          "Aldaria e lumea pe care o știm. Oameni, elfi, orci și alte soiuri de făpturi. Făpturi de toate mărimile, formele și chipurile. Cetăți și sate, drumuri și râuri, secerișuri și ierni, balade și războaie, oțel și magie.",
+          "Aldaria e lumea pe care o știm. Oameni, elfi, hurani și alte soiuri de făpturi. Făpturi de toate mărimile, formele și chipurile. Cetăți și sate, drumuri și râuri, secerișuri și ierni, balade și războaie, oțel și magie.",
           "Dar sunt și făpturi care nu se găsesc aici. Înalte și mari, înaripate, acoperite de solzi. Aproape de nepătruns. Cel puțin, cu mijloace obișnuite… Cei mai mulți oameni trăiesc o viață întreagă fără să vadă vreuna, deși toți au auzit de ele.",
           "Dragonii nu sunt de aici. Trăiesc în lumile lor, câte una pentru fiecare fel. Nu le găsești nici în cer, nici la capătul pământului. Sunt dincolo de lumea noastră, ca o încăpere din spatele unei uși pe care n-ai deschis-o niciodată. Ca în basme, oamenii le spun tărâmurile celelalte.",
           "Poveștile lăsate din moși-strămoși spun că lumea n-are capăt. Unii copii curioși întreabă unde zboară dragonii, ce mănâncă, cum poate o asemenea făptură să facă vrăji și să-l aducă înapoi de la porțile morții pe vreun biet nefericit doborât de o săgeată, punându-l pe picioare doar cu o simplă suflare… Bătrânii dau din cap și arată cu bărbia spre întuneric. Focul trosnește, iar copiii se uită multă vreme în noapte, ca și cum ar putea vedea până acolo.",
@@ -209,7 +209,8 @@
       "paragrafe": {
         "en": [
           "Ten years after the king’s death, the war began.",
-          "Orcs live divided into tribes. The largest of them is the Blood Skulls, who answer to the chieftain Gorvak, under their red banner with a skull.",
+          "To the east, beyond the mountains, stretch the Red Steppes. There live the Huranii, divided into tribes, larger and stronger than humans, yet gentle. From the border, one could sometimes see their red tents and the thin smoke of their hearths. They seldom came near, and when they did, they troubled no one.",
+          "But it was not the Huranii who came out of the steppe. It was the orcs. No one had ever seen one before. No chronicle mentions them, no ballad sings of them, and where they came from, no one knows. They call themselves the Blood Skulls and answer to the chieftain Gorvak, under their red banner with a skull.",
           "It all started with pillaging small villages and killing innocents at the border of Aldenor. Why exactly, no one knows. Orcs cannot master the magic of light, so the light of humankind would be of no use to them. They rely on a different magic, the magic of nature. The shamans strengthen their troops and call the beasts to their aid.",
           "Those who have faced them always tell it the same way. First you see the red banner with the skull. Then you hear the song of the shamans, drums thick and deep, like a growl rising out of the earth. After that, the beasts come out of the forests or the earth, and the orcs follow, swifter and stronger than they should be.",
           "Ten years of smoke on the horizon and of bells rung in the night. Ten years of carts full of wounded on the roads, and of news that reaches the edges late and half-told. In many homes in Aldenor, the table is set with one plate fewer. The Blood Skulls are gathering their armies toward the capital, the way clouds gather over a field of grain before the hail.",
@@ -219,7 +220,8 @@
         ],
         "ro": [
           "La zece ani după moartea regelui, a început războiul.",
-          "Orcii trăiesc împărțiți în triburi. Cel mai mare dintre ele sunt Craniile Sângerii, care ascultă de căpetenia Gorvak, sub steagul lor roșu, cu un craniu.",
+          "La răsărit, dincolo de munți, se întind Stepele Roșii. Acolo trăiesc huranii, împărțiți în triburi, mai mari și mai puternici decât oamenii, dar blânzi. De la hotare li se vedeau uneori corturile roșii și fumul subțire al vetrelor. Rareori se apropiau, iar când o făceau, nu tulburau pe nimeni.",
+          "Dar din stepă n-au venit huranii. Au venit orcii. Nimeni nu mai văzuse vreodată unul. Nicio cronică nu-i pomenește, nicio baladă nu-i cântă, iar de unde au ieșit nu știe nimeni. Își spun Craniile Sângerii și ascultă de căpetenia Gorvak, sub steagul lor roșu, cu un craniu.",
           "Totul a început cu jefuirea satelor mici de la granița Aldenorului și cu uciderea celor nevinovați. De ce anume, nu știe nimeni. Orcii nu pot stăpâni magia luminii, așa că lumina oamenilor nu le-ar fi de niciun folos. Ei se bizuie pe altă magie, magia naturii. Șamanii le întăresc trupele și cheamă fiarele în ajutor.",
           "Cei care i-au înfruntat povestesc mereu la fel. Întâi vezi steagul roșu, cu craniul. Apoi auzi cântecul șamanilor, tobe groase și adânci, ca un mârâit care urcă din pământ. Pe urmă ies fiarele din păduri sau din pământ, iar orcii vin după ele, mai iuți și mai tari decât ar trebui să fie.",
           "Zece ani de fum la orizont și de clopote trase noaptea. Zece ani de căruțe pline de răniți pe drumuri și de vești care ajung la margini târziu și pe jumătate. În multe case din Aldenor, masa se pune cu o farfurie mai puțin. Craniile Sângerii își strâng oștile spre capitală, cum se strâng norii deasupra unui lan de grâu, înaintea grindinei.",
