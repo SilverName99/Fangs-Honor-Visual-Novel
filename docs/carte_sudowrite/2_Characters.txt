@@ -66,8 +66,8 @@ Dialogue style: does not speak.
 
 FINN
 Role: young thief from the Edge of the village.
-Pronouns: he/him.
-Physical description: a wiry youth, tousled brown hair, quick grin, ragged hooded shirt, cloth wrapped around his forearms and calves, soft boots.
+Pronouns: he/him. Age: 24, a grown man, one year younger than Vale.
+Physical description: lean and wiry, tousled brown hair, quick grin, ragged hooded shirt, cloth wrapped around his forearms and calves, soft boots.
 Personality: quick, cheeky, ashamed of stealing, fiercely loyal. Jokes when he is afraid.
 Background: stole to feed his sick mother and little sister. Works in secret for the smuggler Jarek until he finds the courage to quit. "I can open any lock."
 Dialogue style: fast, playful, full of half-jokes. Serious only when he talks about Lina.
@@ -151,7 +151,7 @@ Personality: boastful and cowardly at once. They serve someone they call the Bon
 Dialogue style: fast and nervous, repeats words: "yes-yes", "man-thing", "the-many", "Ssss!"
 
 PIP, NED AND WIL
-Role: Finn's friends, a little younger than he is.
+Role: Finn's friends, younger than he is, still in their teens.
 Pronouns: he/him.
 Background: they climb any wall and shoot bows from the shadows. Wil is the younger brother of Tobin, the miller's son, who lied about his age and died at the tree at seventeen. Wil wants an orc's tooth.
 
