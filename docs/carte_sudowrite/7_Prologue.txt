@@ -1,6 +1,6 @@
 The Chronicle of Aldaria
 
-Chapter 1: The Otherworlds
+I. The Otherworlds
 
 On a clear evening, the sky over Aldaria is full of life. Birds flock back to the forests, hearth smoke rises straight up from the chimneys and the first stars start to kindle. Somewhere in the distance a dog barks, somewhere closer a late cart creaks. Something about all this is soothing. Peaceful, even.
 
@@ -28,7 +28,7 @@ Of the five gates, humans know of only two. Where the other three are, no human 
 
 It was not humans who found the first of the two.
 
-Chapter 2: The First Gate
+II. The First Gate
 
 Some two thousand years ago, the wood elves found the first portal, the gate of air. It stands deep in their forest, where daylight barely reaches the roots of the trees. The road to it is long and twisting, and only elves know how to walk it. Safely, that is.
 
@@ -52,7 +52,7 @@ To this day, the gate of air belongs to the elves. What humans know of the world
 
 No human has ever forgotten the day they first raised their eyes to a dragon. How could they?
 
-Chapter 3: The Fire of Humankind
+III. The Fire of Humankind
 
 Almost five hundred years later, humans, too, found a gate: the gate of fire. It was the king of those days who sent out the expedition that came upon it, an aging king who wanted, before he died, to see his people stand as tall as the elves.
 
@@ -76,7 +76,7 @@ It is a bond for life and for death. When the rider dies, the dragon dies. When 
 
 In Aldenor, the kingdom of humans, the dragon riders make up the Order of the Flame, which every child has heard stories of. Even now, they have not stopped searching for those who awaken.
 
-Chapter 4: The Heart of Light
+IV. The Heart of Light
 
 Two hundred years ago, in the mine of Kor, men were digging for minerals and ores. It was blind work: dust, smoking lamps, pickaxe blows on stone, day after day.
 
@@ -98,7 +98,7 @@ The Heart of Light has remained the greatest magical power of humankind. People 
 
 There, twenty years ago, someone tried to darken its light.
 
-Chapter 5: The Old King
+V. The Old King
 
 In those days, Aldenor still had a king bonded with a dragon.
 
@@ -142,7 +142,7 @@ Ardrax died with the king. “Where the rider goes, the dragon goes,” people s
 
 For twenty years, mages have been searching for someone with the greater awakening. They have found no one. On the throne sits the king’s son, Cedric. He inherited the crown, ruling with the same determination as his father. But he is past twenty-six, and he never awakened.
 
-Chapter 6: The Red Banner
+VI. The Red Banner
 
 Ten years after the king’s death, the war began.
 
@@ -166,7 +166,7 @@ That is how the villages at the edge were left on their own. Not out of malice, 
 
 Above them, an empty sky.
 
-Chapter 7: Baum
+VII. Baum
 
 The great road runs through Aldenor like a seam through cloth. It sets out from Altaris and goes on for weeks toward the edge of the kingdom. There, right on the road, lies the village of Baum.
 
