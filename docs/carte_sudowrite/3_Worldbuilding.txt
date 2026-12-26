@@ -1,0 +1,80 @@
+BAUM (place)
+A small farming village at the eastern edge of the kingdom of Aldenor, under the Wardpeaks, at the end of the great road. About a church, a smithy, a tavern, a market with a fountain, wheat fields, a cow farm and a mill. Nobody here has ever seen a dragon. Orcs built a wall of sharpened logs and guard the only gate. After eleven at night no villager may walk the lanes.
+
+THE EDGE (place)
+The poor outskirts of Baum, behind the village. Finn's house, the herbwoman's hut, the smuggler's shack, the graveyard and an old rotten fence that is easy to jump. The orcs do not guard it.
+
+THE LIGHTFINDER HOUSE (place)
+Stone and timber, half-ruined, with a leaking roof. A kitchen with a hearth, Vale's room and Miriam's room. Three chairs at the table; one is always empty.
+
+THE TAVERN (place)
+Warm, low-beamed, open from nine in the morning until two at night. Agnes behind the counter, an upstairs room, a stone cellar with barrels.
+
+THE SMITHY (place)
+Bram works outside at the anvil by day. His room upstairs holds the locked chest with the swords of the fallen.
+
+THE CHURCH (place)
+Small, older than the village, with a bell tower and a stained-glass window showing a golden diamond. Behind it, under branches and leaves, a trapdoor leads to a cramped stone chamber.
+
+THE FOREST AND THE CAMPSITE (place)
+An ordinary border forest where villagers hunt, cut wood and pick flowers. Kaia's hidden camp lies deep inside: a fire under a rock, furs drying, a tent. The orcs never go that far. It becomes the base of the uprising.
+
+THE GREAT TREE (place)
+A giant tree in the field beyond the rotten fence. White blossoms in spring, leaves yellow as fire in autumn. Edwin and Roderick climbed it as boys. Edwin proposed to Miriam under it. The Twenty-Three died around it.
+
+THE GATE AND THE PIT (place)
+The gate of the village: logs, skulls and red banners. Beyond it is the orcs' camp with the Pit, a fighting ring dug in the earth. In the evenings orcs bet on people. The villagers peek through the gaps in the gate.
+
+THE GREAT ROAD (place)
+Runs from Baum to the capital, about thirty days on horseback. The orcs' carts carry away the village's wheat, iron and hides along it.
+
+THE TWENTY-THREE (lore)
+The men of Baum who fell last spring: Edwin Lightfinder; Owen, who fell first, laughing; Hal; Tobin, the miller's son, seventeen, who said he was eighteen; the two Corwin brothers, one of whom fell trying to lift the other; the soldier from Agnes's upstairs room. They held until midday. Twenty-four went out; Roderick came back.
+
+THE TAX (lore)
+Fifty coins from every house, every week, collected on Sunday. If you cannot pay, the orcs take something you love, or use the whip.
+
+THE BLOOD SKULLS (organization)
+The orcs who have been at war with the kingdom for ten years, under the chieftain Gorvak. Red banner with a skull. No one had ever seen an orc before the war and no one knows why they fight. They use drums, shamans and beasts.
+
+THE HURANII (people)
+A gentle, tall people of the Red Steppes, east of the mountains, divided into tribes. Humans know little about them. Barely mentioned in this book.
+
+THE BORDER WATCH (organization)
+A thin line of guards in stone towers in the Wardpeaks. Roderick served there twenty winters. One year before the war, the neighboring tower was found silent: men and horses dead without a wound, eyes open toward the steppe, a smell of sulfur and iron, and they did not rot. Nobody ever found out why.
+
+THE CIRCLE OF LIGHT (organization)
+The mages of the light. Not secret. They send a priest-mage to every village. The powerful ones stay in the capital, near the Heart of Light.
+
+THE ORDER OF THE FLAME (organization)
+The dragon riders of humankind. They ride out only in great need, and a small village is not a great need.
+
+THE WILD WARDENS (organization)
+Kaia's clan, people born with the gift of animals. Small settlements at the edges of the great forests. Each has a companion animal that chose its human. They send news by falcon, and never for good news.
+
+DRAGONS (lore)
+Dragons live in their own worlds, beyond gates. One can enter our world only bonded with a person who has the gift. Some people awaken at twenty-six; for most, nothing happens. In Baum all this is only a tale.
+
+THE GOLDEN DIAMOND (symbol)
+The shape of the crystals of the Circle of Light. It is on the village banner, on the church window and on Edwin's breastplate.
+
+THE SOLDIER'S PAPERS (item)
+Old papers left by the soldier in the upstairs room: a drawing of a huge scale, notes and a map leading north to a rift in the earth.
+
+THE VILLAGE BANNER (item)
+Blue, with a golden diamond that Miriam embroidered with thread from her mother's necklace. Left half torn on the battlefield. Mended with a patch from Miriam's own dress.
+
+EDWIN'S ARMOR (item)
+Crested helm, leggings, sword and a breastplate cracked down the middle through the diamond. Hidden in Miriam's dowry chest. Mended by Bram and Vale together.
+
+THE STAFF OF THE TWENTY-THREE (item)
+Black steel with silver veins, forged by Bram from the twenty-two swords of the fallen. At its head, inside a hollow diamond, Elian's golden crystal floats without touching anything. For the twenty-third man, his son holds it.
+
+FINN'S WHISTLE (item)
+Carved from a goose bone. One blow calls Finn and his friends.
+
+THE BEASTS IN THE CAGES (creature)
+Huge scaled beasts with bat wings and two legs, chained in cages on bison carts. Vale and Kaia believe they are dragons. The book never corrects them.
+
+THE RIFT (place)
+A chasm three days north of Baum. A pale light and a silent cold rise from it. At the bottom, in a dream, stands a tall arch of black stone covered in markings, with a skull carved at its top and silver mist inside. By morning it is gone.

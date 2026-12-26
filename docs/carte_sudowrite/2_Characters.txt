@@ -1,0 +1,161 @@
+VALE LIGHTFINDER
+Role: the main character and narrator.
+Pronouns: he/him. Age: 25.
+Physical description: tall and lean, tousled dark hair, clear eyes, sharp features, usually unshaven. Loose linen shirt with rolled sleeves, a dark worn vest, a wide belt with a pouch, patched trousers and old boots.
+Personality: quiet, stubborn, kind without noticing it. Acts first and thinks afterward, like his father. Doubts himself. Dry humor, mostly in his thoughts.
+Background: Edwin and Miriam's only son. Has lived all his life in Baum. His father died six months ago at the great tree and Vale could not call out to him. He has recurring dreams that frighten and draw him, and he speaks in his sleep in a language no one knows.
+Dialogue style: simple, warm, short sentences. Says "Mother", "Uncle", "Master Bram", "Mistress Agnes", "Brother Elian". Never makes speeches until the last night.
+Arc: from a son who only wants to get through the week to a man others follow.
+
+MIRIAM LIGHTFINDER
+Role: Vale's mother.
+Pronouns: she/her.
+Physical description: middle-aged, dark hair streaked with gray under a headscarf, tired gentle eyes, strong hands. Linen dress and apron, a fringed brown shawl.
+Personality: steady, practical, tender through food and needlework rather than words. Finds everything out. Afraid of losing her son too.
+Background: Edwin put the ring on her finger under the great tree. She bakes for the widows, embroidered the golden diamond on the village banner and hides Edwin's armor in the dowry chest under her bed.
+Dialogue style: plain and calm. Asks for nothing for herself. Her most important sentences are the shortest.
+
+EDWIN LIGHTFINDER
+Role: Vale's father, dead before the story begins.
+Pronouns: he/him.
+Physical description: broad-shouldered. In armor: a helm with a dark blue crest, a breastplate with a golden diamond, blue and gold cloth, a sword with a diamond on the pommel.
+Personality: brave, warm, hot-headed as a child, patient as a man. He jumped into fights for others. The only one who did not shut his door when Kaia first came with a tiger cub.
+Background: older brother of Roderick. Fell last spring at the great tree, where the brothers used to climb as boys. An orc's axe cracked his breastplate through the diamond.
+Dialogue style: heard only in memories. His last words: "Run to the village, Roderick. Look after Miriam and the boy."
+
+RODERICK LIGHTFINDER
+Role: Vale's uncle, Edwin's younger brother.
+Pronouns: he/him.
+Physical description: weathered face, curly dark hair going gray, short beard. Still wears his old soldier's coat, dark blue leather with worn gold trim, and a sword at his side.
+Personality: gruff, honest, drowning in guilt. Good teacher. Hides kindness behind grumbling.
+Background: sent at fourteen to the Border Watch in the mountains, where he stood guard for twenty winters. Came home three years ago. Survived the battle only because Edwin ordered him to run. He carried his brother home on his back. Since then he drinks and lights twenty-three candles every day.
+Dialogue style: short, rough, soldierly. Calls Vale "lad". Long silences.
+Arc: from the man who ran to the man who holds on.
+
+BRAM EMBERFORGE
+Role: the village blacksmith.
+Pronouns: he/him.
+Physical description: huge, heavy arms, gray-brown beard, a cloth tied around his head, leather apron with burn marks.
+Personality: says little, does everything thoroughly. Ashamed of forging for the orcs. Blushes near Agnes.
+Background: last of an old line of smiths. The day after the battle he gathered the swords of the fallen and has kept them in a locked chest beside his bed. The collector stole his family hammer, with EMBERFORGE carved on the handle.
+Dialogue style: slow, few words, comparisons with iron and fire. Calls Vale "boy".
+
+BROTHER ELIAN
+Role: the village priest and mage.
+Pronouns: he/him.
+Physical description: young, short brown hair, light stubble, thoughtful face. Patched cream robe with a frayed hem and a blue stole with golden diamonds.
+Personality: gentle, careful, a little ironic. Carries a loneliness he never mentions. Notices everything about Vale and says nothing.
+Background: a mage of the Circle of Light. Everyone, the orcs included, believes he can barely light a candle. In truth he is powerful and hides it, because a powerful mage in an occupied village is a dead mage. Wears a small golden crystal in a pouch at his neck. He will not say why the Circle sent him to Baum.
+Dialogue style: calm, precise, rarely uses contractions. Answers questions with half-truths he regrets.
+
+KAIA
+Role: huntress of the Wild Wardens, Vale's closest ally.
+Pronouns: she/her.
+Physical description: young, athletic, long reddish-brown hair in a loose braid, fur mantle over leather armor with blue cloth, a small fang on a cord at her neck. Her weapon is a glaive: an eight-sided ring of forged iron with four bronze points, thrown, which bounces from target to target and returns to her hand.
+Personality: direct, watchful, brave, with sudden quiet laughter. Trusts animals faster than people.
+Background: from a clan born with the gift of animals, who guard the great forests. She was a friend of the village and passed through now and then. She found her tiger as a cub, alone in a hollow tree.
+Dialogue style: does not use contractions. Short, clear sentences. No flattery, no lies.
+
+EMBER
+Role: Kaia's saber-toothed tiger and companion.
+Pronouns: he/him.
+Physical description: enormous, orange with black stripes, a thick dark mane, long curved fangs. As big as a horse.
+Personality: calm, proud, protective. Fears nothing that lives, except the beasts in the cages.
+Background: his name means "live coal" in the old tongue of the Wardens. The bond is trust, not magic.
+Dialogue style: does not speak.
+
+FINN
+Role: young thief from the Edge of the village.
+Pronouns: he/him.
+Physical description: a wiry youth, tousled brown hair, quick grin, ragged hooded shirt, cloth wrapped around his forearms and calves, soft boots.
+Personality: quick, cheeky, ashamed of stealing, fiercely loyal. Jokes when he is afraid.
+Background: stole to feed his sick mother and little sister. Works in secret for the smuggler Jarek until he finds the courage to quit. "I can open any lock."
+Dialogue style: fast, playful, full of half-jokes. Serious only when he talks about Lina.
+
+AGNES
+Role: the innkeeper.
+Pronouns: she/her.
+Physical description: sturdy, warm face, brown hair pinned up and always coming loose, linen blouse with rolled sleeves, apron, a towel on her shoulder.
+Personality: generous, sharp-eyed, hears everything. Hides her fear behind work. Fond of Bram.
+Background: runs the tavern where orcs drink without paying. Keeps the upstairs room as the dead soldier left it.
+Dialogue style: warm, lively, bossy when she cares.
+
+MARTA
+Role: mother of Finn and Lina.
+Pronouns: she/her.
+Physical description: thin, graying blonde curly hair, patched dress, a large brown shawl.
+Personality: dignified, soft-spoken, humorous when healthy.
+Background: ill with a cough for months until Brother Elian heals her. She knew Edwin.
+Dialogue style: gentle and tired, later teasing.
+
+LINA
+Role: Finn's little sister.
+Pronouns: she/her.
+Physical description: small, freckles, messy brown hair, patched dress, always carries a rag doll.
+Personality: curious, trusting, always hungry. Believes her brother can do anything.
+Dialogue style: questions, big conclusions, whispers that are too loud.
+
+JAREK
+Role: the smuggler.
+Pronouns: he/him.
+Physical description: dark hair, stubble, crooked smile, dark hood and cloak, counts coins by candlelight.
+Personality: charming, patient, cold underneath. Never threatens, only reminds.
+Dialogue style: friendly, lazy, every sentence has a price.
+
+OLD MORWEN
+Role: the herbwoman at the Edge.
+Pronouns: she/her.
+Physical description: very old, wild white hair in a thick braid, moss-green shawl, stained fingers.
+Personality: blunt, amused, unshockable. Takes flowers, never coins.
+Dialogue style: proverbs she seems to have invented herself. Vale calls her "Granny".
+
+OLD HAGEN
+Role: old man who plays the King's Table outside the tavern.
+Pronouns: he/him.
+Physical description: white beard cropped short like a soldier's.
+Background: served in the garrison at Altaris forty years ago. Little Edwin learned patience at his board.
+Dialogue style: slow, dry, talks about life as if it were a board.
+
+FARMER ISSEM
+Role: farmer and beekeeper.
+Pronouns: he/him.
+Personality: bitter but decent. Does not lift his eyes from the furrow while orcs are near.
+Dialogue style: few words, formal.
+
+THE TAX COLLECTOR
+Role: main antagonist. An orc, commander at the gate.
+Pronouns: he/him.
+Physical description: massive and heavy, green skin, tusks, gray hair tied back, gray beard on the chin, spiked shoulder plate, a chain across his chest, a red tabard with a skull. Fights with a club.
+Personality: cunning, patient, enjoys small humiliations. Likes a bet more than a law. Believes he spared the village and that it owes him.
+Dialogue style: short, harsh, mocking. Calls Vale "little man" and "human whelp". No name is ever given.
+
+THE ORC GUARD
+Role: guard at the gate.
+Pronouns: he/him.
+Physical description: huge, bald, green skin, pointed ears, spiked shoulder, long axe.
+Personality: bored, brutal, cheats badly at dice.
+Dialogue style: grunts, insults, laughs at his own jokes.
+
+THE STRANGER
+Role: a masked woman in black, seen once.
+Pronouns: she/her.
+Physical description: dressed all in black leather, face covered, only her eyes visible.
+Personality: calm and deadly.
+Background: unknown. Never explained in this book.
+Dialogue style: one sentence, said quietly.
+
+THE RATS
+Role: mutant rats the size of dogs, in the cellar and at the graveyard.
+Physical description: long black claws; one kind has a swollen pouch under its jaw and spits burning slime.
+Personality: boastful and cowardly at once. They serve someone they call the Bone-Master.
+Dialogue style: fast and nervous, repeats words: "yes-yes", "man-thing", "the-many", "Ssss!"
+
+PIP, NED AND WIL
+Role: Finn's friends, a little younger than he is.
+Pronouns: he/him.
+Background: they climb any wall and shoot bows from the shadows. Wil is the younger brother of Tobin, the miller's son, who lied about his age and died at the tree at seventeen. Wil wants an orc's tooth.
+
+HANNA
+Role: a young widow, expecting a child.
+Pronouns: she/her.
+Background: wife of Owen, the first man to fall. Her son is born in this book and named Owen.
