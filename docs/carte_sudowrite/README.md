@@ -15,4 +15,4 @@ Cerut de autor, 26 decembrie 2026. Textele sunt pregătite de Claude din prolog,
 
 **Secretele nu sunt în fișiere** (cine e Narco, ce sunt orcii, al cui e ochiul din vis, de ce l-a trimis Cercul pe Elian), ca AI-ul să nu le spună în Actul 1.
 
-**Proiectele** (propus de Claude): prologul și Actul 1 într-un singur proiect; Actul 2 va fi alt proiect, în același folder („Fangs&Honor”), legate ca serie, ca să împartă personajele și lumea.
+**Cum e cartea** (decis de autor, 26 decembrie 2026): **o singură carte**, cu prologul și apoi **câte un capitol pentru fiecare act**. Actul 1 e capitolul 1, nu o carte separată. Deci un singur proiect în Sudowrite, pentru toată cartea. Planul pe 29 de capitole din `4_Outline.txt` e vechi: devine lista de scene din care se strânge capitolul Actului 1 (lungimea, de hotărât).
