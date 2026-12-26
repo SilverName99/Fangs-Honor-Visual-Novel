@@ -7,23 +7,26 @@ The poor outskirts of Baum, behind the village. Finn's house, the herbwoman's hu
 THE LIGHTFINDER HOUSE (place)
 A long, low cottage of rough whitewashed stone with a tall stone chimney. Most of the thatch is gone: bare beams and holes show the sky. Two plank doors open straight onto the yard, one to Vale's room and one to Miriam's; there is no hallway, and they hear each other through the wall. The kitchen is outside, not a room: an open lean-to built against the side of the house, a plank roof on thick wooden posts, a dirt floor, open to the yard, the wind and the hills. It has a big stone hearth with an iron pot, a heavy table with stools, one of which has stayed empty since spring, shelves of clay pots, copper pans and bundles of herbs hanging from the beams, sacks and barrels. Meals are eaten outdoors in all weather. In the yard: a stone well with a small roof, a woodshed, a clothesline, a rail fence with a gate.
 
+FINN'S HOUSE (place)
+A small poor cottage at the Edge of Baum: cracked plaster over stone, a thatched roof, a heavy plank door with an iron ring, a stone step and a bench outside. Inside, one dim room with a dirt floor, a stone hearth with an iron pot, a few shelves and stools.
+
 THE TAVERN (place)
-Warm, low-beamed, open from nine in the morning until two at night. Agnes behind the counter, an upstairs room, a stone cellar with barrels.
+A big, warm, dark wooden hall two stories high: thick posts and beams, a gallery above the counter and a staircase leading up to it. A long counter with bottles and barrels behind it, heavy tables and benches, candles, iron lanterns, a wheel-shaped candle holder on chains, a large stone fireplace, plank floor. Agnes behind the counter, an upstairs room, a stone cellar with barrels. Open from nine in the morning until two at night.
 
 THE SMITHY (place)
-Bram works outside at the anvil by day. His room upstairs holds the locked chest with the swords of the fallen.
+An open-air forge under a wooden shed roof: a stone furnace, an anvil on a tree stump, tools and iron bars along the wall, barrels. Bram works outside at the anvil by day. His room upstairs holds the locked chest with the swords of the fallen.
 
 THE CHURCH (place)
-Small, older than the village, with a bell tower and a stained-glass window showing a golden diamond. Behind it, under branches and leaves, a trapdoor leads to a cramped stone chamber.
+Small, of pale rough stone, older than the village, raised on a low walled terrace with wide stone steps, where Elian likes to read. A square bell tower, a steep roof, an arched wooden door, and above it a stained-glass window, blue with a golden diamond. A blue banner with the same diamond hangs beside the door. Cypresses and a few old gravestones stand next to it. Behind it, under branches and leaves, a trapdoor leads to a cramped stone chamber.
 
 THE FOREST AND THE CAMPSITE (place)
-An ordinary border forest where villagers hunt, cut wood and pick flowers. Kaia's hidden camp lies deep inside: a fire under a rock, furs drying, a tent. The orcs never go that far. It becomes the base of the uprising.
+An ordinary border forest where villagers hunt, cut wood and pick flowers. Kaia's hidden camp lies deep inside, among tall trunks beside a mossy rock: a tent of patched blue and brown cloth on wooden poles with a bed of furs under it, a lantern, pelts and strips of meat drying on a line, a fire in a ring of stones. The orcs never go that far. It becomes the base of the uprising.
 
 THE GREAT TREE (place)
-A giant tree in the field beyond the rotten fence. White blossoms in spring, leaves yellow as fire in autumn. Edwin and Roderick climbed it as boys. Edwin proposed to Miriam under it. The Twenty-Three died around it.
+A giant, very old tree, alone in a wide meadow beyond the rotten fence, with a massive twisted trunk, one huge low branch reaching out to the side, and rocks among its roots. White blossoms in spring, leaves yellow as fire in autumn. It is alive. Edwin and Roderick climbed it as boys. Edwin proposed to Miriam under it. The Twenty-Three died around it.
 
 THE GATE AND THE PIT (place)
-The gate of the village: logs, skulls and red banners. Beyond it is the orcs' camp with the Pit, a fighting ring dug in the earth. In the evenings orcs bet on people. The villagers peek through the gaps in the gate.
+The gate of the village: tall sharpened logs, two wooden watchtowers, a bull's skull and hanging bones, red banners with a skull, torches, deep mud. In front of it the collector's table. Beyond it is the orcs' camp with the Pit, a round fighting ring dug in the mud, with walls of logs, torches and red banners. In the evenings orcs bet on people. The villagers peek through the gaps in the gate.
 
 THE GREAT ROAD (place)
 Runs from Baum to the capital, about thirty days on horseback. The orcs' carts carry away the village's wheat, iron and hides along it.
