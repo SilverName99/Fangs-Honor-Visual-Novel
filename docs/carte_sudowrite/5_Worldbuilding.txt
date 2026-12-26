@@ -5,7 +5,7 @@ THE EDGE OF BAUM (place)
 The poor outskirts of Baum, behind the village. Finn's house, the herbwoman's hut, the smuggler's shack, the graveyard and an old rotten fence that is easy to jump. The orcs do not guard it.
 
 THE LIGHTFINDER HOUSE (place)
-Stone and timber, half-ruined, with a leaking roof. A kitchen with a hearth, Vale's room and Miriam's room. Three chairs at the table; one is always empty.
+A long, low cottage of rough whitewashed stone with a tall stone chimney. Most of the thatch is gone: bare beams and holes show the sky. Two plank doors open straight onto the yard, one to Vale's room and one to Miriam's; there is no hallway, and they hear each other through the wall. The kitchen is outside, not a room: an open lean-to built against the side of the house, a plank roof on thick wooden posts, a dirt floor, open to the yard, the wind and the hills. It has a big stone hearth with an iron pot, a heavy table with stools, one of which has stayed empty since spring, shelves of clay pots, copper pans and bundles of herbs hanging from the beams, sacks and barrels. Meals are eaten outdoors in all weather. In the yard: a stone well with a small roof, a woodshed, a clothesline, a rail fence with a gate.
 
 THE TAVERN (place)
 Warm, low-beamed, open from nine in the morning until two at night. Agnes behind the counter, an upstairs room, a stone cellar with barrels.
