@@ -1,5 +1,5 @@
 VALE LIGHTFINDER
-Role: the main character and narrator.
+Role: the main character.
 Pronouns: he/him. Age: 25.
 Physical description: tall and lean, tousled dark hair, clear eyes, sharp features, usually unshaven. Loose linen shirt with rolled sleeves, a dark worn vest, a wide belt with a pouch, patched trousers and old boots.
 Personality: quiet, stubborn, kind without noticing it. Acts first and thinks afterward, like his father. Doubts himself. Dry humor, mostly in his thoughts.
@@ -65,7 +65,7 @@ Background: his name means "live coal" in the old tongue of the Wardens. The bon
 Dialogue style: does not speak.
 
 FINN
-Role: young thief from the Edge of the village.
+Role: young thief from the Edge of Baum.
 Pronouns: he/him. Age: 24, a grown man, one year younger than Vale.
 Physical description: lean and wiry, tousled brown hair, quick grin, ragged hooded shirt, cloth wrapped around his forearms and calves, soft boots.
 Personality: quick, cheeky, ashamed of stealing, fiercely loyal. Jokes when he is afraid.
@@ -141,7 +141,7 @@ Role: a masked woman in black, seen once.
 Pronouns: she/her.
 Physical description: dressed all in black leather, face covered, only her eyes visible.
 Personality: calm and deadly.
-Background: unknown. Never explained in this book.
+Background: unknown. Never explained in this chapter.
 Dialogue style: one sentence, said quietly.
 
 THE RATS
@@ -158,4 +158,4 @@ Background: they climb any wall and shoot bows from the shadows. Wil is the youn
 HANNA
 Role: a young widow, expecting a child.
 Pronouns: she/her.
-Background: wife of Owen, the first man to fall. Her son is born in this book and named Owen.
+Background: wife of Owen, the first man to fall. Expects his child.

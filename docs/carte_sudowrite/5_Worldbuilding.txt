@@ -1,7 +1,7 @@
 BAUM (place)
 A small farming village at the eastern edge of the kingdom of Aldenor, under the Wardpeaks, at the end of the great road. About a church, a smithy, a tavern, a market with a fountain, wheat fields, a cow farm and a mill. Nobody here has ever seen a dragon. Orcs built a wall of sharpened logs and guard the only gate. After eleven at night no villager may walk the lanes.
 
-THE EDGE (place)
+THE EDGE OF BAUM (place)
 The poor outskirts of Baum, behind the village. Finn's house, the herbwoman's hut, the smuggler's shack, the graveyard and an old rotten fence that is easy to jump. The orcs do not guard it.
 
 THE LIGHTFINDER HOUSE (place)
@@ -38,7 +38,7 @@ THE BLOOD SKULLS (organization)
 The orcs who have been at war with the kingdom for ten years, under the chieftain Gorvak. Red banner with a skull. No one had ever seen an orc before the war and no one knows why they fight. They use drums, shamans and beasts.
 
 THE HURANII (people)
-A gentle, tall people of the Red Steppes, east of the mountains, divided into tribes. Humans know little about them. Barely mentioned in this book.
+A gentle, tall people of the Red Steppes, east of the mountains, divided into tribes. Humans know little about them. Barely mentioned in this chapter.
 
 THE BORDER WATCH (organization)
 A thin line of guards in stone towers in the Wardpeaks. Roderick served there twenty winters. One year before the war, the neighboring tower was found silent: men and horses dead without a wound, eyes open toward the steppe, a smell of sulfur and iron, and they did not rot. Nobody ever found out why.
@@ -74,7 +74,7 @@ FINN'S WHISTLE (item)
 Carved from a goose bone. One blow calls Finn and his friends.
 
 THE BEASTS IN THE CAGES (creature)
-Huge scaled beasts with bat wings and two legs, chained in cages on bison carts. Vale and Kaia believe they are dragons. The book never corrects them.
+Huge scaled beasts with bat wings and two legs, chained in cages on bison carts. Vale and Kaia believe they are dragons. The story never corrects them here.
 
 THE RIFT (place)
 A chasm three days north of Baum. A pale light and a silent cold rise from it. At the bottom, in a dream, stands a tall arch of black stone covered in markings, with a skull carved at its top and silver mist inside. By morning it is gone.
