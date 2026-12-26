@@ -10,7 +10,7 @@ Arc: from a son who only wants to get through the week to a man others follow.
 MIRIAM LIGHTFINDER
 Role: Vale's mother.
 Pronouns: she/her.
-Physical description: middle-aged, dark hair streaked with gray under a headscarf, tired gentle eyes, strong hands. Linen dress and apron, a fringed brown shawl.
+Physical description: middle-aged, still beautiful and tired, dark brown hair streaked with gray slipping out of a pale headscarf, warm dark eyes, strong hands. Linen dress and apron, a frayed fringed brown shawl.
 Personality: steady, practical, tender through food and needlework rather than words. Finds everything out. Afraid of losing her son too.
 Background: Edwin put the ring on her finger under the great tree. She bakes for the widows, embroidered the golden diamond on the village banner and hides Edwin's armor in the dowry chest under her bed.
 Dialogue style: plain and calm. Asks for nothing for herself. Her most important sentences are the shortest.
@@ -51,7 +51,7 @@ Dialogue style: calm, precise, rarely uses contractions. Answers questions with 
 KAIA
 Role: huntress of the Wild Wardens, Vale's closest ally.
 Pronouns: she/her.
-Physical description: young, athletic, brown hair in a loose braid, fur mantle over leather armor with blue cloth and gold trim, a small fang on a cord at her neck. In battle she wears a steel helm that covers her face, with a long bright blue plume. Her weapon is a glaive: an eight-sided ring of forged iron with four bronze points, thrown, which bounces from target to target and returns to her hand.
+Physical description: young, athletic, brown hair in a loose braid with a small blue feather tied in it, fur mantle over leather armor with blue cloth and gold trim, bronze shoulder plates, a small fang on a cord at her neck. In battle she wears a steel helm that covers her face, with a long bright blue plume. Her weapon is a glaive: an eight-sided ring of forged iron with four bronze points, thrown, which bounces from target to target and returns to her hand.
 Personality: direct, watchful, brave, with sudden quiet laughter. Trusts animals faster than people.
 Background: from a clan born with the gift of animals, who guard the great forests. She was a friend of the village and passed through now and then. She found her tiger as a cub, alone in a hollow tree.
 Dialogue style: does not use contractions. Short, clear sentences. No flattery, no lies.
@@ -83,7 +83,7 @@ Dialogue style: warm, lively, bossy when she cares.
 MARTA
 Role: mother of Finn and Lina.
 Pronouns: she/her.
-Physical description: thin, graying blonde curly hair, patched dress, a large brown shawl.
+Physical description: thin, lined kind face, light brown curly hair going gray, pinned up loosely. A patched layered dress and a large brown shawl.
 Personality: dignified, soft-spoken, humorous when healthy.
 Background: ill with a cough for months until Brother Elian heals her. She knew Edwin.
 Dialogue style: gentle and tired, later teasing.
@@ -91,21 +91,21 @@ Dialogue style: gentle and tired, later teasing.
 LINA
 Role: Finn's little sister.
 Pronouns: she/her.
-Physical description: small, freckles, messy brown hair, patched dress, always carries a rag doll.
+Physical description: a small girl of about eight, freckles, messy brown hair, bright curious eyes, a patched hooded dress and boots too big for her. Always carries a rag doll with woolen braids.
 Personality: curious, trusting, always hungry. Believes her brother can do anything.
 Dialogue style: questions, big conclusions, whispers that are too loud.
 
 JAREK
 Role: the smuggler.
 Pronouns: he/him.
-Physical description: dark hair, stubble, crooked smile, dark hood and cloak, counts coins by candlelight.
+Physical description: young, tousled brown hair falling out of a dark ragged hood, stubble, crooked smile, a dark cloak fastened with a round bronze clasp. Counts coins by candlelight.
 Personality: charming, patient, cold underneath. Never threatens, only reminds.
 Dialogue style: friendly, lazy, every sentence has a price.
 
 OLD MORWEN
 Role: the herbwoman at the Edge.
 Pronouns: she/her.
-Physical description: very old, wild white hair in a thick braid, moss-green shawl, stained fingers.
+Physical description: very old, deeply lined face, wild silver-gray hair in one thick braid with a dried orange flower in it, moss-green woolen shawl, little pouches and bottles hanging from her neck, stained fingers.
 Personality: blunt, amused, unshockable. Takes flowers, never coins.
 Dialogue style: proverbs she seems to have invented herself. Vale calls her "Granny".
 
@@ -125,7 +125,7 @@ Dialogue style: few words, formal.
 THE MERCHANT
 Role: the merchant in the market.
 Pronouns: he/him.
-Physical description: heavy, balding, curly dark hair on the sides, short graying beard, brown shirt and a leather apron.
+Physical description: heavy, red-faced, balding, curly dark brown hair on the sides, short graying beard, brown shirt and a leather apron with buckles.
 Personality: suspicious, stingy, not cruel. Afraid of the orcs, who take his goods.
 Background: caught Finn stealing his purse and had him locked in the stocks. Lets him go for forty coins.
 Dialogue style: grumbling, always about money.
@@ -133,7 +133,7 @@ Dialogue style: grumbling, always about money.
 THE TAX COLLECTOR
 Role: main antagonist. An orc, commander at the gate.
 Pronouns: he/him.
-Physical description: massive and heavy, green skin, tusks, gray hair tied back, gray beard on the chin, spiked shoulder plate, a chain across his chest, a red tabard with a skull. Fights with a club.
+Physical description: massive and heavy, gray-green skin, two big tusks, pointed ears, gray hair tied back, a gray beard braided on the chin, a spiked shoulder plate, a thick chain across his chest, a dark red tabard with a pale skull. Fights with a club.
 Personality: cunning, patient, enjoys small humiliations. Likes a bet more than a law. Believes he spared the village and that it owes him.
 Dialogue style: short, harsh, mocking. Calls Vale "little man" and "human whelp". No name is ever given.
 
