@@ -1,8 +1,8 @@
 === BRAINDUMP (paste into Story Bible > Braindump) ===
 
-This is the first book of a longer story. It has two parts: a short prologue called "The Chronicle of Aldaria", written in the voice of an old chronicle, and then the main story, told by Vale Lightfinder in his own voice.
+This is one book. It opens with a short prologue called "The Chronicle of Aldaria", written in the voice of an old chronicle. After that, each long chapter is one act of the story. This is Chapter 1, the story of how Vale Lightfinder and his friends take back their village. Later chapters will follow him far beyond it.
 
-The heart of the book: a village that lost its best men in one morning learns to stand up again. It is a story about grief, guilt and trust, and about ordinary people who are afraid and do it anyway. The dragons are far away. Nobody in the village has ever seen one. They appear only in old tales, in a soldier's papers and in Vale's dreams, and they are never explained in this book.
+The heart of Chapter 1: a village that lost its best men in one morning learns to stand up again. It is a story about grief, guilt and trust, and about ordinary people who are afraid and do it anyway. The dragons are far away. Nobody in the village has ever seen one. They appear only in old tales, in a soldier's papers and in Vale's dreams, and they are never explained in this chapter.
 
 Vale is twenty-five. Six months ago, in spring, his father Edwin and twenty-two other men tried to stop the orcs at the great tree, which was white with blossoms. All twenty-three died. Only Edwin's younger brother, Roderick, came back, because Edwin ordered him to run: "Run to the village, Roderick. Look after Miriam and the boy." The village fell the next day. Since then the orcs take a tax every week, guard the only way out and take whatever they like.
 
@@ -12,9 +12,9 @@ What must stay true:
 - It starts dark and warms up slowly. Hope is earned.
 - It is always autumn. Never winter, never snow.
 - The orcs are dangerous and mocking, not stupid.
-- No one in the village knows why the war began, what is in the cages or what the dreams mean. Vale wonders, and the book does not answer.
+- No one in the village knows why the war began, what is in the cages or what the dreams mean. Vale wonders, and the chapter does not answer.
 - The love interest, a masked woman in black, appears in one short scene and vanishes.
-- The book ends with the village free, Vale asleep in his own bed, and the eye of a dragon opening in the dark.
+- The chapter ends with the village free, Vale asleep in his own bed, and the eye of a dragon opening in the dark.
 
 
 === GENRE (paste into Story Bible > Genre) ===
