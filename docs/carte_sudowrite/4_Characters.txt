@@ -119,6 +119,7 @@ Dialogue style: slow, dry, talks about life as if it were a board.
 FARMER ISSEM
 Role: farmer and beekeeper.
 Pronouns: he/him.
+Physical description: middle-aged, lean and strong, sunburned face, short graying brown hair and beard. Linen shirt with rolled sleeves, a worn brown vest, a faded red scarf at his neck, patched trousers, cloth wrapped around his shins. Pushes a wooden plow with an iron share by hand, without oxen.
 Personality: bitter but decent. Does not lift his eyes from the furrow while orcs are near.
 Dialogue style: few words, formal.
 
